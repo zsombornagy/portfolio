@@ -1,11 +1,11 @@
-function createPortfolio(projects) {
+function createPortfolio(projects, work, gallery, dialogSettings) {
   const grid = document.querySelector('#projects');
   const cardTemplate = document.querySelector('#project-card');
   const filters = document.querySelector('.filters');
   const dialog = document.querySelector('dialog');
   const detail = dialog.querySelector('#detail');
 
-  const showDialog = setupProjectDialog(dialog, detail);
+  const showDialog = setupProjectDialog(dialog, detail, dialogSettings);
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
   function showImage(art, image) {
@@ -26,11 +26,12 @@ function createPortfolio(projects) {
     const art = document.createElement('div');
     art.className = 'art';
     art.dataset.project = project.name;
+    if (project.background) art.style.background = project.background;
     const motif = document.createElement('span');
     motif.className = 'motif';
     motif.textContent = project.motif;
     motif.setAttribute('aria-hidden', 'true');
-    art.append(motif);
+    if (project.show_motif !== false) art.append(motif);
 
     for (const photo of project.images) {
       const image = new Image();
@@ -59,7 +60,7 @@ function createPortfolio(projects) {
       for (const art of document.querySelectorAll(selector)) {
         nextPhoto(art);
       }
-    }, 5000);
+    }, gallery.interval_ms);
   }
 
   function openProject(project) {
@@ -78,21 +79,20 @@ function createPortfolio(projects) {
     );
     const link = detail.querySelector('a');
     link.href = project.url;
-    link.textContent =
-      project.url === groPlayUrl ? 'Browse Gro Play’s games' : 'Visit project website';
+    link.textContent = project.link_label ?? work.website_label;
     showDialog();
   }
 
-  function filterProjects(type) {
+  function filterProjects(type, selected) {
     for (const button of filters.children) {
-      button.setAttribute('aria-pressed', String(button.textContent === type));
+      button.setAttribute('aria-pressed', String(button === selected));
     }
     grid.replaceChildren();
     for (const project of projects) {
-      if (type !== 'All' && project.type !== type) continue;
+      if (type !== null && project.type !== type) continue;
       const card = cardTemplate.content.firstElementChild.cloneNode(true);
       card.dataset.project = project.name;
-      card.setAttribute('aria-label', 'View ' + project.name);
+      card.setAttribute('aria-label', work.card_label.replace('{name}', () => project.name));
       card.prepend(artwork(project));
       card.querySelector('.kicker').textContent = project.label;
       card.querySelector('h3').textContent = project.name;
@@ -102,14 +102,14 @@ function createPortfolio(projects) {
     }
   }
 
-  for (const type of ['All', 'iOS', 'Games', 'VR', '3D']) {
+  for (const type of [null, ...new Set(projects.map((project) => project.type))]) {
     const button = document.createElement('button');
     button.type = 'button';
-    button.textContent = type;
-    button.addEventListener('click', () => filterProjects(type));
+    button.textContent = type ?? work.all_filter;
+    button.addEventListener('click', () => filterProjects(type, button));
     filters.append(button);
   }
-  filterProjects('All');
+  filterProjects(null, filters.firstElementChild);
 
   return { openProject, dialog };
 }

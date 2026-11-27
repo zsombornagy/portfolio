@@ -1,0 +1,132 @@
+<!doctype html>
+<!-- Generated from portfolio.yml by scripts/build.rb. Edit the YAML and rebuild. -->
+<html lang="<%= h site['language'] %>">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="<%= h theme['browser'] %>" />
+    <title><%= h site['title'] %></title>
+    <meta name="description" content="<%= h site['description'] %>" />
+    <link rel="stylesheet" href="styles/site.css" />
+    <link rel="stylesheet" href="styles/island.css" />
+    <style>
+      :root {
+        --bg: <%= h theme['background'] %>;
+        --line: <%= h theme['divider'] %>;
+        --mint: <%= h theme['accent'] %>;
+        --txt: <%= h theme['text'] %>;
+        --dim: <%= h theme['muted_text'] %>;
+        --gallery-fade: <%= Integer(gallery.fetch('fade_ms')) %>ms;
+      }
+    </style>
+    <script type="application/json" id="portfolio-data">
+<%= runtime_data %>
+    </script>
+    <script defer src="scripts/project-dialog.js"></script>
+    <script defer src="scripts/portfolio.js"></script>
+    <script defer src="scripts/island/sea.js"></script>
+    <script defer src="scripts/island/roads.js"></script>
+    <script defer src="scripts/island/renderer.js"></script>
+    <script defer src="scripts/island/pointer.js"></script>
+    <script defer src="scripts/island/game.js"></script>
+    <script defer src="scripts/main.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="#home" aria-label="<%= h site.fetch('home_label').gsub('{brand}') { site.fetch('brand') } %>"><%= h site['brand'] %></a>
+        <nav>
+<% site.fetch('navigation').each do |link| -%>
+          <a href="<%= h link['href'] %>"><%= h link['label'] %></a>
+<% end -%>
+        </nav>
+        <a class="contactlink" href="#contact"><%= h contact['heading'] %></a>
+      </div>
+    </header>
+    <main id="home">
+      <section class="hero">
+        <div class="wrap stage">
+          <div class="intro">
+            <div class="eyebrow"><i></i> <%= h hero.fetch('role').upcase %></div>
+            <h1><%= h hero['first_name'] %><br /><em><%= h hero['last_name'] %></em></h1>
+            <p><%= h hero['introduction'] %></p>
+            <a class="primary" href="#work"><%= h hero['work_link'] %></a><a class="secondary" href="#about"><%= h about['heading'] %></a>
+          </div>
+          <div id="map">
+            <canvas width="288" height="181" aria-label="<%= h island['description'] %>"></canvas>
+          </div>
+        </div>
+      </section>
+      <div class="strip">
+        <div class="wrap facts">
+<% hero.fetch('facts').each do |fact| -%>
+          <span><%= h fact['label'] %> <strong><%= h fact['value'] %></strong></span>
+<% end -%>
+          <span><i class="dot"></i> <%= h hero['location'] %></span>
+        </div>
+      </div>
+      <section id="work" class="wrap block">
+        <div class="eyebrow"><i></i> <%= h work['eyebrow'] %></div>
+        <div class="workhead">
+          <h2><%= h work['heading'] %><span>.</span></h2>
+          <div class="filters" aria-label="<%= h work['filter_label'] %>"></div>
+        </div>
+        <div id="projects"></div>
+      </section>
+      <section id="experience" class="wrap block">
+        <div class="eyebrow"><i></i> <%= h experience['eyebrow'] %></div>
+        <h2><%= h experience['heading'] %><span>.</span></h2>
+        <div id="jobs">
+<% experience.fetch('jobs').each do |job| -%>
+          <details>
+            <summary><time><%= h job['dates'] %></time><strong><%= h job['company'] %></strong><small><%= h job['role'] %></small></summary>
+            <p><%= h job['description'] %></p>
+          </details>
+<% end -%>
+        </div>
+      </section>
+      <section id="about" class="wrap block about">
+        <div>
+          <div class="eyebrow"><i></i> <%= h about['eyebrow'] %></div>
+          <h2><%= h about['heading'] %><span>.</span></h2>
+        </div>
+        <div>
+          <p class="lead"><%= h about['introduction'] %></p>
+          <p><%= h about['background'] %></p>
+<% about.fetch('details').each do |detail| -%>
+          <h3><%= h detail['heading'] %></h3>
+          <p><%= h detail['text'] %></p>
+<% end -%>
+        </div>
+      </section>
+      <footer id="contact" class="wrap block">
+        <div class="eyebrow"><i></i> <%= h contact['eyebrow'] %></div>
+        <h2><%= h contact['heading'] %><span>.</span></h2>
+        <p><%= h contact['availability'] %></p>
+        <a class="primary" href="mailto:<%= h contact['email'] %>"><%= h contact['email'] %></a><% contact.fetch('links').each do |link| %><a class="secondary" href="<%= h link['url'] %>"><%= h link['label'] %></a><% end %>
+      </footer>
+    </main>
+    <template id="project-card">
+      <button type="button" class="card" tabindex="0">
+        <div class="cardbody">
+          <div class="kicker"></div>
+          <h3></h3>
+          <p></p>
+        </div>
+      </button>
+    </template>
+    <dialog aria-labelledby="dialog-title">
+      <button type="button" class="close" aria-label="<%= h work['close_label'] %>" autofocus><%= h work['close_symbol'] %></button>
+      <div id="detail">
+        <div class="detailbody">
+          <div class="kicker"></div>
+          <h2 id="dialog-title"></h2>
+          <p class="project-role"></p>
+          <p class="project-description"></p>
+          <div class="tags"></div>
+          <a class="primary"></a>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

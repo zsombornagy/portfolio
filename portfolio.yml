@@ -1,0 +1,324 @@
+# Edit this file, run "ruby scripts/build.rb", then refresh index.html.
+# List order is display order. Indent with spaces. Use >- to wrap a paragraph over several lines.
+
+site:
+  language: en
+  title: Zsombor Nagy — Software Developer
+  description: >-
+    Explore native iOS apps, Unity games, and interactive 3D projects by Zsombor Nagy,
+    a software developer based in Poland.
+  brand: zsombor42.dev
+  home_label: "{brand} home"
+  navigation:
+    - { label: Work, href: "#work" }
+    - { label: Experience, href: "#experience" }
+    - { label: About, href: "#about" }
+
+hero:
+  first_name: Zsombor
+  last_name: Nagy
+  role: Software Developer
+  introduction: I build native iOS apps, Unity games, and interactive 3D experiences.
+  work_link: Explore my work
+  facts:
+    - { label: Building software since, value: 2005 }
+    - { label: Native iOS apps since, value: 2014 }
+    - { label: Unity games since, value: 2014 }
+  location: Based in Poland
+
+work:
+  eyebrow: PROJECT PORTFOLIO
+  heading: Selected work
+  filter_label: Filter projects
+  all_filter: All
+  card_label: "View {name}"
+  close_label: Close project
+  close_symbol: ×
+  website_label: Visit project website
+
+experience:
+  eyebrow: CAREER
+  heading: Experience
+  jobs:
+    - company: Logofly LLC
+      dates: 2014–present
+      role: Senior iOS Developer
+      description: >-
+        I built and maintain most of Art Logo Maker, including its graphics and image processing
+        code. I also integrated Firebase, CloudKit, StoreKit, and Realm.
+    - company: Gro Play
+      dates: 2014–2024
+      role: Unity Developer
+      description: >-
+        Built educational mobile games and contributed to VR projects with a small international team.
+    - company: Orro World
+      dates: 2018–2024
+      role: Unity Developer
+      description: Sole programmer on a Unity-based 3D meditation app.
+    - company: Delivery Creatives Kft.
+      dates: 2012–2014
+      role: Web Developer
+      description: Developed web applications using Ruby on Rails.
+    - company: NIIF Institute
+      dates: 2005–2012
+      role: Research Associate
+      description: Researched distributed computing and developed software in Python and C++.
+
+about:
+  eyebrow: BACKGROUND
+  heading: About me
+  introduction: >-
+    I’m a Hungarian software developer based in Poland. I like making graphics-heavy apps feel
+    responsive.
+  background: >-
+    Since 2012 I’ve worked independently and with small international teams. Before that, I
+    researched distributed computing at the NIIF Institute.
+  details:
+    - heading: Education
+      text: M.Sc. in Computer Engineering · Budapest University of Technology and Economics · 2005
+    - heading: Languages
+      text: Hungarian (native), English (fluent), Polish (beginner to intermediate).
+
+contact:
+  eyebrow: CONTACT
+  heading: Get in touch
+  availability: Open to remote contracts and long-term engagements.
+  email: work@zsombor42.dev
+  links:
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/zsombornagy/
+
+theme:
+  browser: "#0a1018"
+  background: "#0b111a"
+  divider: "#29333e"
+  accent: "#8de8c8"
+  text: "#f1f4f5"
+  muted_text: "#acb6c1"
+
+gallery:
+  interval_ms: 5000
+  fade_ms: 700
+
+project_dialog:
+  open_ms: 300
+  close_ms: 190
+  spring_back_ms: 420
+  # Swipe distance to dismiss, as a fraction of the card’s size with a pixel cap.
+  sideways_fraction: 0.26
+  sideways_max_px: 125
+  downward_fraction: 0.22
+  downward_max_px: 130
+
+island:
+  description: Pixel-art island at night
+  terrain: assets/images/project-island.png
+  ship_name: The Unsinkable II
+  dock_label: dock
+  fork_label: fork
+  walking_speed: 38     # map pixels per second
+  sailing_speed: 48
+  zoom_seconds: 0.65
+  touch_label_ms: 1200
+  pirates:
+    - { name: Bloodthirsty Pirate, band: "#fff39a" }
+    - { name: Dirty Rotten Pirate, band: "#fce67a" }
+    - { name: Stinking Pirate, band: "#fff0a4" }
+    - { name: Ugly Pirate, band: "#efd481" }
+
+# A project can use a shared catalog or provide its own URL.
+catalogs:
+  gro_play:
+    url: https://groplay.com/games-apps/
+    label: Browse Gro Play’s games
+
+# Copy a project to add a card. Its type supplies the filter and its first image is the cover.
+# The landmark is optional. Coordinates are pixels on the 288 × 181 walking map.
+projects:
+  - name: Art Logo Maker
+    type: iOS
+    label: NATIVE iOS · GRAPHICS
+    short: A native iOS design app I’ve worked on since 2014.
+    role: Senior iOS Developer · Logofly · 2014–present
+    body: >-
+      I built and maintain most of Art Logo Maker’s codebase. Since 2014, my work has
+      ranged from image processing and graphics performance to App Store releases. I
+      introduced Swift and SwiftUI into the original Objective-C and UIKit app.
+    tags: ["Swift", "SwiftUI", "Core Image", "UIKit"]
+    url: https://logofly.app/
+    motif: "Aa"
+    landmark: { x: 62, y: 108 }
+    images:
+      - src: assets/images/projects/art-logo-maker/template-library.webp
+        alt: A tablet and phone displaying a grid of logo templates.
+      - src: assets/images/projects/art-logo-maker/logo-categories.webp
+        alt: Three overlapping phones showing logo categories and designs.
+      - src: assets/images/projects/art-logo-maker/design-examples.webp
+        alt: Bright Glyphs stationery, poster templates and the mobile graphic editor.
+
+  - name: JerryMaya Detective Agency
+    type: Games
+    label: UNITY · MOBILE GAME
+    short: Investigate clues with Jerry and Maya and narrow down the suspects.
+    role: Unity Developer · Gro Play
+    body: >-
+      I contributed to JerryMaya Detective Agency as part of a small multidisciplinary
+      team developing educational games for iOS and Android.
+    tags: ["Unity", "C#", "iOS", "Android"]
+    catalog: gro_play
+    motif: "⌕"
+    background: "linear-gradient(140deg, #204652, #328a8e, #eab357)"
+    landmark: { x: 79, y: 20 }
+    images:
+      - src: assets/images/projects/jerrymaya/cafe-investigation.webp
+        alt: Two young detectives meet a woman beside a coffee urn and a locked cabinet.
+      - src: assets/images/projects/jerrymaya/portrait-gallery.webp
+        alt: The detectives explore a staircase beneath a wall of portraits.
+      - src: assets/images/projects/jerrymaya/suspect-board.webp
+        alt: A case board with suspect portraits, crossed-out leads and a mystery silhouette.
+
+  - name: Cook-Out
+    type: VR
+    label: VR · PLATFORM PORT
+    short: Bringing a VR cooking game to Pico.
+    role: Unity Developer · Gro Play / Resolution Games
+    body: >-
+      I helped port Cook-Out to Pico through Gro Play’s collaboration with Resolution
+      Games.
+    tags: ["Unity", "VR", "Pico"]
+    url: https://www.resolutiongames.com/cookout
+    motif: "◈"
+    background: "linear-gradient(140deg, #a84d38, #ef934f, #f8cf96)"
+    landmark: { x: 179, y: 136, light: lanterns }
+    images:
+      - src: assets/images/projects/cook-out/kitchen-counter.webp
+        alt: A first-person view across a busy VR kitchen with sandwich ingredients and waiting customers.
+      - src: assets/images/projects/cook-out/sandwich-order.webp
+        alt: A cook reaches across the counter with a sandwich order in progress.
+      - src: assets/images/projects/cook-out/dinner-service.webp
+        alt: A line of colorful fantasy diners waiting at the kitchen window.
+
+  - name: Grow Planet
+    type: Games
+    label: UNITY · EDUCATION
+    short: Explore a village, build with blocks, and program a garden robot.
+    role: Unity Developer · Gro Play
+    body: >-
+      Grow Planet was one of the educational titles I worked on at Gro Play, building
+      mobile experiences in Unity and C#.
+    tags: ["Unity", "C#", "Education"]
+    catalog: gro_play
+    motif: "◉"
+    background: "linear-gradient(140deg, #2b6b7e, #51c2ba, #d1df91)"
+    landmark: { x: 179, y: 21 }
+    images:
+      - src: assets/images/projects/grow-planet/village-harbor.webp
+        alt: A wooden jetty and boat on blue water beside a colorful village.
+      - src: assets/images/projects/grow-planet/block-dog.webp
+        alt: A three-dimensional dog built from blocks in the blue grid editor.
+      - src: assets/images/projects/grow-planet/garden-program.webp
+        alt: A grid of garden plots above a visual programming sequence.
+
+  - name: Orro World
+    type: 3D
+    label: UNITY · INTERACTIVE 3D
+    short: A meditation app with 3D sound gardens, built in Unity.
+    role: Sole programmer · Orro World · 2018–2024
+    body: >-
+      From 2018 to 2024, I was the sole programmer on Orro World. I built the systems that
+      let people explore its 3D sound gardens and listen to guided meditations.
+    tags: ["Unity", "C#", "Interactive 3D"]
+    url: https://orroworld.com/
+    motif: "◌"
+    background: >-
+      radial-gradient(ellipse at 52% 78%, #efc9a7 0, #e19d95 12%, transparent 30%),
+      repeating-radial-gradient(ellipse at 50% 155%, #3c334d 12%, #786187 21%, #534866 30%, #967994 40%)
+    show_motif: false
+    landmark: { x: 238, y: 107 }
+    images:
+      - src: assets/images/projects/orro-world/meditation-worlds.webp
+        alt: Three Orro screens with sound gardens, floating spheres and a guided meditation player.
+      - src: assets/images/projects/orro-world/cloud-tree.webp
+        alt: Pearlescent clouds growing from a branching sculpture above blue water.
+      - src: assets/images/projects/orro-world/dream-gardens.webp
+        alt: Orro’s meditative gardens and pink dreamscape shown on paired phone screens.
+
+  - name: Grow Forest
+    type: Games
+    label: UNITY · MOBILE GAME
+    short: Plant trees and follow the wood from the forest to the workshop.
+    role: Unity Developer · Gro Play
+    body: >-
+      I worked on Grow Forest as part of Gro Play’s educational games team.
+    tags: ["Unity", "C#", "iOS", "Android"]
+    catalog: gro_play
+    motif: "△"
+    background: "linear-gradient(140deg, #1e6536, #7ea948, #afd4a1)"
+    landmark: { x: 36, y: 79 }
+    images:
+      - src: assets/images/projects/grow-forest/planting-trees.webp
+        alt: A small flying character carries soil beside a birch tree on a green hillside.
+      - src: assets/images/projects/grow-forest/wood-workshop.webp
+        alt: Clear tubes loop above a bowl in the wood workshop.
+      - src: assets/images/projects/grow-forest/forest-home.webp
+        alt: A rabbit in a wood-floored house with a bed, chairs and a chest.
+
+  - name: Play 123, Alfie Atkins
+    type: Games
+    label: UNITY · MOBILE GAME
+    short: Practice counting and measuring in Alfie’s kitchen.
+    role: Unity Developer · Gro Play
+    body: >-
+      At Gro Play, I worked on this Unity game about everyday maths. Children form numbers
+      with sweets and compare quantities using measuring jugs.
+    tags: ["Unity", "C#", "Mobile"]
+    catalog: gro_play
+    motif: "123"
+    landmark: { x: 116, y: 81, light: pink }
+    images:
+      - src: assets/images/projects/play-123/alfie-at-lunch.webp
+        alt: Alfie at the kitchen table with a plate of food.
+      - src: assets/images/projects/play-123/candy-two.webp
+        alt: Wrapped sweets arranged in the shape of the number two.
+      - src: assets/images/projects/play-123/measuring-jugs.webp
+        alt: Three graduated measuring jugs with different quantities of liquid.
+
+  - name: Find Adventure! Alfie Atkins
+    type: Games
+    label: UNITY · MOBILE GAME
+    short: Build a vehicle with Alfie and fly it to other worlds.
+    role: Unity Developer · Gro Play
+    body: >-
+      I worked on this mobile adventure at Gro Play. It moves between Alfie’s craft table,
+      where players assemble a flying machine, and the worlds they visit in it.
+    tags: ["Unity", "C#", "Mobile"]
+    catalog: gro_play
+    motif: "☼"
+    landmark: { x: 111, y: 142 }
+    images:
+      - src: assets/images/projects/find-adventure/alfies-helicopter.webp
+        alt: Alfie pilots a yellow homemade helicopter above an illustrated craft table.
+      - src: assets/images/projects/find-adventure/vehicle-workshop.webp
+        alt: A multicolored homemade vehicle with a propeller in Alfie’s workshop.
+      - src: assets/images/projects/find-adventure/space-castle.webp
+        alt: Alfie’s craft approaches a castle on a red planet in a starry sky.
+
+  - name: Grow Flowers & Bees
+    type: Games
+    label: UNITY · MOBILE GAME
+    short: Design colorful flowers and watch bees visit them.
+    role: Unity Developer · Gro Play
+    body: >-
+      I was part of the Gro Play team behind this garden game. Children choose the shape
+      and color of petals for flowers that grow in their meadow.
+    tags: ["Unity", "C#", "Mobile"]
+    catalog: gro_play
+    motif: "✿"
+    landmark: { x: 132, y: 25 }
+    images:
+      - src: assets/images/projects/grow-flowers/flower-designer.webp
+        alt: A smiling flower with multicolored petals in the flower designer.
+      - src: assets/images/projects/grow-flowers/meadow.webp
+        alt: A rabbit and a bee among flowers in a green meadow.
+      - src: assets/images/projects/grow-flowers/garden-title.webp
+        alt: Bees hover around the flower-covered Grow Flowers title.

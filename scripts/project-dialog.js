@@ -1,4 +1,4 @@
-function setupProjectDialog(dialog, detail) {
+function setupProjectDialog(dialog, detail, settings) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let drag = null;
   let motion = null;
@@ -75,7 +75,7 @@ function setupProjectDialog(dialog, detail) {
         },
         { transform: offset(x, y), opacity: 0 },
       ],
-      190,
+      settings.close_ms,
       'ease-in',
       () => dialog.close(),
     );
@@ -179,8 +179,11 @@ function setupProjectDialog(dialog, detail) {
     dialog.classList.remove('dragging');
     const dx = event.clientX - gesture.startX;
     const dy = event.clientY - gesture.startY;
-    const sideways = Math.abs(dx) >= Math.min(dialog.offsetWidth * 0.26, 125);
-    const down = dy >= Math.min(dialog.offsetHeight * 0.22, 130);
+    const sideways =
+      Math.abs(dx) >=
+      Math.min(dialog.offsetWidth * settings.sideways_fraction, settings.sideways_max_px);
+    const down =
+      dy >= Math.min(dialog.offsetHeight * settings.downward_fraction, settings.downward_max_px);
     if (event.type === 'pointerup' && (sideways || down)) {
       if (sideways && Math.abs(dx) > dy) dismiss(Math.sign(dx) * innerWidth, dy);
       else dismiss(dx, innerHeight);
@@ -188,7 +191,11 @@ function setupProjectDialog(dialog, detail) {
     }
     const from = dialog.style.transform;
     dialog.style.removeProperty('transform');
-    animate([{ transform: from }, { transform: 'none' }], 420, 'cubic-bezier(.2, 1.4, .35, 1)');
+    animate(
+      [{ transform: from }, { transform: 'none' }],
+      settings.spring_back_ms,
+      'cubic-bezier(.2, 1.4, .35, 1)',
+    );
   }
   dialog.addEventListener('pointerup', release);
   dialog.addEventListener('pointercancel', release);
@@ -210,7 +217,7 @@ function setupProjectDialog(dialog, detail) {
         { transform: 'translateY(28px) scale(.96)', opacity: 0 },
         { transform: 'none', opacity: 1 },
       ],
-      300,
+      settings.open_ms,
       'cubic-bezier(.18, .85, .28, 1)',
     );
   };

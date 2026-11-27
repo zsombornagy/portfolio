@@ -1,4 +1,4 @@
-function createMapPointer(map, ctx, view, labelAt) {
+function createMapPointer(map, ctx, view, touchLabelMs, labelAt) {
   const font = '600 11px "Pixelify Sans", monospace';
   document.fonts.load(font).catch(() => {});
   let mouse = null;
@@ -35,7 +35,7 @@ function createMapPointer(map, ctx, view, labelAt) {
   map.addEventListener('pointerup', (event) => {
     if (event.pointerType !== 'touch' || !event.isPrimary) return;
     const point = mapPoint(event);
-    touch = { point, label: labelAt(point), until: performance.now() + 1200 };
+    touch = { point, label: labelAt(point), until: performance.now() + touchLabelMs };
   });
 
   function crosshair(x, y, clock) {

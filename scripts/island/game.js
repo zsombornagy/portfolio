@@ -1,4 +1,4 @@
-function startIsland(projects, { openProject, dialog }) {
+function startIsland(projects, { openProject, dialog }, island) {
   const map = document.querySelector('#map');
   const canvas = map.querySelector('canvas');
   const walkingWidth = canvas.width;
@@ -39,14 +39,14 @@ function startIsland(projects, { openProject, dialog }) {
   function updateZoom(dt) {
     const target = aboard() ? 1 : 0;
     if (zoomProgress === target) return;
-    const step = dt / 0.65;
+    const step = dt / island.zoom_seconds;
     zoomProgress = reduced.matches
       ? target
       : Math.max(0, Math.min(1, zoomProgress + Math.sign(target - zoomProgress) * step));
     applyZoom();
   }
   applyZoom();
-  const draw = createIslandRenderer(ctx, projects, reduced);
+  const draw = createIslandRenderer(ctx, projects, reduced, island.terrain);
   function travel(end, project = -1) {
     if (!end) return;
     const start = route[0]?.links ? route[0] : nearest(player.x, player.y);
@@ -103,13 +103,9 @@ function startIsland(projects, { openProject, dialog }) {
       }
     }
   }
-  const startingPorts = doors.map((_, index) => index);
-  const pirates = [
-    { name: 'Bloodthirsty Pirate', band: '#fff39a' },
-    { name: 'Dirty Rotten Pirate', band: '#fce67a' },
-    { name: 'Stinking Pirate', band: '#fff0a4' },
-    { name: 'Ugly Pirate', band: '#efd481' },
-  ].map(({ name, band }, i) => {
+  const startingPorts = [];
+  const pirates = (doors.length ? island.pirates : []).map(({ name, band }, i) => {
+    if (!startingPorts.length) startingPorts.push(...doors.keys());
     const [port] = startingPorts.splice(Math.floor(Math.random() * startingPorts.length), 1);
     return {
       name,
@@ -141,11 +137,11 @@ function startIsland(projects, { openProject, dialog }) {
   function move(dt) {
     if (!route.length || dialog.open) return;
     if (aboard()) {
-      advance(ship, route, dt * 48);
+      advance(ship, route, dt * island.sailing_speed);
       if (moored()) ship.facing = 1;
       return;
     }
-    advance(player, route, dt * 38);
+    advance(player, route, dt * island.walking_speed);
     if (!route.length && mode === 'boarding') {
       mode = 'sailing';
     } else if (!route.length && destination >= 0) {
@@ -164,16 +160,16 @@ function startIsland(projects, { openProject, dialog }) {
     if (dock) return 'dock';
     return aboard() ? -1 : landmarkAt(x, y);
   }
-  const pointer = createMapPointer(map, ctx, view, ({ x, y }) => {
+  const pointer = createMapPointer(map, ctx, view, island.touch_label_ms, ({ x, y }) => {
     const pirate = pirates.findLast((p) => Math.abs(p.x - x) <= 2 && y >= p.y - 5 && y <= p.y + 1);
     if (pirate) return pirate.name;
     const target = targetAt(x, y);
-    if (target === 'ship') return 'The Unsinkable II';
-    if (target === 'dock') return 'dock';
+    if (target === 'ship') return island.ship_name;
+    if (target === 'dock') return island.dock_label;
     if (target >= 0) return projects[target].name;
     if (!aboard()) {
       const road = nearest(x, y);
-      if (road.links.size > 2 && Math.hypot(road.x - x, road.y - y) <= 3) return 'fork';
+      if (road.links.size > 2 && Math.hypot(road.x - x, road.y - y) <= 3) return island.fork_label;
     }
     return '';
   });

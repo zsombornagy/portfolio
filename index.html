@@ -1,17 +1,402 @@
 <!doctype html>
+<!-- Generated from portfolio.yml by scripts/build.rb. Edit the YAML and rebuild. -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#0a1018" />
     <title>Zsombor Nagy — Software Developer</title>
-    <meta
-      name="description"
-      content="Explore native iOS apps, Unity games, and interactive 3D projects by Zsombor Nagy, a software developer based in Poland."
-    />
+    <meta name="description" content="Explore native iOS apps, Unity games, and interactive 3D projects by Zsombor Nagy, a software developer based in Poland." />
     <link rel="stylesheet" href="styles/site.css" />
     <link rel="stylesheet" href="styles/island.css" />
-    <script defer src="data/projects.js"></script>
+    <style>
+      :root {
+        --bg: #0b111a;
+        --line: #29333e;
+        --mint: #8de8c8;
+        --txt: #f1f4f5;
+        --dim: #acb6c1;
+        --gallery-fade: 700ms;
+      }
+    </style>
+    <script type="application/json" id="portfolio-data">
+{
+  "projects": [
+    {
+      "name": "Art Logo Maker",
+      "type": "iOS",
+      "label": "NATIVE iOS · GRAPHICS",
+      "short": "A native iOS design app I’ve worked on since 2014.",
+      "role": "Senior iOS Developer · Logofly · 2014–present",
+      "body": "I built and maintain most of Art Logo Maker’s codebase. Since 2014, my work has ranged from image processing and graphics performance to App Store releases. I introduced Swift and SwiftUI into the original Objective-C and UIKit app.",
+      "tags": [
+        "Swift",
+        "SwiftUI",
+        "Core Image",
+        "UIKit"
+      ],
+      "url": "https://logofly.app/",
+      "motif": "Aa",
+      "landmark": {
+        "x": 62,
+        "y": 108
+      },
+      "images": [
+        {
+          "src": "assets/images/projects/art-logo-maker/template-library.webp",
+          "alt": "A tablet and phone displaying a grid of logo templates."
+        },
+        {
+          "src": "assets/images/projects/art-logo-maker/logo-categories.webp",
+          "alt": "Three overlapping phones showing logo categories and designs."
+        },
+        {
+          "src": "assets/images/projects/art-logo-maker/design-examples.webp",
+          "alt": "Bright Glyphs stationery, poster templates and the mobile graphic editor."
+        }
+      ]
+    },
+    {
+      "name": "JerryMaya Detective Agency",
+      "type": "Games",
+      "label": "UNITY · MOBILE GAME",
+      "short": "Investigate clues with Jerry and Maya and narrow down the suspects.",
+      "role": "Unity Developer · Gro Play",
+      "body": "I contributed to JerryMaya Detective Agency as part of a small multidisciplinary team developing educational games for iOS and Android.",
+      "tags": [
+        "Unity",
+        "C#",
+        "iOS",
+        "Android"
+      ],
+      "catalog": "gro_play",
+      "motif": "⌕",
+      "background": "linear-gradient(140deg, #204652, #328a8e, #eab357)",
+      "landmark": {
+        "x": 79,
+        "y": 20
+      },
+      "images": [
+        {
+          "src": "assets/images/projects/jerrymaya/cafe-investigation.webp",
+          "alt": "Two young detectives meet a woman beside a coffee urn and a locked cabinet."
+        },
+        {
+          "src": "assets/images/projects/jerrymaya/portrait-gallery.webp",
+          "alt": "The detectives explore a staircase beneath a wall of portraits."
+        },
+        {
+          "src": "assets/images/projects/jerrymaya/suspect-board.webp",
+          "alt": "A case board with suspect portraits, crossed-out leads and a mystery silhouette."
+        }
+      ],
+      "url": "https://groplay.com/games-apps/",
+      "link_label": "Browse Gro Play’s games"
+    },
+    {
+      "name": "Cook-Out",
+      "type": "VR",
+      "label": "VR · PLATFORM PORT",
+      "short": "Bringing a VR cooking game to Pico.",
+      "role": "Unity Developer · Gro Play / Resolution Games",
+      "body": "I helped port Cook-Out to Pico through Gro Play’s collaboration with Resolution Games.",
+      "tags": [
+        "Unity",
+        "VR",
+        "Pico"
+      ],
+      "url": "https://www.resolutiongames.com/cookout",
+      "motif": "◈",
+      "background": "linear-gradient(140deg, #a84d38, #ef934f, #f8cf96)",
+      "landmark": {
+        "x": 179,
+        "y": 136,
+        "light": "lanterns"
+      },
+      "images": [
+        {
+          "src": "assets/images/projects/cook-out/kitchen-counter.webp",
+          "alt": "A first-person view across a busy VR kitchen with sandwich ingredients and waiting customers."
+        },
+        {
+          "src": "assets/images/projects/cook-out/sandwich-order.webp",
+          "alt": "A cook reaches across the counter with a sandwich order in progress."
+        },
+        {
+          "src": "assets/images/projects/cook-out/dinner-service.webp",
+          "alt": "A line of colorful fantasy diners waiting at the kitchen window."
+        }
+      ]
+    },
+    {
+      "name": "Grow Planet",
+      "type": "Games",
+      "label": "UNITY · EDUCATION",
+      "short": "Explore a village, build with blocks, and program a garden robot.",
+      "role": "Unity Developer · Gro Play",
+      "body": "Grow Planet was one of the educational titles I worked on at Gro Play, building mobile experiences in Unity and C#.",
+      "tags": [
+        "Unity",
+        "C#",
+        "Education"
+      ],
+      "catalog": "gro_play",
+      "motif": "◉",
+      "background": "linear-gradient(140deg, #2b6b7e, #51c2ba, #d1df91)",
+      "landmark": {
+        "x": 179,
+        "y": 21
+      },
+      "images": [
+        {
+          "src": "assets/images/projects/grow-planet/village-harbor.webp",
+          "alt": "A wooden jetty and boat on blue water beside a colorful village."
+        },
+        {
+          "src": "assets/images/projects/grow-planet/block-dog.webp",
+          "alt": "A three-dimensional dog built from blocks in the blue grid editor."
+        },
+        {
+          "src": "assets/images/projects/grow-planet/garden-program.webp",
+          "alt": "A grid of garden plots above a visual programming sequence."
+        }
+      ],
+      "url": "https://groplay.com/games-apps/",
+      "link_label": "Browse Gro Play’s games"
+    },
+    {
+      "name": "Orro World",
+      "type": "3D",
+      "label": "UNITY · INTERACTIVE 3D",
+      "short": "A meditation app with 3D sound gardens, built in Unity.",
+      "role": "Sole programmer · Orro World · 2018–2024",
+      "body": "From 2018 to 2024, I was the sole programmer on Orro World. I built the systems that let people explore its 3D sound gardens and listen to guided meditations.",
+      "tags": [
+        "Unity",
+        "C#",
+        "Interactive 3D"
+      ],
+      "url": "https://orroworld.com/",
+      "motif": "◌",
+      "background": "radial-gradient(ellipse at 52% 78%, #efc9a7 0, #e19d95 12%, transparent 30%), repeating-radial-gradient(ellipse at 50% 155%, #3c334d 12%, #786187 21%, #534866 30%, #967994 40%)",
+      "show_motif": false,
+      "landmark": {
+        "x": 238,
+        "y": 107
+      },
+      "images": [
+        {
+          "src": "assets/images/projects/orro-world/meditation-worlds.webp",
+          "alt": "Three Orro screens with sound gardens, floating spheres and a guided meditation player."
+        },
+        {
+          "src": "assets/images/projects/orro-world/cloud-tree.webp",
+          "alt": "Pearlescent clouds growing from a branching sculpture above blue water."
+        },
+        {
+          "src": "assets/images/projects/orro-world/dream-gardens.webp",
+          "alt": "Orro’s meditative gardens and pink dreamscape shown on paired phone screens."
+        }
+      ]
+    },
+    {
+      "name": "Grow Forest",
+      "type": "Games",
+      "label": "UNITY · MOBILE GAME",
+      "short": "Plant trees and follow the wood from the forest to the workshop.",
+      "role": "Unity Developer · Gro Play",
+      "body": "I worked on Grow Forest as part of Gro Play’s educational games team.",
+      "tags": [
+        "Unity",
+        "C#",
+        "iOS",
+        "Android"
+      ],
+      "catalog": "gro_play",
+      "motif": "△",
+      "background": "linear-gradient(140deg, #1e6536, #7ea948, #afd4a1)",
+      "landmark": {
+        "x": 36,
+        "y": 79
+      },
+      "images": [
+        {
+          "src": "assets/images/projects/grow-forest/planting-trees.webp",
+          "alt": "A small flying character carries soil beside a birch tree on a green hillside."
+        },
+        {
+          "src": "assets/images/projects/grow-forest/wood-workshop.webp",
+          "alt": "Clear tubes loop above a bowl in the wood workshop."
+        },
+        {
+          "src": "assets/images/projects/grow-forest/forest-home.webp",
+          "alt": "A rabbit in a wood-floored house with a bed, chairs and a chest."
+        }
+      ],
+      "url": "https://groplay.com/games-apps/",
+      "link_label": "Browse Gro Play’s games"
+    },
+    {
+      "name": "Play 123, Alfie Atkins",
+      "type": "Games",
+      "label": "UNITY · MOBILE GAME",
+      "short": "Practice counting and measuring in Alfie’s kitchen.",
+      "role": "Unity Developer · Gro Play",
+      "body": "At Gro Play, I worked on this Unity game about everyday maths. Children form numbers with sweets and compare quantities using measuring jugs.",
+      "tags": [
+        "Unity",
+        "C#",
+        "Mobile"
+      ],
+      "catalog": "gro_play",
+      "motif": "123",
+      "landmark": {
+        "x": 116,
+        "y": 81,
+        "light": "pink"
+      },
+      "images": [
+        {
+          "src": "assets/images/projects/play-123/alfie-at-lunch.webp",
+          "alt": "Alfie at the kitchen table with a plate of food."
+        },
+        {
+          "src": "assets/images/projects/play-123/candy-two.webp",
+          "alt": "Wrapped sweets arranged in the shape of the number two."
+        },
+        {
+          "src": "assets/images/projects/play-123/measuring-jugs.webp",
+          "alt": "Three graduated measuring jugs with different quantities of liquid."
+        }
+      ],
+      "url": "https://groplay.com/games-apps/",
+      "link_label": "Browse Gro Play’s games"
+    },
+    {
+      "name": "Find Adventure! Alfie Atkins",
+      "type": "Games",
+      "label": "UNITY · MOBILE GAME",
+      "short": "Build a vehicle with Alfie and fly it to other worlds.",
+      "role": "Unity Developer · Gro Play",
+      "body": "I worked on this mobile adventure at Gro Play. It moves between Alfie’s craft table, where players assemble a flying machine, and the worlds they visit in it.",
+      "tags": [
+        "Unity",
+        "C#",
+        "Mobile"
+      ],
+      "catalog": "gro_play",
+      "motif": "☼",
+      "landmark": {
+        "x": 111,
+        "y": 142
+      },
+      "images": [
+        {
+          "src": "assets/images/projects/find-adventure/alfies-helicopter.webp",
+          "alt": "Alfie pilots a yellow homemade helicopter above an illustrated craft table."
+        },
+        {
+          "src": "assets/images/projects/find-adventure/vehicle-workshop.webp",
+          "alt": "A multicolored homemade vehicle with a propeller in Alfie’s workshop."
+        },
+        {
+          "src": "assets/images/projects/find-adventure/space-castle.webp",
+          "alt": "Alfie’s craft approaches a castle on a red planet in a starry sky."
+        }
+      ],
+      "url": "https://groplay.com/games-apps/",
+      "link_label": "Browse Gro Play’s games"
+    },
+    {
+      "name": "Grow Flowers & Bees",
+      "type": "Games",
+      "label": "UNITY · MOBILE GAME",
+      "short": "Design colorful flowers and watch bees visit them.",
+      "role": "Unity Developer · Gro Play",
+      "body": "I was part of the Gro Play team behind this garden game. Children choose the shape and color of petals for flowers that grow in their meadow.",
+      "tags": [
+        "Unity",
+        "C#",
+        "Mobile"
+      ],
+      "catalog": "gro_play",
+      "motif": "✿",
+      "landmark": {
+        "x": 132,
+        "y": 25
+      },
+      "images": [
+        {
+          "src": "assets/images/projects/grow-flowers/flower-designer.webp",
+          "alt": "A smiling flower with multicolored petals in the flower designer."
+        },
+        {
+          "src": "assets/images/projects/grow-flowers/meadow.webp",
+          "alt": "A rabbit and a bee among flowers in a green meadow."
+        },
+        {
+          "src": "assets/images/projects/grow-flowers/garden-title.webp",
+          "alt": "Bees hover around the flower-covered Grow Flowers title."
+        }
+      ],
+      "url": "https://groplay.com/games-apps/",
+      "link_label": "Browse Gro Play’s games"
+    }
+  ],
+  "work": {
+    "eyebrow": "PROJECT PORTFOLIO",
+    "heading": "Selected work",
+    "filter_label": "Filter projects",
+    "all_filter": "All",
+    "card_label": "View {name}",
+    "close_label": "Close project",
+    "close_symbol": "×",
+    "website_label": "Visit project website"
+  },
+  "island": {
+    "description": "Pixel-art island at night",
+    "terrain": "assets/images/project-island.png",
+    "ship_name": "The Unsinkable II",
+    "dock_label": "dock",
+    "fork_label": "fork",
+    "walking_speed": 38,
+    "sailing_speed": 48,
+    "zoom_seconds": 0.65,
+    "touch_label_ms": 1200,
+    "pirates": [
+      {
+        "name": "Bloodthirsty Pirate",
+        "band": "#fff39a"
+      },
+      {
+        "name": "Dirty Rotten Pirate",
+        "band": "#fce67a"
+      },
+      {
+        "name": "Stinking Pirate",
+        "band": "#fff0a4"
+      },
+      {
+        "name": "Ugly Pirate",
+        "band": "#efd481"
+      }
+    ]
+  },
+  "gallery": {
+    "interval_ms": 5000,
+    "fade_ms": 700
+  },
+  "project_dialog": {
+    "open_ms": 300,
+    "close_ms": 190,
+    "spring_back_ms": 420,
+    "sideways_fraction": 0.26,
+    "sideways_max_px": 125,
+    "downward_fraction": 0.22,
+    "downward_max_px": 130
+  }
+}
+    </script>
     <script defer src="scripts/project-dialog.js"></script>
     <script defer src="scripts/portfolio.js"></script>
     <script defer src="scripts/island/sea.js"></script>
@@ -26,7 +411,9 @@
       <div class="wrap top">
         <a class="brand" href="#home" aria-label="zsombor42.dev home">zsombor42.dev</a>
         <nav>
-          <a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a>
+          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#about">About</a>
         </nav>
         <a class="contactlink" href="#contact">Get in touch</a>
       </div>
@@ -38,8 +425,7 @@
             <div class="eyebrow"><i></i> SOFTWARE DEVELOPER</div>
             <h1>Zsombor<br /><em>Nagy</em></h1>
             <p>I build native iOS apps, Unity games, and interactive 3D experiences.</p>
-            <a class="primary" href="#work">Explore my work</a
-            ><a class="secondary" href="#about">About me</a>
+            <a class="primary" href="#work">Explore my work</a><a class="secondary" href="#about">About me</a>
           </div>
           <div id="map">
             <canvas width="288" height="181" aria-label="Pixel-art island at night"></canvas>
@@ -48,10 +434,10 @@
       </section>
       <div class="strip">
         <div class="wrap facts">
-          <span>Building software since <strong>2005</strong></span
-          ><span>Native iOS apps since <strong>2014</strong></span
-          ><span>Unity games since <strong>2014</strong></span
-          ><span><i class="dot"></i> Based in Poland</span>
+          <span>Building software since <strong>2005</strong></span>
+          <span>Native iOS apps since <strong>2014</strong></span>
+          <span>Unity games since <strong>2014</strong></span>
+          <span><i class="dot"></i> Based in Poland</span>
         </div>
       </div>
       <section id="work" class="wrap block">
@@ -67,42 +453,23 @@
         <h2>Experience<span>.</span></h2>
         <div id="jobs">
           <details>
-            <summary>
-              <time>2014–present</time><strong>Logofly LLC</strong
-              ><small>Senior iOS Developer</small>
-            </summary>
-            <p>
-              I built and maintain most of Art Logo Maker, including its graphics and image processing
-              code. I also integrated Firebase, CloudKit, StoreKit, and Realm.
-            </p>
+            <summary><time>2014–present</time><strong>Logofly LLC</strong><small>Senior iOS Developer</small></summary>
+            <p>I built and maintain most of Art Logo Maker, including its graphics and image processing code. I also integrated Firebase, CloudKit, StoreKit, and Realm.</p>
           </details>
           <details>
-            <summary>
-              <time>2014–2024</time><strong>Gro Play</strong
-              ><small>Unity Developer</small>
-            </summary>
-            <p>
-              Built educational mobile games and contributed to VR projects with a small
-              international team.
-            </p>
+            <summary><time>2014–2024</time><strong>Gro Play</strong><small>Unity Developer</small></summary>
+            <p>Built educational mobile games and contributed to VR projects with a small international team.</p>
           </details>
           <details>
-            <summary>
-              <time>2018–2024</time><strong>Orro World</strong><small>Unity Developer</small>
-            </summary>
+            <summary><time>2018–2024</time><strong>Orro World</strong><small>Unity Developer</small></summary>
             <p>Sole programmer on a Unity-based 3D meditation app.</p>
           </details>
           <details>
-            <summary>
-              <time>2012–2014</time><strong>Delivery Creatives Kft.</strong
-              ><small>Web Developer</small>
-            </summary>
+            <summary><time>2012–2014</time><strong>Delivery Creatives Kft.</strong><small>Web Developer</small></summary>
             <p>Developed web applications using Ruby on Rails.</p>
           </details>
           <details>
-            <summary>
-              <time>2005–2012</time><strong>NIIF Institute</strong><small>Research Associate</small>
-            </summary>
+            <summary><time>2005–2012</time><strong>NIIF Institute</strong><small>Research Associate</small></summary>
             <p>Researched distributed computing and developed software in Python and C++.</p>
           </details>
         </div>
@@ -113,18 +480,10 @@
           <h2>About me<span>.</span></h2>
         </div>
         <div>
-          <p class="lead">
-            I’m a Hungarian software developer based in Poland. I like making graphics-heavy apps feel
-            responsive.
-          </p>
-          <p>
-            Since 2012 I’ve worked independently and with small international teams. Before that, I
-            researched distributed computing at the NIIF Institute.
-          </p>
+          <p class="lead">I’m a Hungarian software developer based in Poland. I like making graphics-heavy apps feel responsive.</p>
+          <p>Since 2012 I’ve worked independently and with small international teams. Before that, I researched distributed computing at the NIIF Institute.</p>
           <h3>Education</h3>
-          <p>
-            M.Sc. in Computer Engineering · Budapest University of Technology and Economics · 2005
-          </p>
+          <p>M.Sc. in Computer Engineering · Budapest University of Technology and Economics · 2005</p>
           <h3>Languages</h3>
           <p>Hungarian (native), English (fluent), Polish (beginner to intermediate).</p>
         </div>
@@ -133,8 +492,7 @@
         <div class="eyebrow"><i></i> CONTACT</div>
         <h2>Get in touch<span>.</span></h2>
         <p>Open to remote contracts and long-term engagements.</p>
-        <a class="primary" href="mailto:work@zsombor42.dev">work@zsombor42.dev</a
-        ><a class="secondary" href="https://www.linkedin.com/in/zsombornagy/">LinkedIn</a>
+        <a class="primary" href="mailto:work@zsombor42.dev">work@zsombor42.dev</a><a class="secondary" href="https://www.linkedin.com/in/zsombornagy/">LinkedIn</a>
       </footer>
     </main>
     <template id="project-card">

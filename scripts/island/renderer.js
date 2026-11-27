@@ -1,4 +1,4 @@
-function createIslandRenderer(ctx, projects, reduced) {
+function createIslandRenderer(ctx, projects, reduced, terrainUrl) {
   const moonlit = {
     '#28556e': '#111854',
     '#346780': '#24358b',
@@ -53,7 +53,7 @@ function createIslandRenderer(ctx, projects, reduced) {
     ctx.fillRect(Math.round(x), Math.round(y), w, h);
   }
   const terrain = new Image();
-  terrain.src = 'assets/images/project-island.png';
+  terrain.src = terrainUrl;
   const ripples = Array.from({ length: 220 }, (_, i) => ({
     x: (i * 79) % 288,
     y: (i * 107) % 181,

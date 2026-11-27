@@ -1,10 +1,5 @@
 :root {
   color-scheme: dark;
-  --bg: #0b111a;
-  --line: #29333e;
-  --mint: #8de8c8;
-  --txt: #f1f4f5;
-  --dim: #acb6c1;
   --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
 }
 * {
@@ -465,7 +460,7 @@ dialog.closing::backdrop {
   opacity: 0;
   transition:
     transform 0.4s,
-    opacity 700ms ease-in-out;
+    opacity var(--gallery-fade) ease-in-out;
 }
 .art img.current {
   opacity: 1;
@@ -478,33 +473,6 @@ dialog.closing::backdrop {
   color: #fff9;
   text-shadow: 8px 10px 0 #ffffff25;
 }
-.art[data-project='JerryMaya Detective Agency'] {
-  background: linear-gradient(140deg, #204652, #328a8e, #eab357);
-}
-.art[data-project='Cook-Out'] {
-  background: linear-gradient(140deg, #a84d38, #ef934f, #f8cf96);
-}
-.art[data-project='Grow Planet'] {
-  background: linear-gradient(140deg, #2b6b7e, #51c2ba, #d1df91);
-}
-.art[data-project='Orro World'] {
-  background:
-    radial-gradient(ellipse at 52% 78%, #efc9a7 0, #e19d95 12%, transparent 30%),
-    repeating-radial-gradient(
-      ellipse at 50% 155%,
-      #3c334d 12%,
-      #786187 21%,
-      #534866 30%,
-      #967994 40%
-    );
-}
-.art[data-project='Orro World'] .motif {
-  display: none;
-}
-.art[data-project='Grow Forest'] {
-  background: linear-gradient(140deg, #1e6536, #7ea948, #afd4a1);
-}
-
 @media (max-width: 850px) {
   #projects {
     grid-template-columns: repeat(2, minmax(0, 1fr));
