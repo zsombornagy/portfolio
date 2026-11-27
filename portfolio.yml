@@ -8,6 +8,7 @@ site:
     Explore native iOS apps, Unity games, and interactive projects by Zsombor Nagy,
     a software developer based in Poland.
   brand: zsombor42.dev
+  issue_month: "1981-08"
   home_label: "{brand} home"
   navigation:
     - { label: Work, href: "#work" }

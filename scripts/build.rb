@@ -1,5 +1,6 @@
 # Build the deployable index.html from portfolio.yml using the Ruby standard library.
 require 'cgi'
+require 'date'
 require 'erb'
 require 'fileutils'
 require 'json'

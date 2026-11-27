@@ -70,7 +70,10 @@
           <a href="<%= h link['href'] %>"><%= h link['label'] %></a>
 <% end -%>
         </nav>
-        <a class="contactlink" href="#contact"><%= h contact['heading'] %></a>
+        <div class="issue">
+          <time datetime="<%= h site.fetch('issue_month') %>"><%= h Date.strptime(site.fetch('issue_month'), '%Y-%m').strftime('%B %Y') %></time>
+          <a class="contactlink" href="#contact"><%= h contact['heading'] %></a>
+        </div>
       </div>
     </header>
     <main id="home">

@@ -29,6 +29,9 @@ html {
   background: #1b1719;
 }
 body {
+  position: relative;
+  isolation: isolate;
+  display: flow-root;
   max-width: 1740px;
   margin: clamp(5px, 1vw, 16px) auto;
   width: 98%;
@@ -38,12 +41,16 @@ body {
     var(--paper);
   background-size: 270px;
   background-blend-mode: multiply;
-  border: 1px solid #b99972;
-  border-radius: 9px 6px 10px 5px;
-  box-shadow:
-    inset 0 0 20px #9b6b382e,
-    0 4px 18px #0008;
   font: 16px/1.45 var(--type);
+}
+body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-image: url('../assets/images/magazine/worn-edges.webp') 98 144 /
+    clamp(20px, 5vw, 70px) clamp(14px, 5vw, 85px) / 0 round;
 }
 h1,
 h2,
@@ -74,12 +81,24 @@ header {
   position: sticky;
   top: 0;
   z-index: 4;
-  margin: 5px;
+  margin: clamp(5px, 0.65vw, 11px);
   color: var(--paper);
   background-color: var(--ink);
-  background-image: radial-gradient(#dcc7ab2b 0.6px, transparent 0.9px);
-  background-size: 3px 3px;
-  border-radius: 5px 4px 2px 2px;
+}
+header::before,
+header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+header::before {
+  background: url('../assets/images/magazine/ink-wear.webp') 0 0 / 250px auto repeat;
+  z-index: 1;
+}
+header::after {
+  border-image: url('../assets/images/magazine/masthead-edges.webp') 12 40 / 6px 18px / 0 round;
+  z-index: 2;
 }
 .top {
   width: calc(100% - clamp(32px, 6vw, 100px));
@@ -109,7 +128,7 @@ header {
   order: 1;
   flex: 1;
   max-width: 305px;
-  height: 63px;
+  align-self: stretch;
   margin-left: auto;
   transform: skew(-30deg);
   background: linear-gradient(
@@ -121,8 +140,22 @@ header {
   );
 }
 nav,
-.contactlink {
+.issue {
   order: 2;
+}
+.issue {
+  display: grid;
+  justify-items: end;
+  gap: 3px;
+}
+.issue time {
+  white-space: nowrap;
+  font: 700 14px/1 var(--type);
+  text-transform: uppercase;
+}
+.brand, nav, .issue {
+  position: relative;
+  z-index: 2;
 }
 nav {
   display: flex;
@@ -630,9 +663,6 @@ dialog.closing::backdrop {
     width: 94%;
     gap: 18px;
   }
-  .top::after {
-    height: 48px;
-  }
   .stage {
     gap: 24px;
   }
@@ -659,6 +689,9 @@ dialog.closing::backdrop {
   .brand small {
     font-size: 8px;
   }
+  .issue time {
+    font-size: 11px;
+  }
   nav {
     display: none;
   }
@@ -667,7 +700,6 @@ dialog.closing::backdrop {
     padding: 5px 8px;
   }
   .top::after {
-    height: 34px;
     width: 100%;
     max-width: 115px;
     margin: 0;
