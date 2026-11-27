@@ -19,7 +19,7 @@ site, hero, work, experience, about, contact, theme, gallery, island =
   %w[site hero work experience about contact theme gallery island].map { |key| content.fetch(key) }
 
 projects = content.fetch('projects').map.with_index(1) do |project, index|
-  %w[name type label short role body tags images].each { |key| project.fetch(key) }
+  %w[name label short role body tags images].each { |key| project.fetch(key) }
   project.fetch('images').each do |image|
     image.fetch('src')
     image.fetch('alt')

@@ -30,8 +30,6 @@ hero:
 work:
   eyebrow: PROJECT PORTFOLIO
   heading: Selected work
-  filter_label: Filter projects
-  all_filter: All
   card_label: "View {name}"
   close_label: Close project
   close_symbol: ×
@@ -133,11 +131,10 @@ catalogs:
     url: https://groplay.com/games-apps/
     label: Browse Gro Play’s games
 
-# Copy a project to add a card. Its type supplies the filter and its first image is the cover.
+# Copy a project to add a card. Its first image is the cover.
 # The landmark is optional. Coordinates are pixels on the 288 × 181 walking map.
 projects:
   - name: Art Logo Maker
-    type: iOS
     label: NATIVE iOS · GRAPHICS
     short: A native iOS design app I’ve worked on since 2014.
     role: Senior iOS Developer · Logofly · 2014–present
@@ -158,7 +155,6 @@ projects:
         alt: Bright Glyphs stationery, poster templates and the mobile graphic editor.
 
   - name: JerryMaya Detective Agency
-    type: Games
     label: UNITY · MOBILE GAME
     short: Investigate clues with Jerry and Maya and narrow down the suspects.
     role: Unity Developer · Gro Play
@@ -178,7 +174,6 @@ projects:
         alt: A case board with suspect portraits, crossed-out leads and a mystery silhouette.
 
   - name: Cook-Out
-    type: VR
     label: VR · PLATFORM PORT
     short: Bringing a VR cooking game to Pico.
     role: Unity Developer · Gro Play / Resolution Games
@@ -198,7 +193,6 @@ projects:
         alt: A line of colorful fantasy diners waiting at the kitchen window.
 
   - name: Grow Planet
-    type: Games
     label: UNITY · EDUCATION
     short: Explore a village, build with blocks, and program a garden robot.
     role: Unity Developer · Gro Play
@@ -218,7 +212,6 @@ projects:
         alt: A grid of garden plots above a visual programming sequence.
 
   - name: Orro World
-    type: 3D
     label: UNITY · INTERACTIVE 3D
     short: A meditation app with 3D sound gardens, built in Unity.
     role: Main programmer · Orro World · 2018–2024
@@ -242,7 +235,6 @@ projects:
         alt: Orro’s meditative gardens and pink dreamscape shown on paired phone screens.
 
   - name: Grow Forest
-    type: Games
     label: UNITY · MOBILE GAME
     short: Plant trees and follow the wood from the forest to the workshop.
     role: Unity Developer · Gro Play
@@ -262,7 +254,6 @@ projects:
         alt: A rabbit in a wood-floored house with a bed, chairs and a chest.
 
   - name: Play 123, Alfie Atkins
-    type: Games
     label: UNITY · MOBILE GAME
     short: Practice counting and measuring in Alfie’s kitchen.
     role: Unity Developer · Gro Play
@@ -282,7 +273,6 @@ projects:
         alt: Three graduated measuring jugs with different quantities of liquid.
 
   - name: Find Adventure! Alfie Atkins
-    type: Games
     label: UNITY · MOBILE GAME
     short: Build a vehicle with Alfie and fly it to other worlds.
     role: Unity Developer · Gro Play
@@ -302,7 +292,6 @@ projects:
         alt: Alfie’s craft approaches a castle on a red planet in a starry sky.
 
   - name: Grow Flowers & Bees
-    type: Games
     label: UNITY · MOBILE GAME
     short: Design colorful flowers and watch bees visit them.
     role: Unity Developer · Gro Play

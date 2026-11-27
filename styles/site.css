@@ -279,23 +279,11 @@ h2 {
     linear-gradient(to right, var(--accent) 0 calc(100% - 28px), transparent 0),
     repeating-linear-gradient(to left, var(--accent) 0 6px, transparent 6px 10px);
 }
-.workhead {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 14px;
-}
-.workhead h2 {
-  flex: 1;
-  margin-bottom: 6px;
-}
-.filters,
 .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
-.filters button,
 .tags span {
   background: transparent;
   color: var(--ink);
@@ -303,10 +291,6 @@ h2 {
   border-radius: 2px;
   font: 700 13px/1.2 var(--type);
   padding: 6px 10px 4px;
-}
-.filters button[aria-pressed='true'] {
-  background: var(--ink);
-  color: var(--paper);
 }
 #projects {
   display: grid;
@@ -741,12 +725,6 @@ dialog.closing::backdrop {
   }
   .facts span {
     font-size: 13px;
-  }
-  .workhead {
-    display: block;
-  }
-  .filters {
-    margin-top: 12px;
   }
   .cardbody {
     padding-bottom: 7px;

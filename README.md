@@ -1,6 +1,6 @@
 # Portfolio
 
-Edit [portfolio.yml](portfolio.yml) for page copy, contact links, jobs, project galleries, and island settings. List entries appear in file order. Each project’s type creates a filter, and its first image is the cover. To add a project, copy an entry and edit its name, description, images, and link. Include a landmark to place it on the island.
+Edit [portfolio.yml](portfolio.yml) for page copy, contact links, jobs, project galleries, and island settings. List entries appear in file order. Each project’s first image is its cover. To add a project, copy an entry and edit its name, description, images, and link. Include a landmark to place it on the island.
 
 After editing, run this command from the repository root with Ruby installed.
 

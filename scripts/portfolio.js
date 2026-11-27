@@ -1,7 +1,6 @@
 function createPortfolio(projects, work, gallery, dialogSettings) {
   const grid = document.querySelector('#projects');
   const cardTemplate = document.querySelector('#project-card');
-  const filters = document.querySelector('.filters');
   const dialog = document.querySelector('dialog');
   const detail = dialog.querySelector('#detail');
 
@@ -75,7 +74,6 @@ function createPortfolio(projects, work, gallery, dialogSettings) {
   }
 
   if (projects.some((project) => project.images.length > 1)) {
-    // Query the mounted cards so filtering or closing a project releases its gallery.
     window.setInterval(() => {
       if (document.hidden || reducedMotion.matches) return;
       const selector = dialog.open ? '#detail .art' : '#projects .art';
@@ -105,33 +103,17 @@ function createPortfolio(projects, work, gallery, dialogSettings) {
     showDialog();
   }
 
-  function filterProjects(type, selected) {
-    for (const button of filters.children) {
-      button.setAttribute('aria-pressed', String(button === selected));
-    }
-    grid.replaceChildren();
-    for (const project of projects) {
-      if (type !== null && project.type !== type) continue;
-      const card = cardTemplate.content.firstElementChild.cloneNode(true);
-      card.dataset.project = project.name;
-      card.setAttribute('aria-label', work.card_label.replace('{name}', () => project.name));
-      card.prepend(artwork(project, true));
-      card.querySelector('.kicker').textContent = project.label;
-      card.querySelector('h3').textContent = project.name;
-      card.querySelector('p').textContent = project.short;
-      card.addEventListener('click', () => openProject(project));
-      grid.append(card);
-    }
+  for (const project of projects) {
+    const card = cardTemplate.content.firstElementChild.cloneNode(true);
+    card.dataset.project = project.name;
+    card.setAttribute('aria-label', work.card_label.replace('{name}', () => project.name));
+    card.prepend(artwork(project, true));
+    card.querySelector('.kicker').textContent = project.label;
+    card.querySelector('h3').textContent = project.name;
+    card.querySelector('p').textContent = project.short;
+    card.addEventListener('click', () => openProject(project));
+    grid.append(card);
   }
-
-  for (const type of [null, ...new Set(projects.map((project) => project.type))]) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = type ?? work.all_filter;
-    button.addEventListener('click', () => filterProjects(type, button));
-    filters.append(button);
-  }
-  filterProjects(null, filters.firstElementChild);
 
   return { openProject, dialog };
 }
