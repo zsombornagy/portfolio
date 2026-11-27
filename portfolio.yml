@@ -90,33 +90,10 @@ contact:
       url: https://www.linkedin.com/in/zsombornagy/
 
 theme:
-  default: modern
-  switcher_label: Site style
-  designs:
-    modern:
-      label: Modern
-      browser: "#0a1018"
-      background: "#0b111a"
-      divider: "#29333e"
-      accent: "#8de8c8"
-      text: "#f1f4f5"
-      muted_text: "#acb6c1"
-    magazine:
-      label: ’80s print
-      browser: "#f5efdf"
-      background: "#f5efdf"
-      divider: "#aaa18b"
-      accent: "#a72e20"
-      text: "#20282a"
-      muted_text: "#4f4b42"
-    early-web:
-      label: ’90s web
-      browser: "#c9cbcd"
-      background: "#d8d9db"
-      divider: "#858890"
-      accent: "#10248c"
-      text: "#141426"
-      muted_text: "#333346"
+  paper: "#f8e7cb"
+  ink: "#251e23"
+  accent: "#ef4388"
+  muted_text: "#504046"
 
 gallery:
   interval_ms: 5000

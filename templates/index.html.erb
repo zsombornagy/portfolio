@@ -1,31 +1,23 @@
 <!doctype html>
 <!-- Generated from portfolio.yml by scripts/build.rb. Edit the YAML and rebuild. -->
-<html lang="<%= h site['language'] %>" data-design="<%= h theme.fetch('default') %>">
+<html lang="<%= h site['language'] %>">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="<%= h theme.fetch('designs').fetch(theme.fetch('default')).fetch('browser') %>" />
+    <meta name="theme-color" content="<%= h theme.fetch('ink') %>" />
     <title><%= h site['title'] %></title>
     <meta name="description" content="<%= h site['description'] %>" />
     <link rel="stylesheet" href="styles/site.css" />
     <link rel="stylesheet" href="styles/island.css" />
-    <link rel="stylesheet" href="styles/designs.css" />
     <style>
       :root {
+        --paper: <%= h theme['paper'] %>;
+        --ink: <%= h theme['ink'] %>;
+        --accent: <%= h theme['accent'] %>;
+        --muted: <%= h theme['muted_text'] %>;
         --gallery-fade: <%= Integer(gallery.fetch('fade_ms')) %>ms;
       }
-<% theme.fetch('designs').each do |id, palette| -%>
-      :root[data-design="<%= h id %>"] {
-        --browser: <%= h palette['browser'] %>;
-        --bg: <%= h palette['background'] %>;
-        --line: <%= h palette['divider'] %>;
-        --mint: <%= h palette['accent'] %>;
-        --txt: <%= h palette['text'] %>;
-        --dim: <%= h palette['muted_text'] %>;
-      }
-<% end -%>
     </style>
-    <script src="scripts/design.js" data-designs="<%= h theme.fetch('designs').keys.join(' ') %>"></script>
     <script type="application/json" id="portfolio-data">
 <%= runtime_data %>
     </script>
@@ -41,31 +33,22 @@
   <body>
     <header>
       <div class="wrap top">
-        <a class="brand" href="#home" aria-label="<%= h site.fetch('home_label').gsub('{brand}') { site.fetch('brand') } %>"><%= h site['brand'] %></a>
+        <a class="brand" href="#home" aria-label="<%= h site.fetch('home_label').gsub('{brand}') { site.fetch('brand') } %>">
+          <strong><%= h site['brand'] %></strong>
+          <small><%= h hero['role'] %></small>
+        </a>
         <nav>
 <% site.fetch('navigation').each do |link| -%>
           <a href="<%= h link['href'] %>"><%= h link['label'] %></a>
 <% end -%>
         </nav>
         <a class="contactlink" href="#contact"><%= h contact['heading'] %></a>
-        <div class="design-picker" role="radiogroup" aria-labelledby="design-label" hidden>
-          <span id="design-label"><%= h theme['switcher_label'] %></span>
-          <div class="design-options">
-<% theme.fetch('designs').each do |id, palette| -%>
-            <label>
-              <input type="radio" name="design" value="<%= h id %>"<%= ' checked' if id == theme.fetch('default') %> />
-              <span><%= h palette['label'] %></span>
-            </label>
-<% end -%>
-          </div>
-        </div>
       </div>
     </header>
     <main id="home">
       <section class="hero">
         <div class="wrap stage">
           <div class="intro">
-            <div class="eyebrow"><i></i> <%= h hero.fetch('role').upcase %></div>
             <h1><%= h hero['first_name'] %><br /><em><%= h hero['last_name'] %></em></h1>
             <p><%= h hero['introduction'] %></p>
             <a class="primary" href="#work"><%= h hero['work_link'] %></a><a class="secondary" href="#about"><%= h about['heading'] %></a>
@@ -84,16 +67,16 @@
         </div>
       </div>
       <section id="work" class="wrap block">
-        <div class="eyebrow"><i></i> <%= h work['eyebrow'] %></div>
+        <div class="eyebrow"><%= h work['eyebrow'] %></div>
         <div class="workhead">
-          <h2><%= h work['heading'] %><span>.</span></h2>
+          <h2 class="ruled"><span><%= h work['heading'] %>.</span></h2>
           <div class="filters" aria-label="<%= h work['filter_label'] %>"></div>
         </div>
         <div id="projects"></div>
       </section>
       <section id="experience" class="wrap block">
-        <div class="eyebrow"><i></i> <%= h experience['eyebrow'] %></div>
-        <h2><%= h experience['heading'] %><span>.</span></h2>
+        <div class="eyebrow"><%= h experience['eyebrow'] %></div>
+        <h2 class="ruled"><span><%= h experience['heading'] %>.</span></h2>
         <div id="jobs">
 <% experience.fetch('jobs').each do |job| -%>
           <details>
@@ -105,8 +88,9 @@
       </section>
       <section id="about" class="wrap block about">
         <div>
-          <div class="eyebrow"><i></i> <%= h about['eyebrow'] %></div>
-          <h2><%= h about['heading'] %><span>.</span></h2>
+          <div class="eyebrow"><%= h about['eyebrow'] %></div>
+          <h2><span><%= h about['heading'] %>.</span></h2>
+          <img class="computer" src="assets/images/magazine/computer.webp" width="361" height="209" alt="" loading="lazy" />
         </div>
         <div>
           <p class="lead"><%= h about['introduction'] %></p>
@@ -118,10 +102,14 @@
         </div>
       </section>
       <footer id="contact" class="wrap block">
-        <div class="eyebrow"><i></i> <%= h contact['eyebrow'] %></div>
-        <h2><%= h contact['heading'] %><span>.</span></h2>
-        <p><%= h contact['availability'] %></p>
-        <a class="primary" href="mailto:<%= h contact['email'] %>"><%= h contact['email'] %></a><% contact.fetch('links').each do |link| %><a class="secondary" href="<%= h link['url'] %>"><%= h link['label'] %></a><% end %>
+        <div>
+          <div class="eyebrow"><%= h contact['eyebrow'] %></div>
+          <h2><span><%= h contact['heading'] %>.</span></h2>
+        </div>
+        <div>
+          <p><%= h contact['availability'] %></p>
+          <a class="primary" href="mailto:<%= h contact['email'] %>"><%= h contact['email'] %></a><% contact.fetch('links').each do |link| %><a class="secondary" href="<%= h link['url'] %>"><%= h link['label'] %></a><% end %>
+        </div>
       </footer>
     </main>
     <template id="project-card">

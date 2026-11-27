@@ -1,45 +1,23 @@
 <!doctype html>
 <!-- Generated from portfolio.yml by scripts/build.rb. Edit the YAML and rebuild. -->
-<html lang="en" data-design="modern">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#0a1018" />
+    <meta name="theme-color" content="#251e23" />
     <title>Zsombor Nagy — Software Developer</title>
     <meta name="description" content="Explore native iOS apps, Unity games, and interactive projects by Zsombor Nagy, a software developer based in Poland." />
     <link rel="stylesheet" href="styles/site.css" />
     <link rel="stylesheet" href="styles/island.css" />
-    <link rel="stylesheet" href="styles/designs.css" />
     <style>
       :root {
+        --paper: #f8e7cb;
+        --ink: #251e23;
+        --accent: #ef4388;
+        --muted: #504046;
         --gallery-fade: 700ms;
       }
-      :root[data-design="modern"] {
-        --browser: #0a1018;
-        --bg: #0b111a;
-        --line: #29333e;
-        --mint: #8de8c8;
-        --txt: #f1f4f5;
-        --dim: #acb6c1;
-      }
-      :root[data-design="magazine"] {
-        --browser: #f5efdf;
-        --bg: #f5efdf;
-        --line: #aaa18b;
-        --mint: #a72e20;
-        --txt: #20282a;
-        --dim: #4f4b42;
-      }
-      :root[data-design="early-web"] {
-        --browser: #c9cbcd;
-        --bg: #d8d9db;
-        --line: #858890;
-        --mint: #10248c;
-        --txt: #141426;
-        --dim: #333346;
-      }
     </style>
-    <script src="scripts/design.js" data-designs="modern magazine early-web"></script>
     <script type="application/json" id="portfolio-data">
 {
   "projects": [
@@ -430,37 +408,22 @@
   <body>
     <header>
       <div class="wrap top">
-        <a class="brand" href="#home" aria-label="zsombor42.dev home">zsombor42.dev</a>
+        <a class="brand" href="#home" aria-label="zsombor42.dev home">
+          <strong>zsombor42.dev</strong>
+          <small>Software Developer</small>
+        </a>
         <nav>
           <a href="#work">Work</a>
           <a href="#experience">Experience</a>
           <a href="#about">About</a>
         </nav>
         <a class="contactlink" href="#contact">Get in touch</a>
-        <div class="design-picker" role="radiogroup" aria-labelledby="design-label" hidden>
-          <span id="design-label">Site style</span>
-          <div class="design-options">
-            <label>
-              <input type="radio" name="design" value="modern" checked />
-              <span>Modern</span>
-            </label>
-            <label>
-              <input type="radio" name="design" value="magazine" />
-              <span>’80s print</span>
-            </label>
-            <label>
-              <input type="radio" name="design" value="early-web" />
-              <span>’90s web</span>
-            </label>
-          </div>
-        </div>
       </div>
     </header>
     <main id="home">
       <section class="hero">
         <div class="wrap stage">
           <div class="intro">
-            <div class="eyebrow"><i></i> SOFTWARE DEVELOPER</div>
             <h1>Zsombor<br /><em>Nagy</em></h1>
             <p>I build native iOS apps, Unity games, and interactive experiences.</p>
             <a class="primary" href="#work">Explore my work</a><a class="secondary" href="#about">About me</a>
@@ -479,16 +442,16 @@
         </div>
       </div>
       <section id="work" class="wrap block">
-        <div class="eyebrow"><i></i> PROJECT PORTFOLIO</div>
+        <div class="eyebrow">PROJECT PORTFOLIO</div>
         <div class="workhead">
-          <h2>Selected work<span>.</span></h2>
+          <h2 class="ruled"><span>Selected work.</span></h2>
           <div class="filters" aria-label="Filter projects"></div>
         </div>
         <div id="projects"></div>
       </section>
       <section id="experience" class="wrap block">
-        <div class="eyebrow"><i></i> CAREER</div>
-        <h2>Experience<span>.</span></h2>
+        <div class="eyebrow">CAREER</div>
+        <h2 class="ruled"><span>Experience.</span></h2>
         <div id="jobs">
           <details>
             <summary><time>2014–present</time><strong>Logofly LLC</strong><small>Senior iOS Developer</small></summary>
@@ -514,8 +477,9 @@
       </section>
       <section id="about" class="wrap block about">
         <div>
-          <div class="eyebrow"><i></i> BACKGROUND</div>
-          <h2>About me<span>.</span></h2>
+          <div class="eyebrow">BACKGROUND</div>
+          <h2><span>About me.</span></h2>
+          <img class="computer" src="assets/images/magazine/computer.webp" width="361" height="209" alt="" loading="lazy" />
         </div>
         <div>
           <p class="lead">I’m a Hungarian software developer based in Poland. I obsess over the details because I care about how the software feels to use.</p>
@@ -527,10 +491,14 @@
         </div>
       </section>
       <footer id="contact" class="wrap block">
-        <div class="eyebrow"><i></i> CONTACT</div>
-        <h2>Get in touch<span>.</span></h2>
-        <p>Open to remote contracts and long-term engagements.</p>
-        <a class="primary" href="mailto:work@zsombor42.dev">work@zsombor42.dev</a><a class="secondary" href="https://www.linkedin.com/in/zsombornagy/">LinkedIn</a>
+        <div>
+          <div class="eyebrow">CONTACT</div>
+          <h2><span>Get in touch.</span></h2>
+        </div>
+        <div>
+          <p>Open to remote contracts and long-term engagements.</p>
+          <a class="primary" href="mailto:work@zsombor42.dev">work@zsombor42.dev</a><a class="secondary" href="https://www.linkedin.com/in/zsombornagy/">LinkedIn</a>
+        </div>
       </footer>
     </main>
     <template id="project-card">
