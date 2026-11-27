@@ -292,10 +292,10 @@ projects:
     motif: "☼"
     landmark: { x: 111, y: 142 }
     images:
-      - src: assets/images/projects/find-adventure/alfies-helicopter.webp
-        alt: Alfie pilots a yellow homemade helicopter above an illustrated craft table.
       - src: assets/images/projects/find-adventure/vehicle-workshop.webp
         alt: A multicolored homemade vehicle with a propeller in Alfie’s workshop.
+      - src: assets/images/projects/find-adventure/alfies-helicopter.webp
+        alt: Alfie pilots a yellow homemade helicopter above an illustrated craft table.
       - src: assets/images/projects/find-adventure/space-castle.webp
         alt: Alfie’s craft approaches a castle on a red planet in a starry sky.
 

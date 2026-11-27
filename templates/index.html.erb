@@ -31,6 +31,34 @@
     <script defer src="scripts/main.js"></script>
   </head>
   <body>
+    <!-- The thumbnail screen supplies the dot pattern; these two ink plates map its tones to print. -->
+    <svg class="print-plates" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="card-linework" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 5 -1 0 -1 0" preserveAlpha="true" />
+        </filter>
+        <filter id="card-print" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .27 .62 .11 0 0" result="tone" />
+          <feComponentTransfer in="tone" result="pink-plate">
+            <feFuncA type="table" tableValues="1 1 1 1 1 1 .85 .34 .06 0 0" />
+          </feComponentTransfer>
+          <feFlood flood-color="var(--accent)" />
+          <feComposite in2="pink-plate" operator="in" result="pink" />
+          <feComponentTransfer in="tone" result="black-plate">
+            <feFuncA type="table" tableValues="1 1 1 .92 .45 .08 0 0 0 0 0" />
+          </feComponentTransfer>
+          <feFlood flood-color="var(--ink)" />
+          <feComposite in2="black-plate" operator="in" result="black" />
+          <feFlood flood-color="var(--paper)" result="paper" />
+          <feMerge>
+            <feMergeNode in="paper" />
+            <feMergeNode in="pink" />
+            <feMergeNode in="black" />
+          </feMerge>
+          <feComposite in2="SourceAlpha" operator="in" />
+        </filter>
+      </defs>
+    </svg>
     <header>
       <div class="wrap top">
         <a class="brand" href="#home" aria-label="<%= h site.fetch('home_label').gsub('{brand}') { site.fetch('brand') } %>">

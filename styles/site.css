@@ -292,24 +292,51 @@ h2 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 23px 20px;
 }
+.print-plates {
+  position: absolute;
+  pointer-events: none;
+}
 .card {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 6px;
+  padding: 9px;
   text-align: left;
   background: transparent;
-  border: 1.5px solid var(--ink);
-  border-radius: 6px;
-  box-shadow: 3px 3px var(--ink);
+  border: 0;
+  border-radius: 13px 14px 12px 13px;
   -webkit-tap-highlight-color: transparent;
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s;
+  transition: transform 0.2s;
+}
+.card::before,
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.card::before {
+  z-index: -1;
+  border: 1.6px solid var(--ink);
+  background:
+    var(--grain) repeat,
+    var(--paper);
+  background-size: 270px;
+  background-blend-mode: multiply;
+  box-shadow: 1px 1px var(--ink);
+}
+.card::after {
+  z-index: -2;
+  transform: translate(4px, 6px);
+  background:
+    radial-gradient(circle, var(--ink) 0 0.95px, transparent 1.2px) 0 0 / 4px 4px,
+    radial-gradient(circle, var(--ink) 0 0.95px, transparent 1.2px) 2px 2px / 4px 4px;
 }
 .card:hover {
   transform: translateY(-2px);
-  box-shadow: 4px 5px var(--ink);
 }
 .card:focus-visible {
   outline: none;
@@ -319,12 +346,26 @@ h2 {
   text-underline-offset: 0.16em;
 }
 .card .art {
-  border: 1px solid var(--ink);
-  border-radius: 2px;
+  border: 1.5px solid var(--ink);
+  border-radius: 5px;
+  filter: url(#card-print);
+}
+.card .art img {
+  filter: url(#card-linework);
+}
+.card .art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* Modulate the source tones before separation so dot coverage follows image brightness. */
+  background: radial-gradient(circle, #121212, #757575 43%, #c7c7c7 83%) 0 0 / 3px 3px;
+  mix-blend-mode: overlay;
 }
 .cardbody {
   width: 100%;
-  padding: 5px 6px 8px;
+  container-type: inline-size;
+  padding: 9px 11px 10px;
 }
 .kicker {
   margin: 2px 0 5px;
@@ -334,19 +375,24 @@ h2 {
   font: 700 12px/1.15 var(--type);
 }
 .card .kicker {
-  background:
-    repeating-linear-gradient(120deg, var(--ink) 0 4px, transparent 4px 6px) right / 27px 100%
-      no-repeat,
-    linear-gradient(to right, var(--ink) 0 calc(100% - 27px), var(--accent) 0);
+  display: table;
+  max-width: 100%;
+  margin: 0 0 6px;
+  padding: 3px 13px 1px;
+  background: color-mix(in srgb, var(--accent) 80%, var(--paper));
+  color: var(--ink);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  clip-path: polygon(0 0, 100% 0, 99% 100%, 0 100%);
 }
 .card h3 {
-  font: italic 400 clamp(20px, 1.65vw, 26px) / 1.1 var(--display);
+  font: 700 clamp(18px, 5.7cqi, 24px) / 1.06 var(--type);
   letter-spacing: -0.045em;
   margin-bottom: 5px;
 }
 .card p {
-  font-size: 15px;
-  line-height: 1.3;
+  font-size: clamp(15px, 4.8cqi, 18px);
+  line-height: 1.24;
 }
 details {
   border-bottom: 1px solid var(--ink);
