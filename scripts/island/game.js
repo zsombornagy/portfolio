@@ -105,9 +105,16 @@ function startIsland(projects, { visitedProjects, visitProject, dialog }) {
       }
     }
   }
-  const pirates = ['#fff39a', '#fce67a', '#fff0a4'].map((band, i) => {
-    const port = Math.floor(Math.random() * 3) + 3 * i;
+  const startingPorts = doors.map((_, index) => index);
+  const pirates = [
+    { name: 'Bloodthirsty Pirate', band: '#fff39a' },
+    { name: 'Dirty Rotten Pirate', band: '#fce67a' },
+    { name: 'Stinking Pirate', band: '#fff0a4' },
+    { name: 'Ugly Pirate', band: '#efd481' },
+  ].map(({ name, band }, i) => {
+    const [port] = startingPorts.splice(Math.floor(Math.random() * startingPorts.length), 1);
     return {
+      name,
       x: doors[port].x,
       y: doors[port].y,
       port,
@@ -160,12 +167,11 @@ function startIsland(projects, { visitedProjects, visitProject, dialog }) {
     return aboard() ? -1 : landmarkAt(x, y);
   }
   const pointer = createMapPointer(map, ctx, view, ({ x, y }) => {
+    const pirate = pirates.findLast((p) => Math.abs(p.x - x) <= 2 && y >= p.y - 5 && y <= p.y + 1);
+    if (pirate) return pirate.name;
     const target = targetAt(x, y);
     if (target === 'ship' || target === 'dock') return target;
     if (target >= 0) return projects[target].name;
-    if (pirates.some((p) => Math.abs(p.x - x) <= 2 && y >= p.y - 5 && y <= p.y + 1)) {
-      return 'pirate';
-    }
     if (!aboard()) {
       const road = nearest(x, y);
       if (road.links.size > 2 && Math.hypot(road.x - x, road.y - y) <= 3) return 'fork';
