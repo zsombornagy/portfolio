@@ -9,8 +9,16 @@ const projects = [
     label: 'NATIVE iOS · GRAPHICS',
     images: [
       {
-        src: 'https://logofly.app/images/1x/3307802075-home-pic_.webp',
-        alt: 'Art Logo Maker artwork from Logofly',
+        src: 'assets/images/projects/art-logo-maker/template-library.webp',
+        alt: 'A tablet and phone displaying a grid of logo templates.',
+      },
+      {
+        src: 'assets/images/projects/art-logo-maker/logo-categories.webp',
+        alt: 'Three overlapping phones showing logo categories and designs.',
+      },
+      {
+        src: 'assets/images/projects/art-logo-maker/design-examples.webp',
+        alt: 'Bright Glyphs stationery, poster templates and the mobile graphic editor.',
       },
     ],
     short: 'A native graphic design app for iOS.',
@@ -27,8 +35,16 @@ const projects = [
     label: 'UNITY · MOBILE GAME',
     images: [
       {
-        src: 'https://groplay.com/wp-content/uploads/2022/07/LasseMajas_JerryMaya-400x225.avif',
-        alt: 'JerryMaya Detective Agency game artwork from Gro Play',
+        src: 'assets/images/projects/jerrymaya/cafe-investigation.webp',
+        alt: 'Two young detectives meet a woman beside a coffee urn and a locked cabinet.',
+      },
+      {
+        src: 'assets/images/projects/jerrymaya/portrait-gallery.webp',
+        alt: 'The detectives explore a staircase beneath a wall of portraits.',
+      },
+      {
+        src: 'assets/images/projects/jerrymaya/suspect-board.webp',
+        alt: 'A case board with suspect portraits, crossed-out leads and a mystery silhouette.',
       },
     ],
     short: 'An educational mobile game from Gro Play.',
@@ -45,8 +61,16 @@ const projects = [
     label: 'VR · PLATFORM PORT',
     images: [
       {
-        src: 'https://www.resolutiongames.com/_astro/website-game-header-cookout.DsIOBF1A_Z2rb0OL.webp',
-        alt: 'Cook-Out game artwork from Resolution Games',
+        src: 'assets/images/projects/cook-out/kitchen-counter.webp',
+        alt: 'A first-person view across a busy VR kitchen with sandwich ingredients and waiting customers.',
+      },
+      {
+        src: 'assets/images/projects/cook-out/sandwich-order.webp',
+        alt: 'A cook reaches across the counter with a sandwich order in progress.',
+      },
+      {
+        src: 'assets/images/projects/cook-out/dinner-service.webp',
+        alt: 'A line of colorful fantasy diners waiting at the kitchen window.',
       },
     ],
     short: 'Bringing a VR cooking game to Pico.',
@@ -63,8 +87,16 @@ const projects = [
     label: 'UNITY · EDUCATION',
     images: [
       {
-        src: 'https://groplay.com/wp-content/uploads/2021/09/planet-16.9-400x225.avif',
-        alt: 'Grow Planet game artwork from Gro Play',
+        src: 'assets/images/projects/grow-planet/village-harbor.webp',
+        alt: 'A wooden jetty and boat on blue water beside a colorful village.',
+      },
+      {
+        src: 'assets/images/projects/grow-planet/block-dog.webp',
+        alt: 'A three-dimensional dog built from blocks in the blue grid editor.',
+      },
+      {
+        src: 'assets/images/projects/grow-planet/garden-program.webp',
+        alt: 'A grid of garden plots above a visual programming sequence.',
       },
     ],
     short: 'Game development for learning through play.',
@@ -81,8 +113,16 @@ const projects = [
     label: 'UNITY · INTERACTIVE 3D',
     images: [
       {
-        src: 'https://orroworld.com/new-head-logo.webp',
-        alt: 'Orro World logo from the developer',
+        src: 'assets/images/projects/orro-world/meditation-worlds.webp',
+        alt: 'Three Orro screens with sound gardens, floating spheres and a guided meditation player.',
+      },
+      {
+        src: 'assets/images/projects/orro-world/cloud-tree.webp',
+        alt: 'Pearlescent clouds growing from a branching sculpture above blue water.',
+      },
+      {
+        src: 'assets/images/projects/orro-world/dream-gardens.webp',
+        alt: 'Orro’s meditative gardens and pink dreamscape shown on paired phone screens.',
       },
     ],
     short: 'An interactive 3D meditation and wellness app.',
@@ -99,8 +139,16 @@ const projects = [
     label: 'UNITY · MOBILE GAME',
     images: [
       {
-        src: 'https://groplay.com/wp-content/uploads/2017/06/growforest_feature-400x225.avif',
-        alt: 'Grow Forest artwork from Gro Play',
+        src: 'assets/images/projects/grow-forest/planting-trees.webp',
+        alt: 'A small flying character carries soil beside a birch tree on a green hillside.',
+      },
+      {
+        src: 'assets/images/projects/grow-forest/wood-workshop.webp',
+        alt: 'Clear tubes loop above a bowl in the wood workshop.',
+      },
+      {
+        src: 'assets/images/projects/grow-forest/forest-home.webp',
+        alt: 'A rabbit in a wood-floored house with a bed, chairs and a chest.',
       },
     ],
     short: 'An educational game for mobile devices.',
@@ -113,8 +161,16 @@ const projects = [
     name: 'Play 123, Alfie Atkins',
     images: [
       {
-        src: 'https://groplay.com/wp-content/uploads/2019/12/alfie123_feature-1-400x225.avif',
-        alt: 'Play 123, Alfie Atkins artwork from Gro Play',
+        src: 'assets/images/projects/play-123/alfie-at-lunch.webp',
+        alt: 'Alfie at the kitchen table with a plate of food.',
+      },
+      {
+        src: 'assets/images/projects/play-123/candy-two.webp',
+        alt: 'Wrapped sweets arranged in the shape of the number two.',
+      },
+      {
+        src: 'assets/images/projects/play-123/measuring-jugs.webp',
+        alt: 'Three graduated measuring jugs with different quantities of liquid.',
       },
     ],
     short: 'Playing with numbers and maths alongside Alfie.',
@@ -125,8 +181,16 @@ const projects = [
     name: 'Find Adventure! Alfie Atkins',
     images: [
       {
-        src: 'https://groplay.com/wp-content/uploads/2015/06/splash-169b-720p-1-400x225.avif',
-        alt: 'Find Adventure! Alfie Atkins artwork from Gro Play',
+        src: 'assets/images/projects/find-adventure/alfies-helicopter.webp',
+        alt: 'Alfie pilots a yellow homemade helicopter above an illustrated craft table.',
+      },
+      {
+        src: 'assets/images/projects/find-adventure/vehicle-workshop.webp',
+        alt: 'A multicolored homemade vehicle with a propeller in Alfie’s workshop.',
+      },
+      {
+        src: 'assets/images/projects/find-adventure/space-castle.webp',
+        alt: 'Alfie’s craft approaches a castle on a red planet in a starry sky.',
       },
     ],
     short: 'Exploring new worlds with Alfie.',
@@ -137,8 +201,16 @@ const projects = [
     name: 'Grow Flowers & Bees',
     images: [
       {
-        src: 'https://groplay.com/wp-content/uploads/2014/07/Gro_Flowers_169-720p-400x225.avif',
-        alt: 'Grow Flowers & Bees artwork from Gro Play',
+        src: 'assets/images/projects/grow-flowers/flower-designer.webp',
+        alt: 'A smiling flower with multicolored petals in the flower designer.',
+      },
+      {
+        src: 'assets/images/projects/grow-flowers/meadow.webp',
+        alt: 'A rabbit and a bee among flowers in a green meadow.',
+      },
+      {
+        src: 'assets/images/projects/grow-flowers/garden-title.webp',
+        alt: 'Bees hover around the flower-covered Grow Flowers title.',
       },
     ],
     short: 'An educational mobile game from Gro Play.',

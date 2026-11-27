@@ -440,7 +440,7 @@ dialog.closing::backdrop {
   isolation: isolate;
   overflow: hidden;
   width: 100%;
-  aspect-ratio: 1.85;
+  aspect-ratio: 16 / 9;
   display: grid;
   place-items: center;
   background:
@@ -473,9 +473,6 @@ dialog.closing::backdrop {
 }
 .art img.current {
   opacity: 1;
-}
-.art[data-project='Art Logo Maker'] img {
-  object-fit: contain;
 }
 .card:hover img {
   transform: scale(1.035);
@@ -512,10 +509,6 @@ dialog.closing::backdrop {
   background: linear-gradient(140deg, #1e6536, #7ea948, #afd4a1);
 }
 
-.art[data-project='Orro World'] img {
-  object-fit: contain;
-  padding: 12%;
-}
 .visit-label {
   display: inline-block;
   margin-top: 12px;
