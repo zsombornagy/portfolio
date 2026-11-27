@@ -168,9 +168,7 @@ function startIsland(projects, { visitedProjects, visitProject, dialog }) {
     }
     if (!aboard()) {
       const road = nearest(x, y);
-      if (Math.hypot(road.x - x, road.y - y) <= 3) {
-        return road.links.size > 2 ? 'fork' : 'path';
-      }
+      if (road.links.size > 2 && Math.hypot(road.x - x, road.y - y) <= 3) return 'fork';
     }
     return '';
   });
