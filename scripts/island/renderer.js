@@ -60,9 +60,14 @@ function createIslandRenderer(ctx, projects, visitedProjects, reduced) {
     i,
   })).filter((p) => !onLand(p.x, p.y) && !onLand(p.x + 6, p.y));
   function ground(clock) {
-    ctx.fillStyle = '#010419';
+    ctx.fillStyle = '#02051b';
     ctx.fillRect(seaView.x, seaView.y, seaView.width, seaView.height);
-    if (terrain.complete && terrain.naturalWidth) ctx.drawImage(terrain, 0, 0);
+    if (terrain.complete && terrain.naturalWidth) {
+      ctx.drawImage(terrain, 0, 0);
+      glow(212, 16, 2.5, 0.45);
+      ctx.fillStyle = '#ffc260';
+      ctx.fillRect(211, 15, 1, 1);
+    }
     for (const { x, y, i } of ripples) {
       const swell = Math.sin(clock * 1.6 + i * 0.7);
       ctx.globalAlpha = 0.055 + 0.1 * Math.max(0, swell);
@@ -109,18 +114,6 @@ function createIslandRenderer(ctx, projects, visitedProjects, reduced) {
     }
   }
   function animalSky(t) {
-    for (const [offset, y, speed] of [
-      [9, 9, 1.4],
-      [145, 52, 0.95],
-      [205, 102, 1.1],
-    ]) {
-      const x = ((offset + t * speed) % 337) - 24;
-      ctx.globalAlpha = 0.18;
-      box(x, y, 21, 3, '#dce6da');
-      box(x + 3, y - 3, 14, 4, '#edf0dd');
-      box(x + 7, y - 5, 6, 3, '#edf0dd');
-      ctx.globalAlpha = 1;
-    }
     for (const [offset, base, speed] of [
       [55, 16, 13],
       [43, 20, 13],
@@ -178,11 +171,11 @@ function createIslandRenderer(ctx, projects, visitedProjects, reduced) {
   }
   function fireflies(clock) {
     const t = reduced.matches ? 22 : clock;
-    for (let i = 0; i < 21; i++) {
+    for (let i = 0; i < 7; i++) {
       const x = 34 + ((i * 53) % 209) + 5 * Math.sin(t * 0.42 + i * 2);
       const y = 20 + ((i * 37) % 106) + 3 * Math.cos(t * 0.61 + i);
       const brightness = 0.56 + 0.38 * Math.sin(t * 1.6 + i * 2.3);
-      glow(x, y, 3.5, brightness * 0.5);
+      glow(x, y, 2, brightness * 0.25);
       ctx.fillStyle = 'rgba(244,255,162,' + brightness + ')';
       ctx.fillRect(Math.round(x), Math.round(y), 1, 1);
     }
