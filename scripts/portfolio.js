@@ -89,7 +89,10 @@ function createPortfolio(projects) {
         return span;
       }),
     );
-    detail.querySelector('a').href = project.url;
+    const link = detail.querySelector('a');
+    link.href = project.url;
+    link.textContent =
+      project.url === groPlayUrl ? 'Browse Gro Play’s games' : 'Visit project website';
     showDialog();
   }
 
