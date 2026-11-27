@@ -1,16 +1,8 @@
-function createMapPointer(map, ctx, view, touchLabelMs, labelAt) {
+function createMapPointer(map, { ctx, mapPoint }, view, touchLabelMs, labelAt) {
   const font = '600 11px "Pixelify Sans", monospace';
   document.fonts.load(font).catch(() => {});
   let mouse = null;
   let touch = null;
-
-  function mapPoint(event) {
-    const rect = map.getBoundingClientRect();
-    return {
-      x: view.x + ((event.clientX - rect.left) * view.width) / rect.width,
-      y: view.y + ((event.clientY - rect.top) * view.height) / rect.height,
-    };
-  }
 
   function clearMouse() {
     mouse = null;
@@ -18,7 +10,7 @@ function createMapPointer(map, ctx, view, touchLabelMs, labelAt) {
   }
 
   function track(event) {
-    if (event.pointerType === 'touch') {
+    if (event.pointerType === 'touch' || !mapPoint(event)) {
       clearMouse();
       touch = null;
       return;
@@ -35,7 +27,7 @@ function createMapPointer(map, ctx, view, touchLabelMs, labelAt) {
   map.addEventListener('pointerup', (event) => {
     if (event.pointerType !== 'touch' || !event.isPrimary) return;
     const point = mapPoint(event);
-    touch = { point, label: labelAt(point), until: performance.now() + touchLabelMs };
+    touch = point && { point, label: labelAt(point), until: performance.now() + touchLabelMs };
   });
 
   function crosshair(x, y, clock) {
@@ -56,6 +48,7 @@ function createMapPointer(map, ctx, view, touchLabelMs, labelAt) {
     if (touch && performance.now() >= touch.until) touch = null;
     if (!mouse && !touch) return;
     const point = mouse ? mapPoint(mouse) : touch.point;
+    if (!point) return;
     const x = Math.round(point.x);
     const y = Math.round(point.y);
     if (mouse) crosshair(x, y, clock);
@@ -77,5 +70,5 @@ function createMapPointer(map, ctx, view, touchLabelMs, labelAt) {
     ctx.fillText(label, left, baseline);
   }
 
-  return { mapPoint, draw };
+  return { draw };
 }

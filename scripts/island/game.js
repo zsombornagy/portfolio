@@ -3,11 +3,8 @@ function startIsland(projects, { openProject, dialog }, island) {
   const canvas = map.querySelector('canvas');
   const walkingWidth = canvas.width;
   const walkingHeight = canvas.height;
-  canvas.width = seaView.width;
-  canvas.height = seaView.height;
-  const ctx = canvas.getContext('2d');
-  ctx.translate(-seaView.x, -seaView.y);
   const view = { x: 0, y: 0, width: walkingWidth, height: walkingHeight };
+  const screen = createCrtScreen(canvas, view, island.crt_curvature ?? 0.04);
   let zoomProgress = 0;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const stops = projects.map((project) => project.landmark);
@@ -27,14 +24,13 @@ function startIsland(projects, { openProject, dialog }, island) {
   function moored() {
     return ship.x === harbor.berth.x && ship.y === harbor.berth.y && !route.length;
   }
-  // Keep the chart at its native pixel resolution and scale the visible window around its center.
+  // Expand the visible world around the center of the walking view.
   function applyZoom() {
     const t = zoomProgress * zoomProgress * (3 - 2 * zoomProgress);
     view.x = seaView.x * t;
     view.y = seaView.y * t;
     view.width = walkingWidth + (seaView.width - walkingWidth) * t;
     view.height = walkingHeight + (seaView.height - walkingHeight) * t;
-    canvas.style.transform = `scale(${seaView.width / view.width}, ${seaView.height / view.height})`;
   }
   function updateZoom(dt) {
     const target = aboard() ? 1 : 0;
@@ -46,7 +42,7 @@ function startIsland(projects, { openProject, dialog }, island) {
     applyZoom();
   }
   applyZoom();
-  const draw = createIslandRenderer(ctx, projects, reduced, island.terrain);
+  const draw = createIslandRenderer(screen.ctx, projects, reduced, island.terrain);
   function travel(end, project = -1) {
     if (!end) return;
     const start = route[0]?.links ? route[0] : nearest(player.x, player.y);
@@ -160,7 +156,7 @@ function startIsland(projects, { openProject, dialog }, island) {
     if (dock) return 'dock';
     return aboard() ? -1 : landmarkAt(x, y);
   }
-  const pointer = createMapPointer(map, ctx, view, island.touch_label_ms, ({ x, y }) => {
+  const pointer = createMapPointer(map, screen, view, island.touch_label_ms, ({ x, y }) => {
     const pirate = pirates.findLast((p) => Math.abs(p.x - x) <= 2 && y >= p.y - 5 && y <= p.y + 1);
     if (pirate) return pirate.name;
     const target = targetAt(x, y);
@@ -174,8 +170,10 @@ function startIsland(projects, { openProject, dialog }, island) {
     return '';
   });
   map.onclick = (e) => {
-    const { x, y } = pointer.mapPoint(e),
-      index = targetAt(x, y);
+    const point = screen.mapPoint(e);
+    if (!point) return;
+    const { x, y } = point;
+    const index = targetAt(x, y);
     if (index === 'dock' || (index === 'ship' && (!aboard() || moored()))) {
       usePort();
     } else if (aboard()) {
@@ -203,6 +201,7 @@ function startIsland(projects, { openProject, dialog }, island) {
     }
     draw(player, pirates, clock, ship, aboard());
     pointer.draw(clock, dialog.open);
+    screen.present();
     frame = requestAnimationFrame(tick);
   }
   function resume() {
@@ -217,5 +216,6 @@ function startIsland(projects, { openProject, dialog }, island) {
   }).observe(map);
   document.addEventListener('visibilitychange', resume);
   draw(player, pirates, clock, ship, aboard());
+  screen.present();
   resume();
 }

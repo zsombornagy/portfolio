@@ -113,6 +113,7 @@ project_dialog:
 island:
   description: Pixel-art island at night
   terrain: assets/images/project-island.png
+  crt_curvature: 0.04   # Fraction of the screen height inset at each outer corner.
   ship_name: The Unsinkable II
   dock_label: dock
   fork_label: fork
