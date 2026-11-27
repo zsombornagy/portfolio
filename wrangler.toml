@@ -1,0 +1,9 @@
+name = "portfolio"
+compatibility_date = "2026-11-27"
+
+[build]
+command = "ruby scripts/build.rb --dist"
+watch_dir = ["portfolio.yml", "templates", "scripts", "styles", "assets"]
+
+[assets]
+directory = "./dist"

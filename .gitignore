@@ -10,3 +10,7 @@ Desktop.ini
 
 # Original screenshots used to prepare the project galleries
 /_inbox/
+
+# Wrangler build output and local state
+/dist/
+/.wrangler/

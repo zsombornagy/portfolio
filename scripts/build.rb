@@ -1,6 +1,7 @@
 # Build the deployable index.html from portfolio.yml using the Ruby standard library.
 require 'cgi'
 require 'erb'
+require 'fileutils'
 require 'json'
 require 'tempfile'
 require 'yaml'
@@ -11,6 +12,7 @@ def h(value)
 end
 
 root = File.expand_path('..', __dir__)
+abort 'Usage: ruby scripts/build.rb [--dist]' unless ARGV.empty? || ARGV == ['--dist']
 content = YAML.safe_load(File.read(File.join(root, 'portfolio.yml'), encoding: 'UTF-8'))
 site, hero, work, experience, about, contact, theme, gallery, island =
   %w[site hero work experience about contact theme gallery island].map { |key| content.fetch(key) }
@@ -39,10 +41,23 @@ runtime_data = JSON.pretty_generate(
 
 template = File.read(File.join(root, 'templates/index.html.erb'), encoding: 'UTF-8')
 page = ERB.new(template, trim_mode: '-').result(binding)
+output = root
+if ARGV == ['--dist']
+  output = File.join(root, 'dist')
+  FileUtils.rm_rf(output)
+  FileUtils.mkdir_p(output)
+  Dir.glob(['assets/**/*', 'styles/**/*.css', 'scripts/**/*.js'], base: root).each do |path|
+    source = File.join(root, path)
+    next unless File.file?(source)
+    target = File.join(output, path)
+    FileUtils.mkdir_p(File.dirname(target))
+    FileUtils.cp(source, target)
+  end
+end
 # A failed rebuild leaves the previously published page intact.
-Tempfile.create(['.portfolio-', '.html'], root) do |file|
+Tempfile.create(['.portfolio-', '.html'], output) do |file|
   file.write(page)
   file.close
   File.chmod(0644, file.path)
-  File.rename(file.path, File.join(root, 'index.html'))
+  File.rename(file.path, File.join(output, 'index.html'))
 end

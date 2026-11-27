@@ -8,4 +8,6 @@ After editing, run this command from the repository root with Ruby installed.
 ruby scripts/build.rb
 ```
 
-Open or refresh `index.html` to preview. Commit the regenerated `index.html` alongside `portfolio.yml` and publish the static site as usual. The generator uses Ruby’s standard library. Layout changes belong in `templates/index.html.erb` and `styles/`.
+Open or refresh `index.html` to preview. The generator uses Ruby’s standard library. Layout changes belong in `templates/index.html.erb` and `styles/`.
+
+Cloudflare Workers Builds runs `npx wrangler deploy` for pushes to `main`. The build hook in `wrangler.toml` runs `ruby scripts/build.rb --dist` and publishes the freshly generated HTML, browser scripts, styles, and assets from `dist/`. A content-only change to `portfolio.yml` is enough to update the deployed site. Keep the Cloudflare dashboard’s separate build command empty.
