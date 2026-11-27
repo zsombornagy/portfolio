@@ -137,7 +137,7 @@
         <div>
           <p><%= h contact['availability'] %></p>
           <div class="contact-links">
-            <a class="email" href="mailto:<%= h contact['email'] %>"><%= h contact['email'] %></a>
+            <a class="primary email" href="mailto:<%= h contact['email'] %>"><%= h contact['email'] %></a>
 <% contact.fetch('links').each do |link| -%>
             <a class="secondary" href="<%= h link['url'] %>"><%= h link['label'] %></a>
 <% end -%>

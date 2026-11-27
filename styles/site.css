@@ -497,19 +497,15 @@ footer p {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 22px;
+  gap: 10px 12px;
 }
 .contact-links .secondary {
   margin-left: 0;
 }
 .email {
-  font-size: clamp(20px, 2vw, 24px);
+  color: #fff;
+  background: color-mix(in srgb, var(--accent) 82%, var(--ink));
   overflow-wrap: anywhere;
-  text-decoration: underline var(--accent);
-  text-underline-offset: 0.2em;
-}
-.email:is(:hover, :focus-visible) {
-  text-decoration-color: currentColor;
 }
 
 dialog {
