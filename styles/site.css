@@ -165,16 +165,21 @@ nav a,
 .contactlink {
   font-weight: bold;
 }
-nav a:hover,
-.contactlink:hover {
+nav a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 .contactlink {
-  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
   white-space: nowrap;
-  border: 1px solid currentColor;
-  padding: 6px 12px;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
+.contactlink:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
 }
 
 .stage {
@@ -717,8 +722,7 @@ dialog.closing::backdrop {
     display: none;
   }
   .contactlink {
-    font-size: 13px;
-    padding: 5px 8px;
+    font-size: 14px;
   }
   .top::after {
     width: 100%;
@@ -807,8 +811,5 @@ dialog.closing::backdrop {
 @media (max-width: 400px) {
   .top {
     gap: 8px;
-  }
-  .contactlink {
-    padding-inline: 6px;
   }
 }
