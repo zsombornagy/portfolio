@@ -5,7 +5,7 @@ site:
   language: en
   title: Zsombor Nagy — Software Developer
   description: >-
-    Explore native iOS apps, Unity games, and interactive 3D projects by Zsombor Nagy,
+    Explore native iOS apps, Unity games, and interactive projects by Zsombor Nagy,
     a software developer based in Poland.
   brand: zsombor42.dev
   home_label: "{brand} home"
@@ -18,7 +18,7 @@ hero:
   first_name: Zsombor
   last_name: Nagy
   role: Software Developer
-  introduction: I build native iOS apps, Unity games, and interactive 3D experiences.
+  introduction: I build native iOS apps, Unity games, and interactive experiences.
   work_link: Explore my work
   facts:
     - { label: Building software since, value: 2005 }
@@ -50,34 +50,35 @@ experience:
       dates: 2014–2024
       role: Unity Developer
       description: >-
-        Built educational mobile games and contributed to VR projects with a small international team.
+        Built educational mobile games and contributed to VR projects. Our small international
+        team developed games for iOS, Android, Nintendo Switch, and Steam.
     - company: Orro World
       dates: 2018–2024
       role: Unity Developer
-      description: Sole programmer on a Unity-based 3D meditation app.
+      description: Main programmer on a Unity-based 3D meditation app.
     - company: Delivery Creatives Kft.
       dates: 2012–2014
       role: Web Developer
-      description: Developed web applications using Ruby on Rails.
+      description: Developed a transport logistics web application using Ruby on Rails.
     - company: NIIF Institute
       dates: 2005–2012
       role: Research Associate
-      description: Researched distributed computing and developed software in Python and C++.
+      description: Worked on distributed computing research in Python and C++.
 
 about:
   eyebrow: BACKGROUND
   heading: About me
   introduction: >-
-    I’m a Hungarian software developer based in Poland. I like making graphics-heavy apps feel
-    responsive.
+    I’m a Hungarian software developer based in Poland. I obsess over the details because I
+    care about how the software feels to use.
   background: >-
     Since 2012 I’ve worked independently and with small international teams. Before that, I
-    researched distributed computing at the NIIF Institute.
+    did distributed computing research at the NIIF Institute in Budapest.
   details:
     - heading: Education
       text: M.Sc. in Computer Engineering · Budapest University of Technology and Economics · 2005
     - heading: Languages
-      text: Hungarian (native), English (fluent), Polish (beginner to intermediate).
+      text: Hungarian (native), English (fluent), Polish (beginner).
 
 contact:
   eyebrow: CONTACT
@@ -162,8 +163,7 @@ projects:
     short: Investigate clues with Jerry and Maya and narrow down the suspects.
     role: Unity Developer · Gro Play
     body: >-
-      I contributed to JerryMaya Detective Agency as part of a small multidisciplinary
-      team developing educational games for iOS and Android.
+      I worked on the iOS and Android game as part of Gro Play’s multidisciplinary team.
     tags: ["Unity", "C#", "iOS", "Android"]
     catalog: gro_play
     motif: "⌕"
@@ -183,8 +183,7 @@ projects:
     short: Bringing a VR cooking game to Pico.
     role: Unity Developer · Gro Play / Resolution Games
     body: >-
-      I helped port Cook-Out to Pico through Gro Play’s collaboration with Resolution
-      Games.
+      I helped port Cook-Out to Pico through Gro Play’s collaboration with Resolution Games.
     tags: ["Unity", "VR", "Pico"]
     url: https://www.resolutiongames.com/cookout
     motif: "◈"
@@ -204,8 +203,7 @@ projects:
     short: Explore a village, build with blocks, and program a garden robot.
     role: Unity Developer · Gro Play
     body: >-
-      Grow Planet was one of the educational titles I worked on at Gro Play, building
-      mobile experiences in Unity and C#.
+      At Gro Play, I worked on Grow Planet, an educational game designed for schools.
     tags: ["Unity", "C#", "Education"]
     catalog: gro_play
     motif: "◉"
@@ -223,10 +221,10 @@ projects:
     type: 3D
     label: UNITY · INTERACTIVE 3D
     short: A meditation app with 3D sound gardens, built in Unity.
-    role: Sole programmer · Orro World · 2018–2024
+    role: Main programmer · Orro World · 2018–2024
     body: >-
-      From 2018 to 2024, I was the sole programmer on Orro World. I built the systems that
-      let people explore its 3D sound gardens and listen to guided meditations.
+      From 2018 to 2024, I was the main programmer on Orro World. I built the systems that
+      let people explore its 3D gardens and listen to guided meditations.
     tags: ["Unity", "C#", "Interactive 3D"]
     url: https://orroworld.com/
     motif: "◌"
@@ -309,8 +307,8 @@ projects:
     short: Design colorful flowers and watch bees visit them.
     role: Unity Developer · Gro Play
     body: >-
-      I was part of the Gro Play team behind this garden game. Children choose the shape
-      and color of petals for flowers that grow in their meadow.
+      I was part of the Gro Play team behind this garden game. Children paint petals for
+      flowers in their meadow and learn how bees pollinate them.
     tags: ["Unity", "C#", "Mobile"]
     catalog: gro_play
     motif: "✿"
