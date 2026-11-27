@@ -61,7 +61,7 @@ function createIslandRenderer(ctx, projects, visitedProjects, reduced) {
   })).filter((p) => !onLand(p.x, p.y) && !onLand(p.x + 6, p.y));
   function ground(clock) {
     ctx.fillStyle = '#010419';
-    ctx.fillRect(0, 0, 288, 181);
+    ctx.fillRect(seaView.x, seaView.y, seaView.width, seaView.height);
     if (terrain.complete && terrain.naturalWidth) ctx.drawImage(terrain, 0, 0);
     for (const { x, y, i } of ripples) {
       const swell = Math.sin(clock * 1.6 + i * 0.7);
@@ -278,10 +278,6 @@ function createIslandRenderer(ctx, projects, visitedProjects, reduced) {
     }
   }
   function draw(player, pirates, clock, ship, aboard) {
-    if (aboard) {
-      ctx.fillStyle = '#010419';
-      ctx.fillRect(seaView.x, seaView.y, seaView.width, seaView.height);
-    }
     ground(clock);
     fish(clock);
     drawDock();
