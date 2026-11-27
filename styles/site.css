@@ -511,6 +511,24 @@ footer.block > div + div {
 footer p {
   margin-bottom: 14px;
 }
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+}
+.contact-links .secondary {
+  margin-left: 0;
+}
+.email {
+  font-size: clamp(20px, 2vw, 24px);
+  overflow-wrap: anywhere;
+  text-decoration: underline var(--accent);
+  text-underline-offset: 0.2em;
+}
+.email:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
 
 dialog {
   color: var(--ink);
