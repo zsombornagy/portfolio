@@ -1,6 +1,10 @@
 function createRoadNetwork(stops) {
   const roads = [
     [
+      [62, 111],
+      [harbor.landing.x, harbor.landing.y],
+    ],
+    [
       [36, 82],
       [43, 66],
       [46, 53],

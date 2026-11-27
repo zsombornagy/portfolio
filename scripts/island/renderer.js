@@ -1,156 +1,4 @@
 function createIslandRenderer(ctx, projects, visitedProjects, reduced) {
-  const shore = [
-    [8, 45],
-    [15, 36],
-    [18, 32],
-    [29, 22],
-    [34, 19],
-    [44, 11],
-    [48, 9],
-    [61, 8],
-    [67, 8],
-    [82, 9],
-    [87, 9],
-    [100, 6],
-    [106, 6],
-    [121, 7],
-    [127, 8],
-    [141, 14],
-    [146, 15],
-    [154, 13],
-    [158, 12],
-    [168, 7],
-    [172, 6],
-    [184, 7],
-    [188, 8],
-    [196, 15],
-    [198, 18],
-    [200, 29],
-    [200, 33],
-    [202, 41],
-    [203, 44],
-    [211, 47],
-    [215, 48],
-    [223, 46],
-    [226, 45],
-    [232, 41],
-    [234, 40],
-    [241, 42],
-    [244, 43],
-    [250, 50],
-    [252, 53],
-    [256, 60],
-    [257, 63],
-    [254, 70],
-    [252, 72],
-    [242, 77],
-    [238, 78],
-    [227, 81],
-    [223, 81],
-    [212, 79],
-    [208, 78],
-    [198, 72],
-    [194, 71],
-    [185, 68],
-    [181, 68],
-    [168, 68],
-    [163, 69],
-    [153, 72],
-    [150, 74],
-    [144, 78],
-    [143, 80],
-    [145, 87],
-    [146, 91],
-    [150, 102],
-    [151, 105],
-    [154, 112],
-    [155, 115],
-    [161, 122],
-    [164, 125],
-    [177, 130],
-    [182, 131],
-    [192, 131],
-    [196, 130],
-    [205, 126],
-    [208, 123],
-    [215, 114],
-    [218, 111],
-    [221, 103],
-    [224, 100],
-    [232, 97],
-    [235, 95],
-    [242, 88],
-    [245, 87],
-    [252, 89],
-    [255, 90],
-    [257, 97],
-    [258, 100],
-    [255, 105],
-    [256, 107],
-    [263, 111],
-    [266, 113],
-    [275, 121],
-    [278, 125],
-    [280, 134],
-    [280, 137],
-    [274, 144],
-    [272, 147],
-    [264, 156],
-    [261, 160],
-    [254, 171],
-    [251, 174],
-    [245, 176],
-    [242, 177],
-    [231, 175],
-    [226, 174],
-    [216, 169],
-    [212, 167],
-    [200, 161],
-    [194, 160],
-    [180, 158],
-    [174, 157],
-    [160, 154],
-    [155, 153],
-    [145, 154],
-    [141, 155],
-    [130, 157],
-    [126, 158],
-    [117, 161],
-    [113, 160],
-    [105, 158],
-    [102, 156],
-    [94, 152],
-    [91, 150],
-    [86, 145],
-    [83, 144],
-    [75, 141],
-    [72, 140],
-    [66, 136],
-    [64, 133],
-    [62, 125],
-    [60, 122],
-    [56, 116],
-    [54, 114],
-    [48, 109],
-    [45, 107],
-    [34, 104],
-    [29, 102],
-    [16, 100],
-    [12, 98],
-    [8, 93],
-    [8, 91],
-    [11, 84],
-    [13, 81],
-    [16, 78],
-    [16, 76],
-    [12, 71],
-    [12, 69],
-    [14, 62],
-    [14, 60],
-    [11, 56],
-    [10, 54],
-    [7, 48],
-  ];
   const moonlit = {
     '#28556e': '#111854',
     '#346780': '#24358b',
@@ -314,15 +162,6 @@ function createIslandRenderer(ctx, projects, visitedProjects, reduced) {
       }
     }
   }
-  function onLand(x, y) {
-    let inside = false;
-    for (let i = 0, j = shore.length - 1; i < shore.length; j = i++) {
-      const [ax, ay] = shore[i],
-        [bx, by] = shore[j];
-      if (ay > y !== by > y && x < ((bx - ax) * (y - ay)) / (by - ay) + ax) inside = !inside;
-    }
-    return inside;
-  }
   function drawWalker(walker, band) {
     const x = Math.round(walker.x) - 1,
       y = Math.round(walker.y);
@@ -404,28 +243,51 @@ function createIslandRenderer(ctx, projects, visitedProjects, reduced) {
       ctx.fillRect(x, y - 2, 1, 1);
     }
   }
-  function drawPrizeShip(clock) {
+  function drawShip(ship, aboard, clock) {
     if (visitedProjects.size !== projects.length) return;
     const bob = reduced.matches ? 0 : Math.round(Math.sin(clock * 1.4) * 0.7);
+    if (ship.x === harbor.berth.x && ship.y === harbor.berth.y) {
+      // Bridge the last few pixels between the landing and the deck.
+      for (let i = 0; i <= 6; i++) {
+        ctx.fillStyle = i % 2 ? '#78553a' : '#59432e';
+        ctx.fillRect(harbor.landing.x - i, harbor.landing.y + i, 2, 1);
+      }
+    }
     ctx.fillStyle = '#17304c';
-    ctx.fillRect(37, 128, 13, 1);
+    const center = Math.round(ship.x);
+    const waterline = Math.round(ship.y);
+    ctx.fillRect(center - 6, waterline + 2, 13, 1);
     shipSprite.forEach((row, y) => {
       for (let x = 0; x < row.length; x++) {
         const color = shipColors[row[x]];
         if (color) {
           ctx.fillStyle = color;
-          ctx.fillRect(35 + x, 116 + y + bob, 1, 1);
+          ctx.fillRect(center + ship.facing * (x - 8), waterline - 10 + y + bob, 1, 1);
         }
       }
     });
+    if (aboard) {
+      drawWalker(
+        {
+          x: center + ship.facing * harbor.deckOffset.x,
+          y: waterline + harbor.deckOffset.y + bob,
+          steps: 0,
+        },
+        '#c63c26',
+      );
+    }
   }
-  function draw(player, pirates, clock) {
+  function draw(player, pirates, clock, ship, aboard) {
+    if (aboard) {
+      ctx.fillStyle = '#010419';
+      ctx.fillRect(seaView.x, seaView.y, seaView.width, seaView.height);
+    }
     ground(clock);
     fish(clock);
     drawDock();
-    drawPrizeShip(clock);
+    drawShip(ship, aboard, clock);
     for (const pirate of pirates) drawWalker(pirate, pirate.band);
-    let drawn = false;
+    let drawn = aboard;
     for (const project of scenery) {
       if (!drawn && project.landmark.y > player.y) {
         drawWalker(player, '#c63c26');

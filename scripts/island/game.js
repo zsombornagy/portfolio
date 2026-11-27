@@ -1,6 +1,10 @@
 function startIsland(projects, { visitedProjects, visitProject, dialog }) {
   const map = document.querySelector('#map');
-  const ctx = map.querySelector('canvas').getContext('2d');
+  const canvas = map.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  const instructions = document.querySelector('#instructions');
+  const walkingInstructions = instructions.textContent;
+  const shipAction = document.querySelector('#ship-action');
   const place = document.querySelector('#place');
   const score = document.querySelector('#score');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -12,6 +16,23 @@ function startIsland(projects, { visitedProjects, visitProject, dialog }) {
     clock = 30;
 
   const { doors, nearest, pathBetween } = createRoadNetwork(stops);
+  const landing = nearest(harbor.landing.x, harbor.landing.y);
+  const ship = { ...harbor.berth, facing: 1, steps: 0 };
+  let findSeaRoute;
+  let mode = 'walking';
+  function aboard() {
+    return mode === 'sailing' || mode === 'returning';
+  }
+  function moored() {
+    return ship.x === harbor.berth.x && ship.y === harbor.berth.y && !route.length;
+  }
+  function setSeaView(atSea) {
+    canvas.width = atSea ? seaView.width : 288;
+    canvas.height = atSea ? seaView.height : 181;
+    if (atSea) ctx.translate(-seaView.x, -seaView.y);
+    hovered = -1;
+    shownLabel = -2;
+  }
   const draw = createIslandRenderer(ctx, projects, visitedProjects, reduced);
   const reward = document.querySelector('#reward');
   const mapLabel = map.querySelector('.map-label');
@@ -19,16 +40,20 @@ function startIsland(projects, { visitedProjects, visitProject, dialog }) {
   function updateMapLabel() {
     if (shownLabel === hovered) return;
     shownLabel = hovered;
-    mapLabel.hidden = hovered < 0;
+    mapLabel.hidden = hovered === -1;
     if (mapLabel.hidden) return;
-    const { x, y } = stops[hovered];
-    mapLabel.textContent = projects[hovered].name;
-    const left = (x * map.clientWidth) / 288 - mapLabel.offsetWidth / 2;
+    const atPort = hovered === 'port';
+    const { x, y } = atPort ? harbor.landing : stops[hovered];
+    const origin = aboard() ? seaView : { x: 0, y: 0 };
+    mapLabel.textContent = atPort ? 'Southwest dock' : projects[hovered].name;
+    const left = ((x - origin.x) * map.clientWidth) / canvas.width - mapLabel.offsetWidth / 2;
     mapLabel.style.left =
       Math.max(4, Math.min(map.clientWidth - mapLabel.offsetWidth - 4, left)) + 'px';
     mapLabel.style.top =
-      Math.min(((y + 5) * map.clientHeight) / 181, map.clientHeight - mapLabel.offsetHeight - 3) +
-      'px';
+      Math.min(
+        ((y - origin.y + 5) * map.clientHeight) / canvas.height,
+        map.clientHeight - mapLabel.offsetHeight - 3,
+      ) + 'px';
   }
   new ResizeObserver(() => {
     shownLabel = -2;
@@ -39,12 +64,35 @@ function startIsland(projects, { visitedProjects, visitProject, dialog }) {
       (h) => Math.abs(player.x - h.x) <= 6 && player.y >= h.y + 1 && player.y <= h.y + 8,
     );
     const name = near < 0 ? 'Exploring the island' : projects[near].name;
-    const title =
+    let title =
       destination >= 0
         ? 'Walking to ' + projects[destination].name
         : name + (visitedProjects.has(name) ? ' · ✓ Visited' : '');
+    let help = walkingInstructions;
+    let action = 'Board ship';
+    if (mode === 'boarding') title = 'Walking to The Scope Creep';
+    if (mode === 'disembarking') title = 'Going ashore';
+    if (aboard()) {
+      if (moored()) {
+        title = 'On deck at the southwest dock';
+        help = 'Choose open water to set sail, or go ashore here.';
+        action = 'Go ashore';
+      } else {
+        title =
+          mode === 'returning' ? 'Returning to the southwest dock' : 'At sea on The Scope Creep';
+        help = 'Choose open water to sail. Select the southwest dock to return.';
+        action = 'Return to port';
+      }
+    } else if (visitedProjects.size === projects.length) {
+      help = 'Choose a landmark to visit, or board your ship at the southwest dock.';
+    }
+    if (instructions.textContent !== help) instructions.textContent = help;
     if (place.textContent !== title) place.textContent = title;
     const earned = visitedProjects.size === projects.length;
+    const busy = mode === 'boarding' || mode === 'returning' || mode === 'disembarking';
+    if (shipAction.hidden !== !earned) shipAction.hidden = !earned;
+    if (shipAction.disabled !== busy) shipAction.disabled = busy;
+    if (shipAction.textContent !== action) shipAction.textContent = action;
     const progress = visitedProjects.size + ' / ' + projects.length + ' visited';
     if (score.textContent !== progress) score.textContent = progress;
     const hint = earned
@@ -54,10 +102,52 @@ function startIsland(projects, { visitedProjects, visitProject, dialog }) {
   }
   function travel(end, project = -1) {
     if (!end) return;
-    route = pathBetween(route[0] || nearest(player.x, player.y), end);
+    const start = route[0]?.links ? route[0] : nearest(player.x, player.y);
+    route = pathBetween(start, end);
+    mode = 'walking';
     destination = project;
     updateStatus();
   }
+  function boardShip() {
+    travel(landing);
+    route.push({
+      x: harbor.berth.x + harbor.deckOffset.x,
+      y: harbor.berth.y + harbor.deckOffset.y,
+    });
+    mode = 'boarding';
+    hovered = -1;
+    updateStatus();
+  }
+
+  function sailTo(target, returning = false) {
+    findSeaRoute ??= createSeaNavigator();
+    const course = findSeaRoute(ship, target);
+    if (!course) {
+      instructions.textContent = 'Choose open water with room for the hull.';
+      return;
+    }
+    route = course;
+    mode = returning ? 'returning' : 'sailing';
+    updateStatus();
+  }
+
+  function usePort() {
+    if (visitedProjects.size !== projects.length) return;
+    if (!aboard()) {
+      boardShip();
+    } else if (moored()) {
+      player.x = ship.x + ship.facing * harbor.deckOffset.x;
+      player.y = ship.y + harbor.deckOffset.y;
+      route = [landing];
+      mode = 'disembarking';
+      ship.facing = 1;
+      setSeaView(false);
+      updateStatus();
+    } else {
+      sailTo(harbor.berth, true);
+    }
+  }
+  shipAction.addEventListener('click', usePort);
   function advance(walker, path, distance) {
     while (path.length && distance > 0) {
       const next = path[0],
@@ -108,8 +198,22 @@ function startIsland(projects, { visitedProjects, visitProject, dialog }) {
   }
   function move(dt) {
     if (!route.length || dialog.open) return;
+    if (aboard()) {
+      advance(ship, route, dt * 48);
+      if (!route.length) {
+        if (moored()) ship.facing = 1;
+        mode = 'sailing';
+        updateStatus();
+      }
+      return;
+    }
     advance(player, route, dt * 38);
-    if (!route.length && destination >= 0) {
+    if (!route.length && mode === 'boarding') {
+      mode = 'sailing';
+      setSeaView(true);
+    } else if (!route.length && mode === 'disembarking') {
+      mode = 'walking';
+    } else if (!route.length && destination >= 0) {
       const arrived = destination;
       destination = -1;
       hovered = -1;
@@ -119,22 +223,42 @@ function startIsland(projects, { visitedProjects, visitProject, dialog }) {
   }
   function mapPoint(e) {
     const r = map.getBoundingClientRect();
-    return { x: ((e.clientX - r.left) * 288) / r.width, y: ((e.clientY - r.top) * 181) / r.height };
+    return {
+      x: ((e.clientX - r.left) * canvas.width) / r.width + (aboard() ? seaView.x : 0),
+      y: ((e.clientY - r.top) * canvas.height) / r.height + (aboard() ? seaView.y : 0),
+    };
   }
   function landmarkAt(x, y) {
     return stops.findIndex((h) => Math.abs(h.x - x) <= 9 && y >= h.y - 15 && y <= h.y + 4);
   }
+  function targetAt(x, y) {
+    if (visitedProjects.size === projects.length) {
+      const dock = Math.abs(x - harbor.landing.x) <= 9 && Math.abs(y - harbor.landing.y) <= 5;
+      const berthedShip =
+        ship.x === harbor.berth.x &&
+        ship.y === harbor.berth.y &&
+        Math.abs(x - ship.x) <= 10 &&
+        y >= ship.y - 12 &&
+        y <= ship.y + 4;
+      if (dock || berthedShip) return 'port';
+    }
+    return aboard() ? -1 : landmarkAt(x, y);
+  }
   map.onpointermove = (e) => {
     const { x, y } = mapPoint(e);
-    hovered = landmarkAt(x, y);
+    hovered = targetAt(x, y);
   };
   map.onpointerleave = () => {
     hovered = -1;
   };
   map.onclick = (e) => {
     const { x, y } = mapPoint(e),
-      index = landmarkAt(x, y);
-    if (index >= 0) {
+      index = targetAt(x, y);
+    if (index === 'port') {
+      usePort();
+    } else if (aboard()) {
+      sailTo({ x, y });
+    } else if (index >= 0) {
       hovered = index;
       travel(doors[index], index);
     } else {
@@ -156,7 +280,7 @@ function startIsland(projects, { visitedProjects, visitProject, dialog }) {
       clock += dt;
       if (!dialog.open) roam(dt);
     }
-    draw(player, pirates, clock);
+    draw(player, pirates, clock, ship, aboard());
     updateMapLabel();
     frame = requestAnimationFrame(tick);
   }
@@ -172,7 +296,7 @@ function startIsland(projects, { visitedProjects, visitProject, dialog }) {
   }).observe(map);
   document.addEventListener('visibilitychange', resume);
   updateStatus();
-  draw(player, pirates, clock);
+  draw(player, pirates, clock, ship, aboard());
   updateMapLabel();
   resume();
 }

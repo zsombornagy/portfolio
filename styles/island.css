@@ -76,3 +76,17 @@
   text-align: center;
   text-shadow: 0 1px 1px #000;
 }
+
+#ship-action {
+  flex: none;
+  padding: 8px 12px;
+  color: var(--mint);
+  background: #173129;
+  border: 1px solid #477e6c;
+  border-radius: 5px;
+  font-size: 13px;
+}
+#ship-action:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
