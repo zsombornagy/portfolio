@@ -391,6 +391,8 @@ dialog.closing::backdrop {
 }
 .close {
   touch-action: manipulation;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
   position: absolute;
   top: 12px;
   right: 12px;
@@ -401,10 +403,20 @@ dialog.closing::backdrop {
   height: 44px;
   padding: 0;
   line-height: 1;
-  border: 1px solid #939da3;
+  border: 0;
   border-radius: 50%;
   font-size: 24px;
   background: #0a1018;
+}
+.close:focus-visible {
+  outline: none;
+  background: var(--txt);
+  color: var(--bg);
+}
+@media (forced-colors: active) {
+  .close:focus-visible {
+    outline: 2px solid Highlight;
+  }
 }
 .detailbody {
   padding: 24px;
