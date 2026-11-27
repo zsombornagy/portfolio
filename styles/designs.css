@@ -1,0 +1,274 @@
+@font-face {
+  font-family: 'Archivo Black';
+  src: url('../assets/fonts/archivo-black/ArchivoBlack-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+.top {
+  gap: clamp(16px, 2.4vw, 36px);
+}
+.design-picker,
+.design-options {
+  display: flex;
+  align-items: center;
+}
+.design-picker[hidden] {
+  display: none;
+}
+.design-picker {
+  gap: 9px;
+  font: 12px/1.2 var(--mono);
+  white-space: nowrap;
+}
+#design-label {
+  color: var(--dim);
+}
+.design-options {
+  padding: 2px;
+  border: 1px solid var(--control-edge, var(--line));
+  border-radius: 6px;
+}
+.design-options label {
+  position: relative;
+  cursor: pointer;
+}
+.design-options input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+.design-options span {
+  display: grid;
+  place-items: center;
+  min-height: 30px;
+  padding: 0 8px;
+  border-radius: 3px;
+  color: var(--dim);
+}
+.design-options label:hover span,
+.design-options input:focus-visible + span {
+  color: var(--txt);
+  text-decoration: underline;
+}
+.design-options input:checked + span {
+  background: var(--mint);
+  color: var(--on-accent, #07251d);
+  font-weight: bold;
+}
+.design-options input:focus-visible + span {
+  outline: 2px solid var(--txt);
+  outline-offset: 1px;
+}
+@media (max-width: 900px) {
+  .top {
+    height: auto;
+    flex-wrap: wrap;
+    padding-block: 12px;
+    gap: 8px 22px;
+  }
+  .design-picker {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+@media (max-width: 620px) {
+  .design-picker {
+    justify-content: space-between;
+  }
+  .design-options span {
+    min-height: 36px;
+  }
+}
+@media (max-width: 400px) {
+  .top {
+    column-gap: 8px;
+  }
+  .design-picker {
+    gap: 4px;
+    font-size: 11px;
+  }
+  .design-options span {
+    padding-inline: 6px;
+  }
+  h1 {
+    font-size: clamp(54px, 17vw, 68px);
+  }
+}
+
+:root:is([data-design='magazine'], [data-design='early-web']) {
+  color-scheme: light;
+  --nav-text: var(--txt);
+  --intro-text: var(--dim);
+  --control-text: var(--txt);
+  --control-edge: var(--line);
+  --active-edge: var(--mint);
+  --close-fill: var(--panel);
+}
+:is([data-design='magazine'], [data-design='early-web'])
+  :is(
+    .primary,
+    .secondary,
+    .contactlink,
+    .filters button,
+    .tags span,
+    .card,
+    dialog,
+    .close,
+    .design-options,
+    .design-options span
+  ) {
+  border-radius: 0;
+}
+
+/* Heavy display type, spot ink, paper and halftone screens. */
+:root[data-design='magazine'] {
+  --panel: #fff9e9;
+  --strip: var(--txt);
+  --active-fill: #f2dbbd;
+  --on-accent: #fff9e9;
+}
+[data-design='magazine'] body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background-image: radial-gradient(#77613a18 0.6px, transparent 0.85px);
+  background-size: 4px 4px;
+}
+[data-design='magazine'] header {
+  box-shadow:
+    inset 0 4px var(--mint),
+    inset 0 -2px var(--txt);
+}
+[data-design='magazine'] :is(.brand, h1, h2, .card h3) {
+  font-family: 'Archivo Black', 'Arial Black', sans-serif;
+  font-weight: 400;
+}
+[data-design='magazine'] .hero {
+  background: radial-gradient(ellipse at 80% 62%, #c9a66f36, transparent 63%);
+}
+[data-design='magazine'] h1 {
+  font-size: clamp(56px, 7vw, 102px);
+  letter-spacing: -0.075em;
+}
+[data-design='magazine'] h1 em {
+  text-shadow:
+    2px 2px var(--bg),
+    3px 3px var(--txt);
+}
+[data-design='magazine'] .eyebrow {
+  font-weight: bold;
+}
+[data-design='magazine'] .eyebrow i {
+  height: 7px;
+  background: repeating-linear-gradient(125deg, var(--mint) 0 3px, transparent 3px 5px);
+}
+[data-design='magazine'] #map {
+  outline: 1px solid var(--txt);
+  outline-offset: 3px;
+  box-shadow: 7px 7px var(--mint);
+}
+[data-design='magazine'] .strip {
+  border-block: 3px double var(--bg);
+}
+[data-design='magazine'] .facts span {
+  color: var(--bg);
+  border-color: #797a70;
+}
+[data-design='magazine'] .facts strong,
+[data-design='magazine'] .dot {
+  color: #ffd397;
+}
+[data-design='magazine'] .dot {
+  background: currentColor;
+}
+[data-design='magazine'] :is(.primary, .card, dialog) {
+  border-color: var(--txt);
+  box-shadow: 3px 3px var(--txt);
+}
+[data-design='magazine'] .art {
+  border-bottom: 2px solid var(--txt);
+}
+[data-design='magazine'] .block + .block {
+  border-top: 3px double var(--txt);
+}
+[data-design='magazine'] :is(.filters button, .primary, .secondary, .contactlink) {
+  font-family: var(--mono);
+}
+[data-design='magazine'] .close {
+  box-shadow: inset 0 0 0 1px var(--txt);
+}
+
+/* Grey page, ink-blue hyperlinks and the raised controls of an early graphical browser. */
+:root[data-design='early-web'] {
+  --panel: #eeeeed;
+  --strip: #c5c6c9;
+  --active-fill: #fff;
+  --on-accent: white;
+  --nav-text: var(--mint);
+  --bevel: inset 1px 1px white, inset -1px -1px #505362;
+  --inset: inset 1px 1px #505362, inset -1px -1px white;
+}
+[data-design='early-web'] body {
+  font-family: 'Times New Roman', Times, serif;
+  background-image: repeating-conic-gradient(#82859820 0 25%, transparent 0 50%);
+  background-size: 3px 3px;
+}
+[data-design='early-web'] header,
+[data-design='early-web'] .strip {
+  background: var(--strip);
+  box-shadow: var(--bevel);
+}
+[data-design='early-web'] .hero {
+  background: transparent;
+}
+[data-design='early-web'] h1 {
+  font-weight: bold;
+  letter-spacing: -0.045em;
+  text-shadow: 2px 2px #fff;
+}
+[data-design='early-web'] h1 em {
+  font-style: italic;
+}
+[data-design='early-web'] :is(.brand, nav a, .secondary, .card h3) {
+  color: var(--mint);
+  text-decoration: underline;
+  text-underline-offset: 0.1em;
+}
+[data-design='early-web'] :is(.eyebrow, .kicker) {
+  color: #522863;
+}
+[data-design='early-web'] .eyebrow i {
+  height: 3px;
+  background: var(--mint);
+  box-shadow: 1px 1px white;
+}
+[data-design='early-web'] #map {
+  outline: 3px ridge #e1e1e4;
+}
+[data-design='early-web']
+  :is(.card, dialog, .primary, .contactlink, .filters button, .close, .design-options) {
+  box-shadow: var(--bevel);
+}
+[data-design='early-web'] .card:focus-visible h3 {
+  background: #fff4ae;
+}
+[data-design='early-web'] :is(.contactlink, .filters button, .close, .design-options) {
+  background: var(--strip);
+}
+[data-design='early-web'] .close:focus-visible {
+  background: var(--mint);
+  color: white;
+}
+[data-design='early-web']
+  :is(.design-options input:checked + span, .filters button[aria-pressed='true']) {
+  background: var(--mint);
+  color: white;
+  box-shadow: var(--inset);
+}
+[data-design='early-web'] .block + .block {
+  border-top: 3px groove white;
+}
+[data-design='early-web'] dialog::backdrop {
+  background: #24263898;
+  backdrop-filter: none;
+}

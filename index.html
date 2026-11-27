@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Generated from portfolio.yml by scripts/build.rb. Edit the YAML and rebuild. -->
-<html lang="en">
+<html lang="en" data-design="modern">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -9,16 +9,37 @@
     <meta name="description" content="Explore native iOS apps, Unity games, and interactive projects by Zsombor Nagy, a software developer based in Poland." />
     <link rel="stylesheet" href="styles/site.css" />
     <link rel="stylesheet" href="styles/island.css" />
+    <link rel="stylesheet" href="styles/designs.css" />
     <style>
       :root {
+        --gallery-fade: 700ms;
+      }
+      :root[data-design="modern"] {
+        --browser: #0a1018;
         --bg: #0b111a;
         --line: #29333e;
         --mint: #8de8c8;
         --txt: #f1f4f5;
         --dim: #acb6c1;
-        --gallery-fade: 700ms;
+      }
+      :root[data-design="magazine"] {
+        --browser: #f5efdf;
+        --bg: #f5efdf;
+        --line: #aaa18b;
+        --mint: #a72e20;
+        --txt: #20282a;
+        --dim: #4f4b42;
+      }
+      :root[data-design="early-web"] {
+        --browser: #c9cbcd;
+        --bg: #d8d9db;
+        --line: #858890;
+        --mint: #10248c;
+        --txt: #141426;
+        --dim: #333346;
       }
     </style>
+    <script src="scripts/design.js" data-designs="modern magazine early-web"></script>
     <script type="application/json" id="portfolio-data">
 {
   "projects": [
@@ -416,6 +437,23 @@
           <a href="#about">About</a>
         </nav>
         <a class="contactlink" href="#contact">Get in touch</a>
+        <div class="design-picker" role="radiogroup" aria-labelledby="design-label" hidden>
+          <span id="design-label">Site style</span>
+          <div class="design-options">
+            <label>
+              <input type="radio" name="design" value="modern" checked />
+              <span>Modern</span>
+            </label>
+            <label>
+              <input type="radio" name="design" value="magazine" />
+              <span>’80s print</span>
+            </label>
+            <label>
+              <input type="radio" name="design" value="early-web" />
+              <span>’90s web</span>
+            </label>
+          </div>
+        </div>
       </div>
     </header>
     <main id="home">

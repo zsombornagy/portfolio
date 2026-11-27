@@ -1,24 +1,31 @@
 <!doctype html>
 <!-- Generated from portfolio.yml by scripts/build.rb. Edit the YAML and rebuild. -->
-<html lang="<%= h site['language'] %>">
+<html lang="<%= h site['language'] %>" data-design="<%= h theme.fetch('default') %>">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="<%= h theme['browser'] %>" />
+    <meta name="theme-color" content="<%= h theme.fetch('designs').fetch(theme.fetch('default')).fetch('browser') %>" />
     <title><%= h site['title'] %></title>
     <meta name="description" content="<%= h site['description'] %>" />
     <link rel="stylesheet" href="styles/site.css" />
     <link rel="stylesheet" href="styles/island.css" />
+    <link rel="stylesheet" href="styles/designs.css" />
     <style>
       :root {
-        --bg: <%= h theme['background'] %>;
-        --line: <%= h theme['divider'] %>;
-        --mint: <%= h theme['accent'] %>;
-        --txt: <%= h theme['text'] %>;
-        --dim: <%= h theme['muted_text'] %>;
         --gallery-fade: <%= Integer(gallery.fetch('fade_ms')) %>ms;
       }
+<% theme.fetch('designs').each do |id, palette| -%>
+      :root[data-design="<%= h id %>"] {
+        --browser: <%= h palette['browser'] %>;
+        --bg: <%= h palette['background'] %>;
+        --line: <%= h palette['divider'] %>;
+        --mint: <%= h palette['accent'] %>;
+        --txt: <%= h palette['text'] %>;
+        --dim: <%= h palette['muted_text'] %>;
+      }
+<% end -%>
     </style>
+    <script src="scripts/design.js" data-designs="<%= h theme.fetch('designs').keys.join(' ') %>"></script>
     <script type="application/json" id="portfolio-data">
 <%= runtime_data %>
     </script>
@@ -41,6 +48,17 @@
 <% end -%>
         </nav>
         <a class="contactlink" href="#contact"><%= h contact['heading'] %></a>
+        <div class="design-picker" role="radiogroup" aria-labelledby="design-label" hidden>
+          <span id="design-label"><%= h theme['switcher_label'] %></span>
+          <div class="design-options">
+<% theme.fetch('designs').each do |id, palette| -%>
+            <label>
+              <input type="radio" name="design" value="<%= h id %>"<%= ' checked' if id == theme.fetch('default') %> />
+              <span><%= h palette['label'] %></span>
+            </label>
+<% end -%>
+          </div>
+        </div>
       </div>
     </header>
     <main id="home">

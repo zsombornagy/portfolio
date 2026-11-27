@@ -40,7 +40,7 @@ summary:focus-visible {
   margin: auto;
 }
 header {
-  background: #0b111a;
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
 .top {
@@ -70,7 +70,7 @@ nav a,
   font-weight: 550;
 }
 nav a {
-  color: #bac3ce;
+  color: var(--nav-text, #bac3ce);
 }
 nav a:hover,
 .secondary:hover {
@@ -82,12 +82,12 @@ nav a:hover,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #3b4854;
+  border: 1px solid var(--control-edge, #3b4854);
   border-radius: 6px;
   padding: 10px 19px;
 }
 .primary {
-  color: #07251d;
+  color: var(--on-accent, #07251d);
   background: var(--mint);
   border-color: var(--mint);
 }
@@ -155,7 +155,7 @@ h2 span {
 }
 .intro p {
   max-width: 388px;
-  color: #b6c0cb;
+  color: var(--intro-text, #b6c0cb);
   font-size: 19px;
   line-height: 1.55;
   margin: 0 0 25px;
@@ -165,7 +165,7 @@ h2 span {
 }
 .strip {
   border-block: 1px solid var(--line);
-  background: #101720;
+  background: var(--strip, #101720);
 }
 .facts {
   display: flex;
@@ -220,16 +220,16 @@ h2 {
 .filters button,
 .tags span {
   background: transparent;
-  color: #b6c0cd;
+  color: var(--control-text, #b6c0cd);
   border: 1px solid var(--line);
   border-radius: 5px;
   padding: 6px 12px;
   font-size: 13px;
 }
 .filters button[aria-pressed='true'] {
-  background: #173129;
+  background: var(--active-fill, #173129);
   color: var(--mint);
-  border-color: #477e6c;
+  border-color: var(--active-edge, #477e6c);
 }
 #projects {
   display: grid;
@@ -239,7 +239,7 @@ h2 {
 .card {
   -webkit-tap-highlight-color: transparent;
   text-align: left;
-  background: #101923;
+  background: var(--panel, #101923);
   border: 1px solid var(--line);
   border-radius: 12px;
   overflow: hidden;
@@ -252,7 +252,7 @@ h2 {
 }
 .card:hover {
   transform: translateY(-4px);
-  border-color: #588171;
+  border-color: var(--active-edge, #588171);
 }
 .card:focus-visible {
   outline: none;
@@ -351,9 +351,9 @@ footer p {
   margin: 14px 0 22px;
 }
 dialog {
-  background: #111c26;
+  background: var(--panel, #111c26);
   color: var(--txt);
-  border: 1px solid #4a5c62;
+  border: 1px solid var(--control-edge, #4a5c62);
   border-radius: 14px;
   padding: 0;
   width: min(590px, 90vw);
@@ -411,7 +411,7 @@ dialog.closing::backdrop {
   border: 0;
   border-radius: 50%;
   font-size: 24px;
-  background: #0a1018;
+  background: var(--close-fill, #0a1018);
 }
 .close:focus-visible {
   outline: none;
