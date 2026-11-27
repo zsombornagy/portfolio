@@ -381,12 +381,18 @@ h2 {
 .card .art {
   border: 1.5px solid var(--ink);
   border-radius: 5px;
+  background: var(--ink);
+}
+.print {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
   filter: url(#card-print);
 }
-.card .art img {
+.print img {
   filter: url(#card-linework);
 }
-.card .art::after {
+.print::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -607,22 +613,26 @@ dialog.closing::backdrop {
     radial-gradient(ellipse at 20% 90%, #9b5eff, transparent 60%),
     linear-gradient(120deg, #2f205e, #5146bd 55%, #c99bf3);
 }
+.slide,
 .art img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition:
-    transform 0.4s,
-    opacity var(--gallery-fade) ease-in-out;
 }
-.art img.current {
+.art img {
+  object-fit: cover;
+}
+.slide {
+  opacity: 0;
+}
+.slide.previous {
+  z-index: 1;
   opacity: 1;
 }
-.card:hover img {
-  transform: scale(1.035);
+.slide.current {
+  z-index: 2;
+  opacity: 1;
 }
 .motif {
   font: italic 85px/1 Georgia;
@@ -643,13 +653,24 @@ dialog.closing::backdrop {
   .card {
     animation: card-appear 250ms ease-out;
   }
+  /* Crossfade the incoming print over a fully opaque previous photograph. */
+  .art:has(.previous) .slide.current {
+    animation: photo-appear var(--gallery-fade) ease-in-out;
+  }
+}
+@keyframes photo-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .card,
-  .art img,
   dialog::backdrop {
     transition: none;
   }

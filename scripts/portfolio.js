@@ -8,46 +8,68 @@ function createPortfolio(projects, work, gallery, dialogSettings) {
   const showDialog = setupProjectDialog(dialog, detail, dialogSettings);
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-  function showImage(art, image) {
-    for (const photo of art.querySelectorAll('img')) {
-      photo.classList.toggle('current', photo === image);
-      photo.setAttribute('aria-hidden', String(photo !== image));
+  function showSlide(art, next) {
+    const current = art.querySelector('.slide.current');
+    if (current === next) return;
+    for (const slide of art.querySelectorAll('.slide')) {
+      slide.classList.toggle('previous', slide === current);
+      slide.classList.toggle('current', slide === next);
+      slide.setAttribute('aria-hidden', String(slide !== next));
     }
   }
 
   function nextPhoto(art) {
-    const photos = [...art.querySelectorAll('img')].filter((image) => image.naturalWidth > 0);
-    if (photos.length < 2) return;
-    const current = photos.findIndex((image) => image.classList.contains('current'));
-    showImage(art, photos[(current + 1) % photos.length]);
+    const slides = [...art.querySelectorAll('.slide')].filter((slide) => {
+      const image = slide.querySelector('img');
+      return image.complete && image.naturalWidth > 0;
+    });
+    const current = slides.findIndex((slide) => slide.classList.contains('current'));
+    if (current < 0 || slides.length < 2) return;
+    showSlide(art, slides[(current + 1) % slides.length]);
   }
 
-  function artwork(project) {
+  function artwork(project, printed = false) {
     const art = document.createElement('div');
     art.className = 'art';
     art.dataset.project = project.name;
-    if (project.background) art.style.background = project.background;
+    if (!printed && project.background) art.style.background = project.background;
     const motif = document.createElement('span');
     motif.className = 'motif';
     motif.textContent = project.motif;
     motif.setAttribute('aria-hidden', 'true');
     if (project.show_motif !== false) art.append(motif);
 
+    function showCover() {
+      const cover = art.querySelector('.slide');
+      if (!art.querySelector('.slide.current') && cover?.querySelector('img').naturalWidth > 0) {
+        showSlide(art, cover);
+        motif.hidden = true;
+      }
+    }
+
     for (const photo of project.images) {
+      const slide = document.createElement('div');
+      slide.className = 'slide';
+      slide.setAttribute('aria-hidden', 'true');
       const image = new Image();
       image.alt = photo.alt;
       image.draggable = false;
-      image.setAttribute('aria-hidden', 'true');
       image.loading = 'lazy';
-      image.addEventListener('load', () => {
-        if (!art.querySelector('.current') || image === art.querySelector('img')) {
-          showImage(art, image);
-          motif.hidden = true;
-        }
+      image.addEventListener('load', showCover);
+      image.addEventListener('error', () => {
+        slide.remove();
+        showCover();
       });
-      image.addEventListener('error', () => image.remove());
+      if (printed) {
+        const print = document.createElement('div');
+        print.className = 'print';
+        print.append(image);
+        slide.append(print);
+      } else {
+        slide.append(image);
+      }
+      art.append(slide);
       image.src = photo.src;
-      art.append(image);
     }
     return art;
   }
@@ -93,7 +115,7 @@ function createPortfolio(projects, work, gallery, dialogSettings) {
       const card = cardTemplate.content.firstElementChild.cloneNode(true);
       card.dataset.project = project.name;
       card.setAttribute('aria-label', work.card_label.replace('{name}', () => project.name));
-      card.prepend(artwork(project));
+      card.prepend(artwork(project, true));
       card.querySelector('.kicker').textContent = project.label;
       card.querySelector('h3').textContent = project.name;
       card.querySelector('p').textContent = project.short;
