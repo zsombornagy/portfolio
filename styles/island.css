@@ -1,3 +1,9 @@
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("../assets/fonts/pixelify-sans/PixelifySans.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: swap;
+}
 #map {
   width: 56%;
   margin-left: auto;
@@ -7,6 +13,9 @@
   touch-action: manipulation;
   user-select: none;
   cursor: default;
+}
+#map.has-crosshair {
+  cursor: none;
 }
 #map canvas {
   display: block;

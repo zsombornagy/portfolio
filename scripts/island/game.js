@@ -71,8 +71,9 @@ function startIsland(projects, { visitedProjects, visitProject, dialog }) {
   }
 
   function usePort() {
-    if (visitedProjects.size !== projects.length) return;
-    if (!aboard()) {
+    if (visitedProjects.size !== projects.length) {
+      travel(landing);
+    } else if (!aboard()) {
       boardShip();
     } else if (moored()) {
       player.x = ship.x + ship.facing * harbor.deckOffset.x;
@@ -148,33 +149,35 @@ function startIsland(projects, { visitedProjects, visitProject, dialog }) {
       visitProject(projects[arrived]);
     }
   }
-  function mapPoint(e) {
-    const r = map.getBoundingClientRect();
-    return {
-      x: ((e.clientX - r.left) * view.width) / r.width + view.x,
-      y: ((e.clientY - r.top) * view.height) / r.height + view.y,
-    };
-  }
   function landmarkAt(x, y) {
     return stops.findIndex((h) => Math.abs(h.x - x) <= 9 && y >= h.y - 15 && y <= h.y + 4);
   }
   function targetAt(x, y) {
-    if (visitedProjects.size === projects.length) {
-      const dock = Math.abs(x - harbor.landing.x) <= 9 && Math.abs(y - harbor.landing.y) <= 5;
-      const berthedShip =
-        ship.x === harbor.berth.x &&
-        ship.y === harbor.berth.y &&
-        Math.abs(x - ship.x) <= 10 &&
-        y >= ship.y - 12 &&
-        y <= ship.y + 4;
-      if (dock || berthedShip) return 'port';
-    }
+    const dock = Math.abs(x - harbor.landing.x) <= 9 && Math.abs(y - harbor.landing.y) <= 5;
+    const overShip = Math.abs(x - ship.x) <= 9 && y >= ship.y - 11 && y <= ship.y + 2;
+    if (visitedProjects.size === projects.length && overShip) return 'ship';
+    if (dock) return 'dock';
     return aboard() ? -1 : landmarkAt(x, y);
   }
+  const pointer = createMapPointer(map, ctx, view, ({ x, y }) => {
+    const target = targetAt(x, y);
+    if (target === 'ship' || target === 'dock') return target;
+    if (target >= 0) return projects[target].name;
+    if (pirates.some((p) => Math.abs(p.x - x) <= 2 && y >= p.y - 5 && y <= p.y + 1)) {
+      return 'pirate';
+    }
+    if (!aboard()) {
+      const road = nearest(x, y);
+      if (Math.hypot(road.x - x, road.y - y) <= 3) {
+        return road.links.size > 2 ? 'fork' : 'path';
+      }
+    }
+    return '';
+  });
   map.onclick = (e) => {
-    const { x, y } = mapPoint(e),
+    const { x, y } = pointer.mapPoint(e),
       index = targetAt(x, y);
-    if (index === 'port') {
+    if (index === 'dock' || (index === 'ship' && (!aboard() || moored()))) {
       usePort();
     } else if (aboard()) {
       sailTo({ x, y });
@@ -200,6 +203,7 @@ function startIsland(projects, { visitedProjects, visitProject, dialog }) {
       if (!dialog.open) roam(dt);
     }
     draw(player, pirates, clock, ship, aboard());
+    pointer.draw(clock, dialog.open);
     frame = requestAnimationFrame(tick);
   }
   function resume() {
