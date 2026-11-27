@@ -1,4 +1,4 @@
-function createIslandRenderer(ctx, projects, visitedProjects, reduced) {
+function createIslandRenderer(ctx, projects, reduced) {
   const moonlit = {
     '#28556e': '#111854',
     '#346780': '#24358b',
@@ -230,7 +230,6 @@ function createIslandRenderer(ctx, projects, visitedProjects, reduced) {
     }
   }
   function drawShip(ship, aboard, clock) {
-    if (visitedProjects.size !== projects.length) return;
     const bob = reduced.matches ? 0 : Math.round(Math.sin(clock * 1.4) * 0.7);
     if (ship.x === harbor.berth.x && ship.y === harbor.berth.y) {
       // Bridge the last few pixels between the landing and the deck.

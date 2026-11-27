@@ -1,4 +1,4 @@
-function startIsland(projects, { visitedProjects, visitProject, dialog }) {
+function startIsland(projects, { openProject, dialog }) {
   const map = document.querySelector('#map');
   const canvas = map.querySelector('canvas');
   const walkingWidth = canvas.width;
@@ -46,7 +46,7 @@ function startIsland(projects, { visitedProjects, visitProject, dialog }) {
     applyZoom();
   }
   applyZoom();
-  const draw = createIslandRenderer(ctx, projects, visitedProjects, reduced);
+  const draw = createIslandRenderer(ctx, projects, reduced);
   function travel(end, project = -1) {
     if (!end) return;
     const start = route[0]?.links ? route[0] : nearest(player.x, player.y);
@@ -71,9 +71,7 @@ function startIsland(projects, { visitedProjects, visitProject, dialog }) {
   }
 
   function usePort() {
-    if (visitedProjects.size !== projects.length) {
-      travel(landing);
-    } else if (!aboard()) {
+    if (!aboard()) {
       boardShip();
     } else if (moored()) {
       player.x = ship.x + ship.facing * harbor.deckOffset.x;
@@ -153,7 +151,7 @@ function startIsland(projects, { visitedProjects, visitProject, dialog }) {
     } else if (!route.length && destination >= 0) {
       const arrived = destination;
       destination = -1;
-      visitProject(projects[arrived]);
+      openProject(projects[arrived]);
     }
   }
   function landmarkAt(x, y) {
@@ -162,7 +160,7 @@ function startIsland(projects, { visitedProjects, visitProject, dialog }) {
   function targetAt(x, y) {
     const dock = Math.abs(x - harbor.landing.x) <= 9 && Math.abs(y - harbor.landing.y) <= 5;
     const overShip = Math.abs(x - ship.x) <= 9 && y >= ship.y - 11 && y <= ship.y + 2;
-    if (visitedProjects.size === projects.length && overShip) return 'ship';
+    if (overShip) return 'ship';
     if (dock) return 'dock';
     return aboard() ? -1 : landmarkAt(x, y);
   }

@@ -1,17 +1,4 @@
 function createPortfolio(projects) {
-  const progressKey = 'zsombor-portfolio.project-visits.v1';
-  const visitedProjects = new Set();
-  try {
-    const saved = JSON.parse(localStorage.getItem(progressKey) || '[]');
-    if (Array.isArray(saved)) {
-      for (const project of projects) {
-        if (saved.includes(project.name)) visitedProjects.add(project.name);
-      }
-    }
-  } catch {
-    // Keep visits in memory when browser storage is unavailable.
-  }
-
   const grid = document.querySelector('#projects');
   const cardTemplate = document.querySelector('#project-card');
   const filters = document.querySelector('.filters');
@@ -96,19 +83,6 @@ function createPortfolio(projects) {
     showDialog();
   }
 
-  function visitProject(project) {
-    if (!visitedProjects.has(project.name)) {
-      visitedProjects.add(project.name);
-      try {
-        localStorage.setItem(progressKey, JSON.stringify([...visitedProjects]));
-      } catch {
-        // The current session still tracks progress.
-      }
-      document.dispatchEvent(new Event('projectvisited'));
-    }
-    openProject(project);
-  }
-
   function filterProjects(type) {
     for (const button of filters.children) {
       button.setAttribute('aria-pressed', String(button.textContent === type));
@@ -137,5 +111,5 @@ function createPortfolio(projects) {
   }
   filterProjects('All');
 
-  return { visitedProjects, visitProject, dialog };
+  return { openProject, dialog };
 }
