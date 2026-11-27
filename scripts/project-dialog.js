@@ -11,6 +11,34 @@ function setupProjectDialog(dialog, detail) {
   }
   new ResizeObserver(updateScrolling).observe(detail);
   detail.addEventListener('scroll', updateScrolling, { passive: true });
+  // Keep scroll input in the modal while leaving the page's native scrollbar in place.
+  dialog.addEventListener(
+    'wheel',
+    (event) => {
+      if (event.ctrlKey) return;
+      if (!detail.contains(event.target) || detail.scrollHeight <= detail.clientHeight) {
+        event.preventDefault();
+      }
+    },
+    { passive: false },
+  );
+  dialog.addEventListener('keydown', (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
+    if (event.key === ' ' && event.target.closest('button')) return;
+    const page = detail.clientHeight;
+    const distance = {
+      ArrowUp: -40,
+      ArrowDown: 40,
+      PageUp: -page,
+      PageDown: page,
+      Home: -detail.scrollHeight,
+      End: detail.scrollHeight,
+      ' ': event.shiftKey ? -page : page,
+    }[event.key];
+    if (distance === undefined) return;
+    event.preventDefault();
+    detail.scrollBy(0, distance);
+  });
 
   function animate(frames, duration, easing, finish) {
     motion?.cancel();

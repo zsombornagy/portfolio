@@ -354,10 +354,9 @@ dialog {
   padding: 0;
   width: min(590px, 90vw);
   overflow: hidden;
+  overscroll-behavior: contain;
+  touch-action: pinch-zoom;
   box-shadow: 0 24px 80px #02060b80;
-}
-html:has(dialog[open]) {
-  overflow: hidden;
 }
 #detail {
   max-height: calc(90dvh - 2px);
@@ -382,6 +381,8 @@ dialog.dragging #detail {
   user-select: none;
 }
 dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
   background: #02060bcb;
   backdrop-filter: blur(6px);
   transition: opacity 190ms ease;
