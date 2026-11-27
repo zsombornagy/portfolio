@@ -168,7 +168,8 @@ function startIsland(projects, { openProject, dialog }) {
     const pirate = pirates.findLast((p) => Math.abs(p.x - x) <= 2 && y >= p.y - 5 && y <= p.y + 1);
     if (pirate) return pirate.name;
     const target = targetAt(x, y);
-    if (target === 'ship' || target === 'dock') return target;
+    if (target === 'ship') return 'The Unsinkable II';
+    if (target === 'dock') return 'dock';
     if (target >= 0) return projects[target].name;
     if (!aboard()) {
       const road = nearest(x, y);
