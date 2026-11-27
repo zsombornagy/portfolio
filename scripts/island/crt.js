@@ -11,6 +11,7 @@ function createCrtScreen(canvas, view, curvature) {
   const { width, height } = canvas;
   const display = canvas.getContext('2d', { alpha: false });
   display.imageSmoothingEnabled = false;
+  display.fillStyle = '#050610';
   const stripWidth = 8;
   const columns = [];
   const edgeInset = Math.max(0, Math.min(height * curvature, height / 2 - 1));
@@ -26,12 +27,20 @@ function createCrtScreen(canvas, view, curvature) {
   raster.width = width;
   raster.height = height;
   const lines = raster.getContext('2d');
-  lines.fillStyle = 'rgba(0, 0, 12, 0.18)';
-  for (const { x, w, top, h } of columns) {
-    for (let row = 0; row < height; row += 4) {
-      lines.fillRect(x, top + Math.round(row * h / height), w, 1);
+  function drawScanlines(offset, thickness, color) {
+    lines.beginPath();
+    for (let row = offset; row < height; row += 5) {
+      const bend = edgeInset * (1 - 2 * row / height);
+      lines.moveTo(0, row + bend);
+      lines.quadraticCurveTo(width / 2, row - bend, width, row + bend);
     }
+    lines.lineWidth = thickness;
+    lines.strokeStyle = color;
+    lines.stroke();
   }
+  // A faintly lit beam remains visible even over the island's near-black water.
+  drawScanlines(1, 1.4, 'rgba(114, 174, 218, 0.18)');
+  drawScanlines(3.5, 1.6, 'rgba(0, 2, 14, 0.40)');
 
   function mapPoint(event) {
     const rect = canvas.getBoundingClientRect();
@@ -46,7 +55,8 @@ function createCrtScreen(canvas, view, curvature) {
   }
 
   function present() {
-    // Each destination column has fixed bounds. The unused glass around it stays black.
+    // Clear the rim as well, so the antialiased beam edges never accumulate there.
+    display.fillRect(0, 0, width, height);
     for (const { x, w, top, h } of columns) {
       display.drawImage(
         scene,
