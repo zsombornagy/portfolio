@@ -107,13 +107,6 @@ function createIslandRenderer(ctx, projects, visitedProjects, reduced) {
       ctx.fillStyle = light === 'pink' ? '#ffbadd' : '#ffed9e';
       ctx.fillRect(x, y - 2, 1, 1);
     }
-    if (visitedProjects.has(project.name)) {
-      ctx.fillStyle = '#acd5ae';
-      ctx.fillRect(x + 4, y, 1, 1);
-      ctx.fillRect(x + 5, y + 1, 1, 1);
-      ctx.fillRect(x + 6, y, 1, 1);
-      ctx.fillRect(x + 7, y - 1, 1, 1);
-    }
   }
   function animalSky(t) {
     for (const [offset, y, speed] of [

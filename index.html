@@ -40,26 +40,9 @@
             <a class="primary" href="#work">Explore my work</a
             ><a class="secondary" href="#about">About me</a>
           </div>
-          <section class="arcade" aria-label="Project Island">
-            <div class="gamehead">
-              <strong>Project Island</strong
-              ><span id="score" aria-live="polite">0 / 9 visited</span>
-            </div>
-            <div id="map" aria-label="Explore Project Island" aria-describedby="instructions">
-              <canvas width="288" height="181" aria-hidden="true"></canvas
-              ><span class="map-label" aria-hidden="true" hidden></span>
-            </div>
-            <div class="gamefoot">
-              <div>
-                <strong id="place"></strong><small id="reward" role="status"></small
-                ><small id="instructions"
-                  >Hover to see a project. Click or tap anywhere to walk to the nearest road point.
-                  Choose a landmark to visit.</small
-                >
-              </div>
-              <button type="button" id="ship-action" hidden>Board ship</button>
-            </div>
-          </section>
+          <div id="map">
+            <canvas width="288" height="181" aria-label="Pixel-art island at night"></canvas>
+          </div>
         </div>
       </section>
       <div class="strip">
@@ -158,7 +141,6 @@
           <div class="kicker"></div>
           <h3></h3>
           <p></p>
-          <span class="visit-label" hidden>✓ Visited</span>
         </div>
       </button>
     </template>
@@ -166,10 +148,6 @@
       <button type="button" class="close" aria-label="Close project" autofocus>×</button>
       <div id="detail">
         <div class="detailbody">
-          <p class="captain-award" hidden>
-            You’ve visited all nine landmarks. You’re captain of The Scope Creep! She’s moored at
-            the southwest dock. The crew would like just one more feature.
-          </p>
           <div class="kicker"></div>
           <h2 id="dialog-title"></h2>
           <p class="project-role"></p>

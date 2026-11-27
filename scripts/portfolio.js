@@ -35,7 +35,7 @@ function createPortfolio(projects) {
     showImage(art, photos[(current + 1) % photos.length]);
   }
 
-  function artwork(project, inDialog = false) {
+  function artwork(project) {
     const art = document.createElement('div');
     art.className = 'art';
     art.dataset.project = project.name;
@@ -45,20 +45,6 @@ function createPortfolio(projects) {
     motif.setAttribute('aria-hidden', 'true');
     art.append(motif);
 
-    let nextButton;
-    if (inDialog && project.images.length > 1) {
-      nextButton = document.createElement('button');
-      nextButton.type = 'button';
-      nextButton.className = 'next-photo';
-      nextButton.textContent = 'Next photo';
-      nextButton.hidden = true;
-      nextButton.addEventListener('click', () => {
-        art.dataset.manual = 'true';
-        nextPhoto(art);
-      });
-      art.append(nextButton);
-    }
-
     for (const photo of project.images) {
       const image = new Image();
       image.alt = photo.alt;
@@ -66,7 +52,6 @@ function createPortfolio(projects) {
       image.setAttribute('aria-hidden', 'true');
       image.loading = 'lazy';
       image.addEventListener('load', () => {
-        if (nextButton && art.querySelector('.current')) nextButton.hidden = false;
         if (!art.querySelector('.current') || image === art.querySelector('img')) {
           showImage(art, image);
           motif.hidden = true;
@@ -85,15 +70,14 @@ function createPortfolio(projects) {
       if (document.hidden || reducedMotion.matches) return;
       const selector = dialog.open ? '#detail .art' : '#projects .art';
       for (const art of document.querySelectorAll(selector)) {
-        if (!art.dataset.manual) nextPhoto(art);
+        nextPhoto(art);
       }
     }, 5000);
   }
 
-  function openProject(project, newlyCompleted = false) {
+  function openProject(project) {
     detail.querySelector('.art')?.remove();
-    detail.prepend(artwork(project, true));
-    detail.querySelector('.captain-award').hidden = !newlyCompleted;
+    detail.prepend(artwork(project));
     detail.querySelector('.kicker').textContent = project.label;
     detail.querySelector('h2').textContent = project.name;
     detail.querySelector('.project-role').textContent = project.role;
@@ -110,21 +94,16 @@ function createPortfolio(projects) {
   }
 
   function visitProject(project) {
-    const firstVisit = !visitedProjects.has(project.name);
-    if (firstVisit) {
+    if (!visitedProjects.has(project.name)) {
       visitedProjects.add(project.name);
       try {
         localStorage.setItem(progressKey, JSON.stringify([...visitedProjects]));
       } catch {
         // The current session still tracks progress.
       }
-      for (const card of grid.children) {
-        if (card.dataset.project === project.name)
-          card.querySelector('.visit-label').hidden = false;
-      }
       document.dispatchEvent(new Event('projectvisited'));
     }
-    openProject(project, firstVisit && visitedProjects.size === projects.length);
+    openProject(project);
   }
 
   function filterProjects(type) {
@@ -141,7 +120,6 @@ function createPortfolio(projects) {
       card.querySelector('.kicker').textContent = project.label;
       card.querySelector('h3').textContent = project.name;
       card.querySelector('p').textContent = project.short;
-      card.querySelector('.visit-label').hidden = !visitedProjects.has(project.name);
       card.addEventListener('click', () => openProject(project));
       grid.append(card);
     }

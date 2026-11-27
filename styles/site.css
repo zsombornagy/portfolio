@@ -242,6 +242,7 @@ h2 {
   gap: 23px;
 }
 .card {
+  -webkit-tap-highlight-color: transparent;
   text-align: left;
   background: #101923;
   border: 1px solid var(--line);
@@ -257,6 +258,14 @@ h2 {
 .card:hover {
   transform: translateY(-4px);
   border-color: #588171;
+}
+.card:focus-visible {
+  outline: none;
+}
+.card:focus-visible h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
 }
 .card img,
 .project-img {
@@ -458,19 +467,6 @@ dialog.closing::backdrop {
     transform 0.4s,
     opacity 700ms ease-in-out;
 }
-.next-photo {
-  position: absolute;
-  z-index: 1;
-  right: 12px;
-  bottom: 12px;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid #939da3;
-  border-radius: 6px;
-  background: #0a1018;
-  font-size: 14px;
-  touch-action: manipulation;
-}
 .art img.current {
   opacity: 1;
 }
@@ -509,22 +505,6 @@ dialog.closing::backdrop {
   background: linear-gradient(140deg, #1e6536, #7ea948, #afd4a1);
 }
 
-.visit-label {
-  display: inline-block;
-  margin-top: 12px;
-  font: 600 13px var(--mono);
-  color: #a5efd1;
-}
-.visit-label[hidden] {
-  display: none;
-}
-.detailbody .captain-award {
-  color: #ffe5ac;
-  background: #322e22;
-  border-left: 3px solid #e3b866;
-  padding: 10px 14px;
-  margin: 0 0 16px;
-}
 @media (max-width: 850px) {
   #projects {
     grid-template-columns: repeat(2, minmax(0, 1fr));
