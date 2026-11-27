@@ -140,20 +140,14 @@ header::after {
   );
 }
 nav,
-.issue {
+.issue-date {
   order: 2;
 }
-.issue {
-  display: grid;
-  justify-items: end;
-  gap: 3px;
-}
-.issue time {
+.issue-date {
   white-space: nowrap;
-  font: 700 14px/1 var(--type);
   text-transform: uppercase;
 }
-.brand, nav, .issue {
+.brand, nav, .issue-date {
   position: relative;
   z-index: 2;
 }
@@ -162,24 +156,12 @@ nav {
   gap: clamp(13px, 2vw, 33px);
 }
 nav a,
-.contactlink {
+.issue-date {
   font-weight: bold;
 }
 nav a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
-}
-.contactlink {
-  display: inline-flex;
-  align-items: center;
-  min-height: 28px;
-  white-space: nowrap;
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-underline-offset: 4px;
-}
-.contactlink:is(:hover, :focus-visible) {
-  text-decoration-color: currentColor;
 }
 
 .stage {
@@ -733,14 +715,11 @@ dialog.closing::backdrop {
   .brand small {
     font-size: 8px;
   }
-  .issue time {
-    font-size: 11px;
+  .issue-date {
+    font-size: 13px;
   }
   nav {
     display: none;
-  }
-  .contactlink {
-    font-size: 14px;
   }
   .top::after {
     width: 100%;
