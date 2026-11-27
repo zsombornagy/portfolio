@@ -18,7 +18,24 @@ function createPortfolio(projects) {
   const dialog = document.querySelector('dialog');
   const detail = dialog.querySelector('#detail');
 
-  function artwork(project) {
+  const showDialog = setupProjectDialog(dialog, detail);
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  function showImage(art, image) {
+    for (const photo of art.querySelectorAll('img')) {
+      photo.classList.toggle('current', photo === image);
+      photo.setAttribute('aria-hidden', String(photo !== image));
+    }
+  }
+
+  function nextPhoto(art) {
+    const photos = [...art.querySelectorAll('img')].filter((image) => image.naturalWidth > 0);
+    if (photos.length < 2) return;
+    const current = photos.findIndex((image) => image.classList.contains('current'));
+    showImage(art, photos[(current + 1) % photos.length]);
+  }
+
+  function artwork(project, inDialog = false) {
     const art = document.createElement('div');
     art.className = 'art';
     art.dataset.project = project.name;
@@ -28,23 +45,54 @@ function createPortfolio(projects) {
     motif.setAttribute('aria-hidden', 'true');
     art.append(motif);
 
-    if (project.image) {
+    let nextButton;
+    if (inDialog && project.images.length > 1) {
+      nextButton = document.createElement('button');
+      nextButton.type = 'button';
+      nextButton.className = 'next-photo';
+      nextButton.textContent = 'Next photo';
+      nextButton.hidden = true;
+      nextButton.addEventListener('click', () => {
+        art.dataset.manual = 'true';
+        nextPhoto(art);
+      });
+      art.append(nextButton);
+    }
+
+    for (const photo of project.images) {
       const image = new Image();
-      image.alt = project.alt;
+      image.alt = photo.alt;
+      image.draggable = false;
+      image.setAttribute('aria-hidden', 'true');
       image.loading = 'lazy';
       image.addEventListener('load', () => {
-        motif.hidden = true;
+        if (nextButton && art.querySelector('.current')) nextButton.hidden = false;
+        if (!art.querySelector('.current') || image === art.querySelector('img')) {
+          showImage(art, image);
+          motif.hidden = true;
+        }
       });
       image.addEventListener('error', () => image.remove());
-      image.src = project.image;
+      image.src = photo.src;
       art.append(image);
     }
     return art;
   }
 
+  if (projects.some((project) => project.images.length > 1)) {
+    // Query the mounted cards so filtering or closing a project releases its gallery.
+    window.setInterval(() => {
+      if (document.hidden || reducedMotion.matches) return;
+      const selector = dialog.open ? '#detail .art' : '#projects .art';
+      for (const art of document.querySelectorAll(selector)) {
+        if (!art.dataset.manual) nextPhoto(art);
+      }
+    }, 5000);
+  }
+
   function openProject(project, newlyCompleted = false) {
     detail.querySelector('.art')?.remove();
-    detail.prepend(artwork(project));
+    detail.prepend(artwork(project, true));
     detail.querySelector('.captain-award').hidden = !newlyCompleted;
     detail.querySelector('.kicker').textContent = project.label;
     detail.querySelector('h2').textContent = project.name;
@@ -58,7 +106,7 @@ function createPortfolio(projects) {
       }),
     );
     detail.querySelector('a').href = project.url;
-    dialog.showModal();
+    showDialog();
   }
 
   function visitProject(project) {
@@ -107,19 +155,6 @@ function createPortfolio(projects) {
     filters.append(button);
   }
   filterProjects('All');
-
-  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', (event) => {
-    if (event.target !== dialog) return;
-    const { left, right, top, bottom } = dialog.getBoundingClientRect();
-    if (
-      event.clientX < left ||
-      event.clientX > right ||
-      event.clientY < top ||
-      event.clientY > bottom
-    )
-      dialog.close();
-  });
 
   return { visitedProjects, visitProject, dialog };
 }
