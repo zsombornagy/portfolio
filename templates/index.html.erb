@@ -37,6 +37,9 @@
     <!-- The thumbnail screen supplies the dot pattern; these two ink plates map its tones to print. -->
     <svg class="print-plates" width="0" height="0" aria-hidden="true" focusable="false">
       <defs>
+        <clipPath id="crt-aperture" clipPathUnits="objectBoundingBox">
+          <path d="M0 0H1V1H0Z" />
+        </clipPath>
         <filter id="card-linework" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
           <feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 5 -1 0 -1 0" preserveAlpha="true" />
         </filter>
@@ -85,8 +88,12 @@
             <a class="primary" href="#work"><%= h hero['work_link'] %></a><a class="secondary" href="#about"><%= h about['heading'] %></a>
           </div>
           <div class="island-panel">
-            <div id="map">
-              <canvas width="288" height="181" aria-label="<%= h island['description'] %>"></canvas>
+            <div class="crt-monitor">
+              <div class="crt-recess">
+                <div id="map">
+                  <canvas width="288" height="181" aria-label="<%= h island['description'] %>"></canvas>
+                </div>
+              </div>
             </div>
             <button id="talk-to-pirate" class="secondary" type="button" aria-haspopup="dialog" aria-controls="pirate-chat"><%= h chat.fetch('button') %></button>
           </div>
