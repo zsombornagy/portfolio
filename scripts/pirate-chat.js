@@ -86,6 +86,9 @@ function setupPirateChat(copy, pirates) {
 
   talkButton.addEventListener('click', () => open(pirates[Math.floor(Math.random() * pirates.length)].name));
   talkButton.hidden = pirates.length === 0;
+  dialog.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !event.isComposing) event.preventDefault();
+  });
   dialog.querySelector('.close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
     if (dialog.open) return;
