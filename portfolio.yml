@@ -23,7 +23,7 @@ hero:
   work_link: Explore my work
   facts:
     - { label: Building software since, value: 2005 }
-    - { label: Native iOS apps since, value: 2014 }
+    - { label: Native iOS apps since, value: 2013 }
     - { label: Unity games since, value: 2014 }
   location: Based in Poland
 
