@@ -54,6 +54,17 @@ output = root
 if ARGV == ['--dist']
   # Wrangler bundles the model instructions with the Worker, outside the public asset directory.
   config = chat.slice('model', 'instructions', 'greetings', 'max_tokens', 'daily_calls').merge('pirates' => island.fetch('pirates').map { |p| p.fetch('name') })
+  portfolio_facts = {
+    developer: hero.slice('first_name', 'last_name', 'role', 'introduction', 'facts', 'location'),
+    experience: experience.fetch('jobs'),
+    about: about.slice('introduction', 'background', 'details'),
+    contact: contact.slice('availability', 'email', 'links'),
+    projects: projects.map do |project|
+      project.slice('name', 'short', 'role', 'body', 'tags', 'url')
+    end
+  }
+
+  config['instructions'] += "\n\nPortfolio facts:\n" + JSON.generate(portfolio_facts)
   File.write(File.join(root, 'worker/pirate-config.json'), JSON.pretty_generate(config))
   output = File.join(root, 'dist')
   FileUtils.rm_rf(output)
