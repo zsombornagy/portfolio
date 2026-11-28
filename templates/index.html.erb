@@ -31,6 +31,7 @@
     <script defer src="scripts/island/crt.js"></script>
     <script defer src="scripts/island/pointer.js"></script>
     <script defer src="scripts/island/game.js"></script>
+    <script defer src="scripts/name-scratches.js"></script>
     <script defer src="scripts/main.js"></script>
   </head>
   <body>
@@ -92,7 +93,7 @@
       <section class="hero">
         <div class="wrap stage">
           <div class="intro">
-            <h1><%= h hero['first_name'] %><br /><em><%= h hero['last_name'] %></em></h1>
+            <h1><span class="printed-name"><%= h hero['first_name'] %></span><br /><em class="printed-name"><%= h hero['last_name'] %></em></h1>
             <p><%= h hero['introduction'] %></p>
             <div class="intro-links">
               <a class="primary" href="#work"><%= h hero['work_link'] %></a>

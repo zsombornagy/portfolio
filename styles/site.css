@@ -933,3 +933,20 @@ dialog.closing::backdrop {
     margin: 0;
   }
 }
+
+.printed-name {
+  position: relative;
+  display: inline-block;
+  -webkit-tap-highlight-color: transparent;
+}
+.paper-scratch {
+  position: absolute;
+  translate: -50% -50%;
+  width: .34em;
+  height: .09em;
+  pointer-events: none;
+  background: var(--grain) center / 270px, var(--paper);
+  background-blend-mode: multiply;
+  clip-path: polygon(0 68%, 22% 39%, 37% 45%, 65% 12%, 63% 23%, 100% 0,
+    80% 34%, 91% 31%, 65% 51%, 50% 54%, 38% 83%, 26% 72%, 4% 100%, 14% 70%);
+}
