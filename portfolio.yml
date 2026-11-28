@@ -218,12 +218,13 @@ catalogs:
 projects:
   - name: Art Logo Maker
     label: NATIVE iOS · GRAPHICS
-    short: A native iOS design app I’ve worked on since 2014.
+    short: A native iOS app for designing logos.
     role: Senior iOS Developer · Logofly · 2014–present
     body: >-
-      I built and maintain most of Art Logo Maker’s codebase. Since 2014, my work has
-      ranged from image processing and graphics performance to App Store releases. I
-      introduced Swift and SwiftUI into the original Objective-C and UIKit app.
+      I built the iOS app from scratch and remain its main developer. I work with our backend
+      developer, and other programmers have contributed to the app along the way. I write image
+      processing code, tune graphics performance, and handle App Store releases. I also introduced
+      Swift and SwiftUI into the original Objective-C and UIKit codebase.
     tags: ["Swift", "SwiftUI", "Core Image", "UIKit"]
     url: https://logofly.app/
     motif: "Aa"
