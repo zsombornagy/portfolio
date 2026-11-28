@@ -51,7 +51,7 @@ page = ERB.new(template, trim_mode: '-').result(binding)
 output = root
 if ARGV == ['--dist']
   # Wrangler bundles the model instructions with the Worker, outside the public asset directory.
-  config = chat.slice('model', 'instructions', 'greetings').merge('pirates' => island.fetch('pirates').map { |p| p.fetch('name') })
+  config = chat.slice('model', 'instructions', 'greetings', 'max_tokens').merge('pirates' => island.fetch('pirates').map { |p| p.fetch('name') })
   File.write(File.join(root, 'worker/pirate-config.json'), JSON.pretty_generate(config))
   output = File.join(root, 'dist')
   FileUtils.rm_rf(output)

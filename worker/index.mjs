@@ -64,7 +64,7 @@ export default {
         messages.push({ role: 'user', content: question }, { role: 'assistant', content: reply });
       }
       messages.push({ role: 'user', content: message.trim() });
-      const result = await env.AI.run(config.model, { messages, max_tokens: 120 });
+      const result = await env.AI.run(config.model, { messages, max_tokens: config.max_tokens });
       const reply = result?.response?.trim();
       if (!validText(reply, 1200)) return json(502, {});
       return json(200, { reply });
