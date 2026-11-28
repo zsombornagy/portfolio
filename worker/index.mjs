@@ -1,4 +1,6 @@
 import config from './pirate-config.json' with { type: 'json' };
+import { checkVisitor } from './pirate-session.mjs';
+export { PirateBudget } from './pirate-budget.mjs';
 
 const bodyLimit = 32 * 1024;
 
@@ -35,7 +37,7 @@ export default {
     if (url.pathname !== '/api/pirate') return env.ASSETS.fetch(request);
     if (request.method !== 'POST') return json(405, {}, { Allow: 'POST' });
     const origin = request.headers.get('Origin');
-    if (origin && origin !== url.origin) return json(403, {});
+    if (origin !== url.origin) return json(403, {});
     if (request.headers.get('Content-Type')?.split(';')[0].trim() !== 'application/json') {
       return json(415, {});
     }
@@ -57,6 +59,16 @@ export default {
     try {
       const { success } = await env.PIRATE_LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') || 'local' });
       if (!success) return json(429, {}, { 'Retry-After': '60' });
+      const visitor = await checkVisitor(request, env, body.verification);
+      if (!visitor.verified) return json(403, { code: 'verification_required', sitekey: visitor.sitekey });
+      const headers = visitor.cookie ? { 'Set-Cookie': visitor.cookie } : {};
+      const meter = env.PIRATE_BUDGET.get(env.PIRATE_BUDGET.idFromName('all-visitors'));
+      const reservation = await meter.fetch('https://budget/reserve?limit=' + config.daily_calls);
+      if (reservation.status === 429) {
+        const secondsUntilReset = 86400 - Math.floor(Date.now() / 1000) % 86400;
+        return json(429, { code: 'daily_limit' }, { ...headers, 'Retry-After': String(secondsUntilReset) });
+      }
+      if (!reservation.ok) return json(503, {}, headers);
       let instructions = config.instructions + '\nYour name is ' + pirate + '.';
       if (greeting) instructions += '\nYour opening line was: ' + greeting;
       const messages = [{ role: 'system', content: instructions }];
@@ -67,7 +79,7 @@ export default {
       const result = await env.AI.run(config.model, { messages, max_tokens: config.max_tokens });
       const reply = result?.response?.trim();
       if (!validText(reply, 1200)) return json(502, {});
-      return json(200, { reply });
+      return json(200, { reply }, headers);
     } catch {
       return json(503, {});
     }

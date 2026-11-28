@@ -18,6 +18,8 @@ content = YAML.safe_load(File.read(File.join(root, 'portfolio.yml'), encoding: '
 site, hero, work, experience, about, contact, theme, gallery, island =
   %w[site hero work experience about contact theme gallery island].map { |key| content.fetch(key) }
 chat = content.fetch('pirate_chat')
+daily_calls = chat.fetch('daily_calls')
+abort 'pirate_chat.daily_calls must be a nonnegative integer' unless daily_calls.is_a?(Integer) && daily_calls >= 0
 greetings = chat.fetch('greetings')
 unless greetings.is_a?(Array) && !greetings.empty? && greetings.all? { |line| line.is_a?(String) && !line.strip.empty? }
   abort 'portfolio.yml: pirate_chat.greetings must contain at least one greeting, each a non-empty string'
@@ -42,7 +44,7 @@ end
 # A literal '<' inside an HTML script element could terminate the data block.
 runtime_data = JSON.pretty_generate(
   projects: projects, work: work, island: island, gallery: gallery,
-  chat: chat.slice('greetings', 'player', 'waiting', 'unavailable', 'busy', 'preview', 'character_ms'),
+  chat: chat.slice('greetings', 'player', 'waiting', 'unavailable', 'busy', 'daily_limit', 'verifying', 'verification_failed', 'preview', 'character_ms'),
   project_dialog: content.fetch('project_dialog')
 ).gsub('<') { '\u003c' }
 
@@ -51,7 +53,7 @@ page = ERB.new(template, trim_mode: '-').result(binding)
 output = root
 if ARGV == ['--dist']
   # Wrangler bundles the model instructions with the Worker, outside the public asset directory.
-  config = chat.slice('model', 'instructions', 'greetings', 'max_tokens').merge('pirates' => island.fetch('pirates').map { |p| p.fetch('name') })
+  config = chat.slice('model', 'instructions', 'greetings', 'max_tokens', 'daily_calls').merge('pirates' => island.fetch('pirates').map { |p| p.fetch('name') })
   File.write(File.join(root, 'worker/pirate-config.json'), JSON.pretty_generate(config))
   output = File.join(root, 'dist')
   FileUtils.rm_rf(output)

@@ -1,5 +1,7 @@
 name = "portfolio"
 main = "worker/index.mjs"
+# Preserve the public Turnstile site key configured on the Worker in the dashboard.
+keep_vars = true
 compatibility_date = "2026-11-27"
 
 [build]
@@ -18,3 +20,11 @@ binding = "AI"
 name = "PIRATE_LIMIT"
 namespace_id = "1001"
 simple = { limit = 10, period = 60 }
+
+[[durable_objects.bindings]]
+name = "PIRATE_BUDGET"
+class_name = "PirateBudget"
+
+[[migrations]]
+tag = "v1-pirate-budget"
+new_sqlite_classes = ["PirateBudget"]

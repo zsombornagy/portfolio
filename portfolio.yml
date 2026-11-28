@@ -114,9 +114,13 @@ pirate_chat:
   waiting: Waiting for the pirate…
   unavailable: Couldn't get a reply. Try sending your message again.
   busy: Give the pirate a minute, then try again.
+  daily_limit: The pirate is done talking for today. Try again after midnight UTC.
+  verifying: Checking your visitor pass…
+  verification_failed: Couldn't verify your visit. Try sending your message again.
   preview: Live replies are available on the Worker-hosted site.
   model: "@cf/meta/llama-3.1-8b-instruct-fast"
   max_tokens: 48
+  daily_calls: 100  # Shared by all pirate conversations. Resets at midnight UTC.
   instructions: |
     You are a wandering pirate on Mêlée Island in The Secret of Monkey Island (1990).
     The player has encountered you on a lonely forest path at night.
