@@ -17,6 +17,7 @@ function startIsland(projects, { openProject, dialog }, island, pirateChat) {
   const landing = nearest(harbor.landing.x, harbor.landing.y);
   const ship = { ...harbor.berth, facing: 1, steps: 0 };
   let findSeaRoute;
+  let meetingPirate = null;
   let mode = 'walking';
   function aboard() {
     return mode === 'sailing';
@@ -57,6 +58,12 @@ function startIsland(projects, { openProject, dialog }, island, pirateChat) {
       y: harbor.berth.y + harbor.deckOffset.y,
     });
     mode = 'boarding';
+  }
+
+  function walkToPirate() {
+    travel(nearest(meetingPirate.x, meetingPirate.y));
+    // A roaming pirate can stop between two road nodes.
+    route.push({ x: meetingPirate.x, y: meetingPirate.y });
   }
 
   function sailTo(target) {
@@ -118,6 +125,7 @@ function startIsland(projects, { openProject, dialog }, island, pirateChat) {
   });
   function roam(dt) {
     for (const pirate of pirates) {
+      if (pirate === meetingPirate) continue;
       if (!pirate.path.length) {
         pirate.wait -= dt;
         if (pirate.wait > 0) continue;
@@ -134,12 +142,22 @@ function startIsland(projects, { openProject, dialog }, island, pirateChat) {
     if (!route.length) return;
     if (aboard()) {
       advance(ship, route, dt * island.sailing_speed);
-      if (moored()) ship.facing = 1;
+      if (moored()) {
+        ship.facing = 1;
+        if (meetingPirate) {
+          usePort();
+          walkToPirate();
+        }
+      }
       return;
     }
     advance(player, route, dt * island.walking_speed);
     if (!route.length && mode === 'boarding') {
       mode = 'sailing';
+    } else if (!route.length && meetingPirate) {
+      const arrived = meetingPirate;
+      meetingPirate = null;
+      pirateChat.open(arrived.name);
     } else if (!route.length && destination >= 0) {
       const arrived = destination;
       destination = -1;
@@ -176,9 +194,10 @@ function startIsland(projects, { openProject, dialog }, island, pirateChat) {
     const point = screen.mapPoint(e);
     if (!point) return;
     const { x, y } = point;
-    const pirate = pirateAt(x, y);
-    if (pirate) {
-      pirateChat.open(pirate.name);
+    meetingPirate = pirateAt(x, y);
+    if (meetingPirate) {
+      if (aboard()) sailTo(harbor.berth);
+      else walkToPirate();
       return;
     }
     const index = targetAt(x, y);
@@ -192,6 +211,10 @@ function startIsland(projects, { openProject, dialog }, island, pirateChat) {
       travel(nearest(x, y));
     }
   };
+  // A conversation started from the page button supersedes a pending map encounter.
+  pirateChat.dialog.addEventListener('close', () => {
+    meetingPirate = null;
+  });
 
   let previous = 0,
     frame = 0,
@@ -202,11 +225,13 @@ function startIsland(projects, { openProject, dialog }, island, pirateChat) {
     const dt = Math.min(0.035, (now - previous) / 1000);
     previous = now;
     const inDialog = dialog.open || pirateChat.dialog.open;
-    if (!inDialog) move(dt);
+    if (!inDialog) {
+      if (!reduced.matches) roam(dt);
+      move(dt);
+    }
     updateZoom(dt);
     if (!reduced.matches) {
       clock += dt;
-      if (!inDialog) roam(dt);
     }
     draw(player, pirates, clock, ship, aboard());
     pointer.draw(clock, inDialog);
