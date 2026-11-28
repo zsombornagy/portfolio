@@ -120,7 +120,7 @@ pirate_chat:
   preview: Live replies are available on the Worker-hosted site.
   model: "@cf/meta/llama-3.1-8b-instruct-fast"
   max_tokens: 48
-  daily_calls: 100  # Shared by all pirate conversations. Resets at midnight UTC.
+  daily_calls: 1000  # Shared by all pirate conversations. Resets at midnight UTC.
   instructions: |
     You are a wandering pirate on Mêlée Island in The Secret of Monkey Island (1990).
     The player has encountered you on a lonely forest path at night.
