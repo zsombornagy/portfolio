@@ -66,13 +66,20 @@ function setupPirateChat(copy, pirates) {
   }
 
   const viewport = window.visualViewport;
+  let layoutFrame = 0;
   function fitViewport() {
+    layoutFrame = 0;
     if (!viewport) return;
-    dialog.classList.toggle('compact-chat', viewport.height < 320);
-    dialog.style.setProperty('--chat-top', viewport.offsetTop + 'px');
-    dialog.style.setProperty('--chat-left', viewport.offsetLeft + 'px');
-    dialog.style.setProperty('--chat-width', viewport.width + 'px');
-    dialog.style.setProperty('--chat-height', viewport.height + 'px');
+    const atBottom = log.scrollHeight - log.clientHeight - log.scrollTop <= 2;
+    dialog.style.setProperty('--chat-top', Math.round(viewport.offsetTop) + 'px');
+    dialog.style.setProperty('--chat-left', Math.round(viewport.offsetLeft) + 'px');
+    dialog.style.setProperty('--chat-width', Math.round(viewport.width) + 'px');
+    dialog.style.setProperty('--chat-height', Math.round(viewport.height) + 'px');
+    if (atBottom) log.scrollTop = log.scrollHeight;
+  }
+  function scheduleFit() {
+    // Safari can report the keyboard's pan and resize in separate events in the same frame.
+    if (!layoutFrame) layoutFrame = requestAnimationFrame(fitViewport);
   }
 
   function open(pirate) {
@@ -92,8 +99,8 @@ function setupPirateChat(copy, pirates) {
     line(pirate, greeting);
     dialog.showModal();
     fitViewport();
-    viewport?.addEventListener('resize', fitViewport);
-    viewport?.addEventListener('scroll', fitViewport);
+    viewport?.addEventListener('resize', scheduleFit);
+    viewport?.addEventListener('scroll', scheduleFit);
     if (!input.disabled && matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });
   }
 
@@ -105,8 +112,10 @@ function setupPirateChat(copy, pirates) {
   dialog.querySelector('.close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
     if (dialog.open) return;
-    viewport?.removeEventListener('resize', fitViewport);
-    viewport?.removeEventListener('scroll', fitViewport);
+    viewport?.removeEventListener('resize', scheduleFit);
+    viewport?.removeEventListener('scroll', scheduleFit);
+    cancelAnimationFrame(layoutFrame);
+    layoutFrame = 0;
     finishReveal?.();
     pending?.abort();
     pending = null;
