@@ -17,6 +17,7 @@ abort 'Usage: ruby scripts/build.rb [--dist]' unless ARGV.empty? || ARGV == ['--
 content = YAML.safe_load(File.read(File.join(root, 'portfolio.yml'), encoding: 'UTF-8'))
 site, hero, work, experience, about, contact, theme, gallery, island =
   %w[site hero work experience about contact theme gallery island].map { |key| content.fetch(key) }
+chat = content.fetch('pirate_chat')
 
 projects = content.fetch('projects').map.with_index(1) do |project, index|
   %w[name label short role body tags images].each { |key| project.fetch(key) }
@@ -37,6 +38,7 @@ end
 # A literal '<' inside an HTML script element could terminate the data block.
 runtime_data = JSON.pretty_generate(
   projects: projects, work: work, island: island, gallery: gallery,
+  chat: chat.slice('greeting', 'player', 'waiting', 'unavailable', 'busy', 'preview'),
   project_dialog: content.fetch('project_dialog')
 ).gsub('<') { '\u003c' }
 
@@ -44,6 +46,9 @@ template = File.read(File.join(root, 'templates/index.html.erb'), encoding: 'UTF
 page = ERB.new(template, trim_mode: '-').result(binding)
 output = root
 if ARGV == ['--dist']
+  # Wrangler bundles the model instructions with the Worker, outside the public asset directory.
+  config = chat.slice('model', 'instructions', 'greeting').merge('pirates' => island.fetch('pirates').map { |p| p.fetch('name') })
+  File.write(File.join(root, 'worker/pirate-config.json'), JSON.pretty_generate(config))
   output = File.join(root, 'dist')
   FileUtils.rm_rf(output)
   FileUtils.mkdir_p(output)
