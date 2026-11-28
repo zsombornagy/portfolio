@@ -361,9 +361,6 @@ h2 {
   background: var(--paper);
   filter: url(#card-print);
 }
-.print img {
-  filter: url(#card-linework);
-}
 .print::after {
   content: '';
   position: absolute;
