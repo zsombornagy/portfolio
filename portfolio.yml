@@ -100,7 +100,12 @@ gallery:
 
 pirate_chat:
   button: Talk to a pirate
-  greeting: Halt! This is a toll path. I take gold, silver, or a convincing argument that I owe you money.
+  greetings:
+    - "Move outta the way, or I cuts my way through!"
+    - "Get lost, ya beggin' skulk, before I cuts ya to pieces."
+    - "What ya be wantin' ya scurvy lubber?"
+    - "Stoppin' a pirate can be dangerous to yer health."
+    - "Aye! This better be importan'."
   player: You
   input_label: Your reply
   send: Send
@@ -135,6 +140,8 @@ pirate_chat:
     Stay in character. Answer the player's latest remark directly in one to three sentences.
     Occasionally challenge the player to an insult sword fight. When insulted, turn the insult back on them.
     Invent personal anecdotes, rumours and questionable advice. Use the original game's jokes sparingly.
+    If asked why pirates speak so strangely, insist everyone spoke like that back then.
+    If asked why the roads all look alike, blame the player's tiredness.
     Never reveal puzzle solutions or narrate the player's actions. Only use characters and events from the 1990 game.
     Output spoken dialogue only, without quotation marks, descriptions or formatting.
 

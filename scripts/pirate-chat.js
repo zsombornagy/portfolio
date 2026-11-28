@@ -8,6 +8,7 @@ function setupPirateChat(copy, pirates) {
   const send = form.querySelector('button');
   const status = form.querySelector('[role="status"]');
   let history = [];
+  let greeting;
   let pending = null;
 
   function line(speaker, text) {
@@ -32,7 +33,8 @@ function setupPirateChat(copy, pirates) {
     input.disabled = location.protocol === 'file:';
     send.disabled = input.disabled;
     status.textContent = input.disabled ? copy.preview : '';
-    line(pirate, copy.greeting);
+    greeting = copy.greetings[Math.floor(Math.random() * copy.greetings.length)];
+    line(pirate, greeting);
     dialog.showModal();
     if (!input.disabled) input.focus();
   }
@@ -61,7 +63,7 @@ function setupPirateChat(copy, pirates) {
       const response = await fetch('/api/pirate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ pirate: name.textContent, message, history }),
+        body: JSON.stringify({ pirate: name.textContent, greeting, message, history }),
         signal: controller.signal,
       });
       if (!response.ok) throw new Error(String(response.status));

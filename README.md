@@ -14,8 +14,8 @@ Edit the magazine’s paper, ink, and accent colors under `theme` in `portfolio.
 
 Cloudflare Workers Builds runs `npx wrangler deploy` for pushes to `main`. The build hook in `wrangler.toml` runs `ruby scripts/build.rb --dist` and publishes the freshly generated HTML, browser scripts, styles, and assets from `dist/`. A content-only change to `portfolio.yml` is enough to update the deployed site. Keep the Cloudflare dashboard’s separate build command empty.
 
-The **Talk to a pirate** button beneath the island and the wandering pirates on its paths open a chat card. Each encounter starts with a scripted greeting. Sending a message calls `POST /api/pirate` on the same Cloudflare Worker. The Worker uses its Workers AI binding and includes up to four previous exchanges.
+The **Talk to a pirate** button beneath the island and the wandering pirates on its paths open a chat card. Each encounter picks a greeting at random from the shared list in `pirate_chat.greetings`. Sending a message calls `POST /api/pirate` on the same Cloudflare Worker. The Worker uses its Workers AI binding and includes up to four previous exchanges.
 
-Edit the dialogue instructions, model, greeting, and interface copy under `pirate_chat` in `portfolio.yml`. The deploy build generates the model configuration in `worker/pirate-config.json`, outside the public assets. Wrangler configures Workers AI and a rate limiter of ten messages per minute per IP at each Cloudflare location. Inference counts toward the account’s Workers AI usage.
+Edit the dialogue instructions, model, greetings, and interface copy under `pirate_chat` in `portfolio.yml`. The deploy build generates the model configuration in `worker/pirate-config.json`, outside the public assets. Wrangler configures Workers AI and a rate limiter of ten messages per minute per IP at each Cloudflare location. Inference counts toward the account’s Workers AI usage.
 
 For live local chat, run `npx wrangler dev --remote` with an authenticated Cloudflare account that has Workers AI access. Opening the HTML file directly previews the card and greeting.

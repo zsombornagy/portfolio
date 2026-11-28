@@ -46,8 +46,9 @@ export default {
     } catch (error) {
       return json(error instanceof RangeError ? 413 : 400, {});
     }
-    const { pirate, message, history } = body ?? {};
+    const { pirate, greeting, message, history } = body ?? {};
     if (!config.pirates.includes(pirate) || !validText(message, 400) ||
+        (greeting !== undefined && !config.greetings.includes(greeting)) ||
         !Array.isArray(history) || history.length > 4 ||
         !history.every(turn => validText(turn?.question, 400) && validText(turn?.reply, 1200))) {
       return json(400, {});
@@ -56,9 +57,9 @@ export default {
     try {
       const { success } = await env.PIRATE_LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') || 'local' });
       if (!success) return json(429, {}, { 'Retry-After': '60' });
-      const messages = [
-        { role: 'system', content: config.instructions + '\nYour name is ' + pirate + '. Your opening line was: ' + config.greeting },
-      ];
+      let instructions = config.instructions + '\nYour name is ' + pirate + '.';
+      if (greeting) instructions += '\nYour opening line was: ' + greeting;
+      const messages = [{ role: 'system', content: instructions }];
       for (const { question, reply } of history) {
         messages.push({ role: 'user', content: question }, { role: 'assistant', content: reply });
       }
