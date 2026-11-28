@@ -94,7 +94,10 @@
           <div class="intro">
             <h1><%= h hero['first_name'] %><br /><em><%= h hero['last_name'] %></em></h1>
             <p><%= h hero['introduction'] %></p>
-            <a class="primary" href="#work"><%= h hero['work_link'] %></a><a class="secondary" href="#about"><%= h about['heading'] %></a>
+            <div class="intro-links">
+              <a class="primary" href="#work"><%= h hero['work_link'] %></a>
+              <a class="secondary" href="#about"><%= h about['heading'] %></a>
+            </div>
           </div>
           <div class="island-panel">
             <div class="crt-monitor">
@@ -186,7 +189,7 @@
     </dialog>
     <dialog id="pirate-chat" closedby="none" aria-labelledby="pirate-name">
       <h2 id="pirate-name"></h2>
-      <button type="button" class="close" aria-label="<%= h chat.fetch('close') %>"><%= h work.fetch('close_symbol') %></button>
+      <button type="button" class="close" autofocus aria-label="<%= h chat.fetch('close') %>"><%= h work.fetch('close_symbol') %></button>
       <div class="conversation" role="log" aria-labelledby="pirate-name"></div>
       <form>
         <label for="pirate-message"><%= h chat.fetch('input_label') %></label>

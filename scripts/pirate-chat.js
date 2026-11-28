@@ -65,6 +65,15 @@ function setupPirateChat(copy, pirates) {
     draw(start);
   }
 
+  const viewport = window.visualViewport;
+  function fitViewport() {
+    if (!viewport) return;
+    dialog.style.setProperty('--chat-top', viewport.offsetTop + 'px');
+    dialog.style.setProperty('--chat-left', viewport.offsetLeft + 'px');
+    dialog.style.setProperty('--chat-width', viewport.width + 'px');
+    dialog.style.setProperty('--chat-height', viewport.height + 'px');
+  }
+
   function open(pirate) {
     if (dialog.open) return;
     finishReveal?.();
@@ -81,7 +90,10 @@ function setupPirateChat(copy, pirates) {
     greeting = copy.greetings[Math.floor(Math.random() * copy.greetings.length)];
     line(pirate, greeting);
     dialog.showModal();
-    if (!input.disabled) input.focus();
+    fitViewport();
+    viewport?.addEventListener('resize', fitViewport);
+    viewport?.addEventListener('scroll', fitViewport);
+    if (!input.disabled && matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });
   }
 
   talkButton.addEventListener('click', () => open(pirates[Math.floor(Math.random() * pirates.length)].name));
@@ -92,6 +104,8 @@ function setupPirateChat(copy, pirates) {
   dialog.querySelector('.close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
     if (dialog.open) return;
+    viewport?.removeEventListener('resize', fitViewport);
+    viewport?.removeEventListener('scroll', fitViewport);
     finishReveal?.();
     pending?.abort();
     pending = null;
