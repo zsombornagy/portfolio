@@ -100,6 +100,7 @@ gallery:
 
 pirate_chat:
   button: Talk to a pirate
+  character_ms: 20  # Delay per character when revealing a reply. Use 0 for instant text.
   greetings:
     - "Move outta the way, or I cuts my way through!"
     - "Get lost, ya beggin' skulk, before I cuts ya to pieces."

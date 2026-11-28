@@ -10,19 +10,64 @@ function setupPirateChat(copy, pirates) {
   let history = [];
   let greeting;
   let pending = null;
+  let finishReveal = null;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
   function line(speaker, text) {
     const row = document.createElement('p');
     const label = document.createElement('strong');
     label.textContent = speaker;
-    row.append(label, document.createTextNode(text));
+    row.append(label, text);
     log.append(row);
     log.scrollTop = log.scrollHeight;
     return row;
   }
 
+  function revealReply(reply) {
+    const delay = Number(copy.character_ms ?? 20);
+    if (reducedMotion.matches || !Number.isFinite(delay) || delay <= 0) {
+      line(name.textContent, reply);
+      return;
+    }
+    // Announce the complete line once while revealing its visible copy.
+    const spoken = document.createElement('span');
+    spoken.className = 'visually-hidden';
+    spoken.textContent = reply;
+    const visible = document.createElement('span');
+    visible.setAttribute('aria-hidden', 'true');
+    const content = document.createDocumentFragment();
+    content.append(spoken, visible);
+    line(name.textContent, content);
+
+    const characters = typeof Intl.Segmenter === 'function'
+      ? Array.from(new Intl.Segmenter().segment(reply), part => part.segment)
+      : Array.from(reply);
+    const start = performance.now();
+    let count = 0;
+    let frame;
+    function draw(now) {
+      const end = reducedMotion.matches ? characters.length :
+        Math.min(characters.length, 1 + Math.floor((now - start) / delay));
+      if (end > count) {
+        const atBottom = log.scrollTop + log.clientHeight >= log.scrollHeight - 2;
+        visible.append(characters.slice(count, end).join(''));
+        count = end;
+        if (atBottom) log.scrollTop = log.scrollHeight;
+      }
+      if (count < characters.length) frame = requestAnimationFrame(draw);
+      else finishReveal = null;
+    }
+    finishReveal = () => {
+      cancelAnimationFrame(frame);
+      visible.textContent = reply;
+      finishReveal = null;
+    };
+    draw(start);
+  }
+
   function open(pirate) {
     if (dialog.open) return;
+    finishReveal?.();
     pending?.abort();
     pending = null;
     name.textContent = pirate;
@@ -44,6 +89,7 @@ function setupPirateChat(copy, pirates) {
   dialog.querySelector('.close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
     if (dialog.open) return;
+    finishReveal?.();
     pending?.abort();
     pending = null;
   });
@@ -51,6 +97,7 @@ function setupPirateChat(copy, pirates) {
     event.preventDefault();
     const message = input.value.trim();
     if (!message || pending || input.disabled) return;
+    finishReveal?.();
     const controller = new AbortController();
     pending = controller;
     const row = line(copy.player, message);
@@ -70,7 +117,7 @@ function setupPirateChat(copy, pirates) {
       const { reply } = await response.json();
       if (typeof reply !== 'string' || !reply.trim()) throw new Error();
       if (pending !== controller || !dialog.open) return;
-      line(name.textContent, reply);
+      revealReply(reply);
       history.push({ question: message, reply });
       history = history.slice(-4);
       status.textContent = '';

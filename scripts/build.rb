@@ -42,7 +42,7 @@ end
 # A literal '<' inside an HTML script element could terminate the data block.
 runtime_data = JSON.pretty_generate(
   projects: projects, work: work, island: island, gallery: gallery,
-  chat: chat.slice('greetings', 'player', 'waiting', 'unavailable', 'busy', 'preview'),
+  chat: chat.slice('greetings', 'player', 'waiting', 'unavailable', 'busy', 'preview', 'character_ms'),
   project_dialog: content.fetch('project_dialog')
 ).gsub('<') { '\u003c' }
 
