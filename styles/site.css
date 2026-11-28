@@ -814,11 +814,15 @@ dialog.closing::backdrop {
   font-size: clamp(24px, 4vw, 36px);
 }
 .conversation {
-  min-height: 5em;
+  /* Keep the off-screen, screen-reader copy of each reply inside this scroll area. */
+  position: relative;
+  min-height: 0;
   max-height: 40dvh;
   overflow-y: auto;
+  scrollbar-gutter: stable;
   overscroll-behavior: contain;
   padding-block: 12px;
+  padding-inline-end: 18px;
   border-block: 1px solid var(--ink);
   overflow-wrap: anywhere;
 }
