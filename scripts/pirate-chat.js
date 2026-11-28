@@ -68,6 +68,7 @@ function setupPirateChat(copy, pirates) {
   const viewport = window.visualViewport;
   function fitViewport() {
     if (!viewport) return;
+    dialog.classList.toggle('compact-chat', viewport.height < 320);
     dialog.style.setProperty('--chat-top', viewport.offsetTop + 'px');
     dialog.style.setProperty('--chat-left', viewport.offsetLeft + 'px');
     dialog.style.setProperty('--chat-width', viewport.width + 'px');
