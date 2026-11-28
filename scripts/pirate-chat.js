@@ -105,16 +105,35 @@ function setupPirateChat(copy, pirates) {
     input.readOnly = true;
     send.disabled = true;
     status.textContent = copy.waiting;
-    const timeout = setTimeout(() => controller.abort(), 30000);
+    const payload = { pirate: name.textContent, greeting, message, history };
+    async function submit(verification) {
+      const timeout = setTimeout(() => controller.abort(), 30000);
+      try {
+        const response = await fetch('/api/pirate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...payload, verification }),
+          signal: controller.signal,
+        });
+        const data = await response.json();
+        if (response.status === 403 && data.code === 'verification_required' && !verification) return data;
+        if (!response.ok) throw new Error(data.code || String(response.status));
+        return data;
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
     try {
-      const response = await fetch('/api/pirate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ pirate: name.textContent, greeting, message, history }),
-        signal: controller.signal,
-      });
-      if (!response.ok) throw new Error(String(response.status));
-      const { reply } = await response.json();
+      let result = await submit();
+      if (result.code === 'verification_required') {
+        if (pending !== controller || !dialog.open) return;
+        status.textContent = copy.verifying;
+        const token = await verifyPirateVisitor(result.sitekey, form.querySelector('.visitor-check'), controller.signal);
+        if (pending !== controller || !dialog.open) return;
+        status.textContent = copy.waiting;
+        result = await submit(token);
+      }
+      const { reply } = result;
       if (typeof reply !== 'string' || !reply.trim()) throw new Error();
       if (pending !== controller || !dialog.open) return;
       revealReply(reply);
@@ -125,9 +144,10 @@ function setupPirateChat(copy, pirates) {
       if (pending !== controller || !dialog.open) return;
       row.remove();
       input.value = message;
-      status.textContent = error.message === '429' ? copy.busy : copy.unavailable;
+      const notices = { '429': copy.busy, daily_limit: copy.daily_limit,
+        verification_failed: copy.verification_failed, verification_required: copy.verification_failed };
+      status.textContent = notices[error.message] ?? copy.unavailable;
     } finally {
-      clearTimeout(timeout);
       if (pending === controller) {
         pending = null;
         input.readOnly = false;

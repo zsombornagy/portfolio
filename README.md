@@ -19,3 +19,15 @@ Click a pirate on the map to walk over and start a conversation. The pirate wait
 Edit the dialogue instructions, model, greetings, and interface copy under `pirate_chat` in `portfolio.yml`. The deploy build generates the model configuration in `worker/pirate-config.json`, outside the public assets. Wrangler configures Workers AI and a rate limiter of ten messages per minute per IP at each Cloudflare location. Inference counts toward the account’s Workers AI usage.
 
 For live local chat, run `npx wrangler dev --remote` with an authenticated Cloudflare account that has Workers AI access. Opening the HTML file directly previews the card and greeting.
+
+### Pirate chat limits and visitor verification
+
+The Worker reserves one call in a shared Durable Object before contacting the model. Set `pirate_chat.daily_calls` in `portfolio.yml` to adjust the site-wide limit (initially 100 per UTC day). Zero pauses inference. Failed model attempts count toward the limit. Cloudflare measures account usage in neurons, so this call limit is separate from the account’s free allowance.
+
+To enable Turnstile on the live chat:
+
+1. In the Cloudflare dashboard, open **Turnstile → Add widget**, choose **Managed**, and add `zsombor42.dev` as an allowed hostname.
+2. Under **Workers & Pages → portfolio → Settings → Variables and Secrets**, add `TURNSTILE_SITE_KEY` as a text variable and `TURNSTILE_SECRET_KEY` as a **secret**. Use the keys from that widget. Keep the secret in Cloudflare.
+3. Deploy the Worker with both settings. Open a private browser window and send a pirate message on `zsombor42.dev`. The first message verifies the visitor. Follow-up messages use a host-only, signed HttpOnly cookie for 30 minutes.
+
+With both settings absent, the daily and per-IP limits still apply. With only one setting, the Worker declines model requests until setup is complete. A Turnstile or budget service failure also stops the model call. To test Turnstile on another hostname, add that hostname to the widget.

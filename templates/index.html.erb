@@ -23,6 +23,7 @@
     </script>
     <script defer src="scripts/project-dialog.js"></script>
     <script defer src="scripts/portfolio.js"></script>
+    <script defer src="scripts/pirate-verification.js"></script>
     <script defer src="scripts/pirate-chat.js"></script>
     <script defer src="scripts/island/sea.js"></script>
     <script defer src="scripts/island/roads.js"></script>
@@ -179,6 +180,7 @@
           <input id="pirate-message" type="text" maxlength="400" required autocomplete="off" />
           <button class="primary" type="submit"><%= h chat.fetch('send') %></button>
         </div>
+        <div class="visitor-check"></div>
         <p role="status"></p>
       </form>
     </dialog>

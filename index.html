@@ -387,6 +387,9 @@
     "waiting": "Waiting for the pirate…",
     "unavailable": "Couldn't get a reply. Try sending your message again.",
     "busy": "Give the pirate a minute, then try again.",
+    "daily_limit": "The pirate is done talking for today. Try again after midnight UTC.",
+    "verifying": "Checking your visitor pass…",
+    "verification_failed": "Couldn't verify your visit. Try sending your message again.",
     "preview": "Live replies are available on the Worker-hosted site.",
     "character_ms": 20
   },
@@ -403,6 +406,7 @@
     </script>
     <script defer src="scripts/project-dialog.js"></script>
     <script defer src="scripts/portfolio.js"></script>
+    <script defer src="scripts/pirate-verification.js"></script>
     <script defer src="scripts/pirate-chat.js"></script>
     <script defer src="scripts/island/sea.js"></script>
     <script defer src="scripts/island/roads.js"></script>
@@ -571,6 +575,7 @@
           <input id="pirate-message" type="text" maxlength="400" required autocomplete="off" />
           <button class="primary" type="submit">Send</button>
         </div>
+        <div class="visitor-check"></div>
         <p role="status"></p>
       </form>
     </dialog>
