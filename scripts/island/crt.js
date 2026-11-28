@@ -15,14 +15,6 @@ function createCrtScreen(canvas, view, curvature) {
   const stripWidth = 8;
   const columns = [];
   const edgeInset = Math.max(0, Math.min(height * curvature, height / 2 - 1));
-  // Follow the same parabola as the scanlines, rounding the last 2% into the side walls.
-  const rim = (edgeInset / height) * 0.96 ** 2;
-  document.querySelector('#crt-aperture path').setAttribute('d', [
-    `M .02 ${rim} Q .5 ${-rim} .98 ${rim}`,
-    `Q 1 ${rim + .004} 1 ${rim + .055} V ${1 - rim - .055}`,
-    `Q 1 ${1 - rim - .004} .98 ${1 - rim} Q .5 ${1 + rim} .02 ${1 - rim}`,
-    `Q 0 ${1 - rim - .004} 0 ${1 - rim - .055} V ${rim + .055} Q 0 ${rim + .004} .02 ${rim} Z`,
-  ].join(' '));
   for (let x = 0; x < width; x += stripWidth) {
     const w = Math.min(stripWidth, width - x);
     const distance = (2 * x + w) / width - 1;

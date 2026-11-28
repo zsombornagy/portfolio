@@ -421,7 +421,16 @@
     <svg class="print-plates" width="0" height="0" aria-hidden="true" focusable="false">
       <defs>
         <clipPath id="crt-aperture" clipPathUnits="objectBoundingBox">
-          <path d="M0 0H1V1H0Z" />
+          <!-- The illustrated glass opening, normalized to the canvas bounds. -->
+          <path d="M.0099 .3573
+            C.0141 .2427 .0184 .1416 .0268 .1079 C.0367 .0719 .0607 .0584 .089 .0517
+            C.3136 .0045 .6243 -.0067 .8588 .0247
+            C.9336 .0315 .9661 .0337 .9816 .0719 C.9929 .1011 .9944 .2135 .9972 .3101
+            C1.0014 .5371 1.0014 .8157 .9901 .9079
+            C.9873 .9483 .9746 .9685 .9463 .9753
+            C.7288 1.0045 .3107 .9978 .0777 .9708
+            C.041 .9663 .0268 .9438 .0198 .8966
+            C.0071 .7933 0 .5416 .0099 .3573Z" />
         </clipPath>
         <filter id="card-linework" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
           <feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 5 -1 0 -1 0" preserveAlpha="true" />
@@ -472,10 +481,8 @@
           </div>
           <div class="island-panel">
             <div class="crt-monitor">
-              <div class="crt-recess">
-                <div id="map">
-                  <canvas width="288" height="181" aria-label="Pixel-art island at night"></canvas>
-                </div>
+              <div id="map">
+                <canvas width="288" height="181" aria-label="Pixel-art island at night"></canvas>
               </div>
             </div>
             <button id="talk-to-pirate" class="secondary" type="button" aria-haspopup="dialog" aria-controls="pirate-chat">Talk to a pirate</button>
