@@ -1,4 +1,4 @@
-function startIsland(projects, { openProject, dialog }, island) {
+function startIsland(projects, { openProject, dialog }, island, pirateChat) {
   const map = document.querySelector('#map');
   const canvas = map.querySelector('canvas');
   const walkingWidth = canvas.width;
@@ -131,7 +131,7 @@ function startIsland(projects, { openProject, dialog }, island) {
     }
   }
   function move(dt) {
-    if (!route.length || dialog.open) return;
+    if (!route.length) return;
     if (aboard()) {
       advance(ship, route, dt * island.sailing_speed);
       if (moored()) ship.facing = 1;
@@ -156,8 +156,11 @@ function startIsland(projects, { openProject, dialog }, island) {
     if (dock) return 'dock';
     return aboard() ? -1 : landmarkAt(x, y);
   }
+  function pirateAt(x, y) {
+    return pirates.findLast((p) => Math.abs(p.x - x) <= 2 && y >= p.y - 5 && y <= p.y + 1);
+  }
   const pointer = createMapPointer(map, screen, view, island.touch_label_ms, ({ x, y }) => {
-    const pirate = pirates.findLast((p) => Math.abs(p.x - x) <= 2 && y >= p.y - 5 && y <= p.y + 1);
+    const pirate = pirateAt(x, y);
     if (pirate) return pirate.name;
     const target = targetAt(x, y);
     if (target === 'ship') return island.ship_name;
@@ -173,6 +176,11 @@ function startIsland(projects, { openProject, dialog }, island) {
     const point = screen.mapPoint(e);
     if (!point) return;
     const { x, y } = point;
+    const pirate = pirateAt(x, y);
+    if (pirate) {
+      pirateChat.open(pirate.name);
+      return;
+    }
     const index = targetAt(x, y);
     if (index === 'dock' || (index === 'ship' && (!aboard() || moored()))) {
       usePort();
@@ -193,14 +201,15 @@ function startIsland(projects, { openProject, dialog }, island) {
     if (!visible || document.hidden) return;
     const dt = Math.min(0.035, (now - previous) / 1000);
     previous = now;
-    move(dt);
+    const inDialog = dialog.open || pirateChat.dialog.open;
+    if (!inDialog) move(dt);
     updateZoom(dt);
     if (!reduced.matches) {
       clock += dt;
-      if (!dialog.open) roam(dt);
+      if (!inDialog) roam(dt);
     }
     draw(player, pirates, clock, ship, aboard());
-    pointer.draw(clock, dialog.open);
+    pointer.draw(clock, inDialog);
     screen.present();
     frame = requestAnimationFrame(tick);
   }

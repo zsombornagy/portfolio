@@ -23,6 +23,7 @@
     </script>
     <script defer src="scripts/project-dialog.js"></script>
     <script defer src="scripts/portfolio.js"></script>
+    <script defer src="scripts/pirate-chat.js"></script>
     <script defer src="scripts/island/sea.js"></script>
     <script defer src="scripts/island/roads.js"></script>
     <script defer src="scripts/island/renderer.js"></script>
@@ -82,8 +83,11 @@
             <p><%= h hero['introduction'] %></p>
             <a class="primary" href="#work"><%= h hero['work_link'] %></a><a class="secondary" href="#about"><%= h about['heading'] %></a>
           </div>
-          <div id="map">
-            <canvas width="288" height="181" aria-label="<%= h island['description'] %>"></canvas>
+          <div class="island-panel">
+            <div id="map">
+              <canvas width="288" height="181" aria-label="<%= h island['description'] %>"></canvas>
+            </div>
+            <button id="talk-to-pirate" class="secondary" type="button" aria-haspopup="dialog" aria-controls="pirate-chat"><%= h chat.fetch('button') %></button>
           </div>
         </div>
       </section>
@@ -152,7 +156,7 @@
         </div>
       </button>
     </template>
-    <dialog aria-labelledby="dialog-title">
+    <dialog id="project-dialog" aria-labelledby="dialog-title">
       <button type="button" class="close" aria-label="<%= h work['close_label'] %>" autofocus><%= h work['close_symbol'] %></button>
       <div id="detail">
         <div class="detailbody">
@@ -164,6 +168,19 @@
           <a class="primary"></a>
         </div>
       </div>
+    </dialog>
+    <dialog id="pirate-chat" aria-labelledby="pirate-name">
+      <h2 id="pirate-name"></h2>
+      <button type="button" class="close" aria-label="<%= h chat.fetch('close') %>"><%= h work.fetch('close_symbol') %></button>
+      <div class="conversation" role="log" aria-labelledby="pirate-name"></div>
+      <form>
+        <label for="pirate-message"><%= h chat.fetch('input_label') %></label>
+        <div class="reply">
+          <input id="pirate-message" type="text" maxlength="400" required autocomplete="off" />
+          <button class="primary" type="submit"><%= h chat.fetch('send') %></button>
+        </div>
+        <p role="status"></p>
+      </form>
     </dialog>
   </body>
 </html>

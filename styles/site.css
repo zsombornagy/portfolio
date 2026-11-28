@@ -783,3 +783,78 @@ dialog.closing::backdrop {
     gap: 8px;
   }
 }
+
+.island-panel {
+  display: grid;
+  min-width: 0;
+  justify-items: center;
+  gap: 16px;
+}
+#talk-to-pirate {
+  margin: 0;
+  background: var(--paper);
+}
+#talk-to-pirate[hidden] {
+  display: none;
+}
+#pirate-chat {
+  padding: clamp(16px, 3vw, 28px);
+  max-height: 90dvh;
+  overflow: auto;
+  touch-action: auto;
+}
+#pirate-chat[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+#pirate-name {
+  margin: 0;
+  padding-right: 48px;
+  font-size: clamp(24px, 4vw, 36px);
+}
+.conversation {
+  min-height: 5em;
+  max-height: 40dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-block: 12px;
+  border-block: 1px solid var(--ink);
+  overflow-wrap: anywhere;
+}
+.conversation p + p {
+  margin-top: 12px;
+}
+.conversation strong {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+}
+#pirate-chat label {
+  font-weight: bold;
+}
+.reply {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+.reply input {
+  min-width: 0;
+  flex: 1;
+  padding: 8px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--ink);
+}
+.reply button:disabled {
+  opacity: 0.6;
+}
+#pirate-chat [role='status']:not(:empty) {
+  margin-top: 10px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #pirate-chat[open] {
+    animation: card-appear 180ms ease-out;
+  }
+}

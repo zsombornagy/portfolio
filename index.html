@@ -375,6 +375,14 @@
     "interval_ms": 5000,
     "fade_ms": 700
   },
+  "chat": {
+    "greeting": "Halt! This is a toll path. I take gold, silver, or a convincing argument that I owe you money.",
+    "player": "You",
+    "waiting": "Waiting for the pirate…",
+    "unavailable": "Couldn't get a reply. Try sending your message again.",
+    "busy": "Give the pirate a minute, then try again.",
+    "preview": "Live replies are available on the Worker-hosted site."
+  },
   "project_dialog": {
     "open_ms": 300,
     "close_ms": 190,
@@ -388,6 +396,7 @@
     </script>
     <script defer src="scripts/project-dialog.js"></script>
     <script defer src="scripts/portfolio.js"></script>
+    <script defer src="scripts/pirate-chat.js"></script>
     <script defer src="scripts/island/sea.js"></script>
     <script defer src="scripts/island/roads.js"></script>
     <script defer src="scripts/island/renderer.js"></script>
@@ -447,8 +456,11 @@
             <p>I build native iOS apps, Unity games, and interactive experiences.</p>
             <a class="primary" href="#work">Explore my work</a><a class="secondary" href="#about">About me</a>
           </div>
-          <div id="map">
-            <canvas width="288" height="181" aria-label="Pixel-art island at night"></canvas>
+          <div class="island-panel">
+            <div id="map">
+              <canvas width="288" height="181" aria-label="Pixel-art island at night"></canvas>
+            </div>
+            <button id="talk-to-pirate" class="secondary" type="button" aria-haspopup="dialog" aria-controls="pirate-chat">Talk to a pirate</button>
           </div>
         </div>
       </section>
@@ -529,7 +541,7 @@
         </div>
       </button>
     </template>
-    <dialog aria-labelledby="dialog-title">
+    <dialog id="project-dialog" aria-labelledby="dialog-title">
       <button type="button" class="close" aria-label="Close project" autofocus>×</button>
       <div id="detail">
         <div class="detailbody">
@@ -541,6 +553,19 @@
           <a class="primary"></a>
         </div>
       </div>
+    </dialog>
+    <dialog id="pirate-chat" aria-labelledby="pirate-name">
+      <h2 id="pirate-name"></h2>
+      <button type="button" class="close" aria-label="Leave conversation">×</button>
+      <div class="conversation" role="log" aria-labelledby="pirate-name"></div>
+      <form>
+        <label for="pirate-message">Your reply</label>
+        <div class="reply">
+          <input id="pirate-message" type="text" maxlength="400" required autocomplete="off" />
+          <button class="primary" type="submit">Send</button>
+        </div>
+        <p role="status"></p>
+      </form>
     </dialog>
   </body>
 </html>

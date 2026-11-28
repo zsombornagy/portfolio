@@ -1,7 +1,7 @@
 function createPortfolio(projects, work, gallery, dialogSettings) {
   const grid = document.querySelector('#projects');
   const cardTemplate = document.querySelector('#project-card');
-  const dialog = document.querySelector('dialog');
+  const dialog = document.querySelector('#project-dialog');
   const detail = dialog.querySelector('#detail');
 
   const showDialog = setupProjectDialog(dialog, detail, dialogSettings);
