@@ -344,6 +344,12 @@
   "island": {
     "description": "Pixel-art island at night",
     "terrain": "assets/images/project-island.png",
+    "controls": {
+      "power": "Monitor power",
+      "brightness": "Bright picture",
+      "phosphor": "Green phosphor",
+      "scanlines": "Scanlines"
+    },
     "crt_curvature": 0.065,
     "ship_name": "The Unsinkable II",
     "dock_label": "dock",
@@ -487,6 +493,10 @@
               <div id="map">
                 <canvas width="288" height="181" aria-label="Pixel-art island at night"></canvas>
               </div>
+              <button type="button" class="monitor-control" data-control="power" aria-label="Monitor power" aria-pressed="true"></button>
+              <button type="button" class="monitor-control" data-control="brightness" aria-label="Bright picture" aria-pressed="false"></button>
+              <button type="button" class="monitor-control" data-control="phosphor" aria-label="Green phosphor" aria-pressed="false"></button>
+              <button type="button" class="monitor-control" data-control="scanlines" aria-label="Scanlines" aria-pressed="true"></button>
             </div>
             <button id="talk-to-pirate" class="secondary" type="button" aria-haspopup="dialog" aria-controls="pirate-chat">Talk to a pirate</button>
           </div>

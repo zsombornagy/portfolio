@@ -216,12 +216,29 @@ function startIsland(projects, { openProject, dialog }, island, pirateChat) {
     meetingPirate = null;
   });
 
+  const controls = map.parentElement.querySelectorAll('.monitor-control');
+  let scanlines = true;
+  for (const button of controls) {
+    button.addEventListener('click', () => {
+      const pressed = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(pressed));
+      if (button.dataset.control === 'scanlines') scanlines = pressed;
+      if (button.dataset.control === 'power') {
+        map.inert = !pressed;
+        for (const other of controls) {
+          if (other !== button) other.disabled = !pressed;
+        }
+        if (pressed) resume();
+      }
+    });
+  }
+
   let previous = 0,
     frame = 0,
     visible = true;
   function tick(now) {
     frame = 0;
-    if (!visible || document.hidden) return;
+    if (!visible || document.hidden || map.inert) return;
     const dt = Math.min(0.035, (now - previous) / 1000);
     previous = now;
     const inDialog = dialog.open || pirateChat.dialog.open;
@@ -235,11 +252,11 @@ function startIsland(projects, { openProject, dialog }, island, pirateChat) {
     }
     draw(player, pirates, clock, ship, aboard());
     pointer.draw(clock, inDialog);
-    screen.present();
+    screen.present(scanlines);
     frame = requestAnimationFrame(tick);
   }
   function resume() {
-    if (visible && !document.hidden && !frame) {
+    if (visible && !document.hidden && !map.inert && !frame) {
       previous = performance.now();
       frame = requestAnimationFrame(tick);
     }

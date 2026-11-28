@@ -43,3 +43,54 @@
   width: 100%;
   height: 100%;
 }
+
+/* Hit areas share the illustration's coordinates and stay clear of the glass. */
+.monitor-control {
+  position: absolute;
+  top: 84.6%;
+  translate: -50% -50%;
+  width: 5.4%;
+  height: 9%;
+  max-height: 48px;
+  padding: 0;
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.monitor-control[data-control='power'] {
+  left: 11.6%;
+  top: 84%;
+  width: 9%;
+}
+.monitor-control[data-control='brightness'] { left: 71.6%; }
+.monitor-control[data-control='phosphor'] { left: 77.1%; }
+.monitor-control[data-control='scanlines'] { left: 82.5%; }
+.monitor-control:disabled { cursor: default; }
+.crt-monitor:has([data-control='brightness'][aria-pressed='true']) {
+  --brightness: 1.55;
+}
+.crt-monitor:has([data-control='phosphor'][aria-pressed='true']) {
+  --phosphor: grayscale(1) sepia(1) hue-rotate(62deg) saturate(2.5);
+}
+.crt-monitor:has([data-control='brightness'][aria-pressed='true'], [data-control='phosphor'][aria-pressed='true']) canvas {
+  filter: brightness(var(--brightness, 1)) var(--phosphor, grayscale(0));
+}
+#map[inert] {
+  background: #18151a;
+}
+#map[inert] canvas { visibility: hidden; }
+.crt-monitor:has(#map[inert])::after {
+  content: '';
+  position: absolute;
+  left: 65.68%;
+  top: 84.68%;
+  translate: -50% -50%;
+  width: 2.1%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(at 38% 30%, #827d55, #434337 65%, #302c23);
+  pointer-events: none;
+}

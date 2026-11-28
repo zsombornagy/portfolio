@@ -54,7 +54,7 @@ function createCrtScreen(canvas, view, curvature) {
     };
   }
 
-  function present() {
+  function present(scanlines = true) {
     // Clear the rim as well, so the antialiased beam edges never accumulate there.
     display.fillRect(0, 0, width, height);
     for (const { x, w, top, h } of columns) {
@@ -65,7 +65,7 @@ function createCrtScreen(canvas, view, curvature) {
         x, top, w, h,
       );
     }
-    display.drawImage(raster, 0, 0);
+    if (scanlines) display.drawImage(raster, 0, 0);
   }
 
   return { ctx, mapPoint, present };

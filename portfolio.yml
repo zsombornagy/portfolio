@@ -188,6 +188,11 @@ project_dialog:
 island:
   description: Pixel-art island at night
   terrain: assets/images/project-island.png
+  controls:
+    power: Monitor power
+    brightness: Bright picture
+    phosphor: Green phosphor
+    scanlines: Scanlines
   crt_curvature: 0.065  # Fraction of the screen height inset at each outer corner.
   ship_name: The Unsinkable II
   dock_label: dock

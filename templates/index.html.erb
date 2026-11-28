@@ -104,6 +104,9 @@
               <div id="map">
                 <canvas width="288" height="181" aria-label="<%= h island['description'] %>"></canvas>
               </div>
+<% %w[power brightness phosphor scanlines].each do |control| -%>
+              <button type="button" class="monitor-control" data-control="<%= control %>" aria-label="<%= h island.fetch('controls').fetch(control) %>" aria-pressed="<%= %w[power scanlines].include?(control) %>"></button>
+<% end -%>
             </div>
             <button id="talk-to-pirate" class="secondary" type="button" aria-haspopup="dialog" aria-controls="pirate-chat"><%= h chat.fetch('button') %></button>
           </div>
