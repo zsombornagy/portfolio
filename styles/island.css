@@ -82,6 +82,35 @@
   background: #18151a;
 }
 #map[inert] canvas { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  /* The full picture hides the beam. As the picture collapses, the beam lingers on the glass. */
+  #map::before {
+    content: '';
+    position: absolute;
+    inset-inline: 5%;
+    top: 50%;
+    height: 2px;
+    margin-top: -1px;
+    border-radius: 50%;
+    background: #f8fdff;
+    box-shadow: 0 0 5px 1px #b5dfff, 0 0 12px #659bd4;
+    pointer-events: none;
+    transition: transform 160ms ease-out;
+  }
+  #map canvas {
+    position: relative;
+    transition: transform 250ms ease-out 160ms, opacity 90ms linear 140ms;
+  }
+  #map[inert]::before {
+    transform: scaleX(0);
+    transition: transform 200ms ease-in 210ms;
+  }
+  #map[inert] canvas {
+    transform: scaleY(.006);
+    opacity: 0;
+    transition: transform 180ms ease-in, opacity 65ms linear 115ms, visibility 0s linear 180ms;
+  }
+}
 .crt-monitor:has(#map[inert])::after {
   content: '';
   position: absolute;
