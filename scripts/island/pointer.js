@@ -10,7 +10,7 @@ function createMapPointer(map, { ctx, mapPoint }, view, touchLabelMs, labelAt) {
   }
 
   function track(event) {
-    if (event.pointerType === 'touch' || !mapPoint(event)) {
+    if (event.pointerType === 'touch' || event.target.closest('button') || !mapPoint(event)) {
       clearMouse();
       touch = null;
       return;
@@ -25,7 +25,7 @@ function createMapPointer(map, { ctx, mapPoint }, view, touchLabelMs, labelAt) {
   map.addEventListener('pointercancel', clearMouse);
   window.addEventListener('blur', clearMouse);
   map.addEventListener('pointerup', (event) => {
-    if (event.pointerType !== 'touch' || !event.isPrimary) return;
+    if (event.pointerType !== 'touch' || !event.isPrimary || event.target.closest('button')) return;
     const point = mapPoint(event);
     touch = point && { point, label: labelAt(point), until: performance.now() + touchLabelMs };
   });

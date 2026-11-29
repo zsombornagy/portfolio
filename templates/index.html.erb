@@ -30,6 +30,7 @@
     <script defer src="scripts/island/renderer.js"></script>
     <script defer src="scripts/island/crt.js"></script>
     <script defer src="scripts/island/pointer.js"></script>
+    <script defer src="scripts/island/project-preview.js"></script>
     <script defer src="scripts/island/game.js"></script>
     <script defer src="scripts/name-scratches.js"></script>
     <script defer src="scripts/main.js"></script>
@@ -101,6 +102,7 @@
             <div class="crt-monitor">
               <div id="map">
                 <canvas width="288" height="181" aria-label="<%= h island['description'] %>"></canvas>
+                <button type="button" class="return-to-island" aria-label="<%= h island.fetch('return_label') %>" hidden></button>
               </div>
 <% %w[power brightness phosphor scanlines].each do |control| -%>
               <button type="button" class="monitor-control" data-control="<%= control %>" aria-label="<%= h island.fetch('controls').fetch(control) %>" aria-pressed="<%= %w[power scanlines].include?(control) %>"></button>

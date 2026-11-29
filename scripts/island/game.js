@@ -1,6 +1,13 @@
-function startIsland(projects, { openProject, dialog }, island, pirateChat) {
+function startIsland(projects, dialog, island, pirateChat, gallery) {
   const map = document.querySelector('#map');
   const canvas = map.querySelector('canvas');
+  const returnButton = map.querySelector('.return-to-island');
+  let preview = null;
+  function leaveProject() {
+    preview = null;
+    returnButton.hidden = true;
+    canvas.setAttribute('aria-label', island.description);
+  }
   const walkingWidth = canvas.width;
   const walkingHeight = canvas.height;
   const view = { x: 0, y: 0, width: walkingWidth, height: walkingHeight };
@@ -161,7 +168,8 @@ function startIsland(projects, { openProject, dialog }, island, pirateChat) {
     } else if (!route.length && destination >= 0) {
       const arrived = destination;
       destination = -1;
-      openProject(projects[arrived]);
+      preview = createIslandProjectPreview(projects[arrived], screen.ctx, view, gallery, canvas);
+      returnButton.hidden = false;
     }
   }
   function landmarkAt(x, y) {
@@ -191,6 +199,10 @@ function startIsland(projects, { openProject, dialog }, island, pirateChat) {
     return '';
   });
   map.onclick = (e) => {
+    if (preview) {
+      leaveProject();
+      return;
+    }
     const point = screen.mapPoint(e);
     if (!point) return;
     const { x, y } = point;
@@ -239,10 +251,11 @@ function startIsland(projects, { openProject, dialog }, island, pirateChat) {
   function tick(now) {
     frame = 0;
     if (!visible || document.hidden || map.inert) return;
-    const dt = Math.min(0.035, (now - previous) / 1000);
+    const elapsedMs = now - previous;
+    const dt = Math.min(0.035, elapsedMs / 1000);
     previous = now;
     const inDialog = dialog.open || pirateChat.dialog.open;
-    if (!inDialog) {
+    if (!inDialog && !preview) {
       if (!reduced.matches) roam(dt);
       move(dt);
     }
@@ -250,8 +263,9 @@ function startIsland(projects, { openProject, dialog }, island, pirateChat) {
     if (!reduced.matches) {
       clock += dt;
     }
-    draw(player, pirates, clock, ship, aboard());
-    pointer.draw(clock, inDialog);
+    if (preview && !preview(inDialog ? 0 : elapsedMs, reduced.matches)) leaveProject();
+    if (!preview) draw(player, pirates, clock, ship, aboard());
+    pointer.draw(clock, inDialog || !!preview);
     screen.present(scanlines);
     frame = requestAnimationFrame(tick);
   }

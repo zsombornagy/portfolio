@@ -188,6 +188,7 @@ project_dialog:
 
 island:
   description: Pixel-art island at night
+  return_label: Return to the island
   terrain: assets/images/project-island.png
   controls:
     power: Monitor power

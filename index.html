@@ -343,6 +343,7 @@
   },
   "island": {
     "description": "Pixel-art island at night",
+    "return_label": "Return to the island",
     "terrain": "assets/images/project-island.png",
     "controls": {
       "power": "Monitor power",
@@ -419,6 +420,7 @@
     <script defer src="scripts/island/renderer.js"></script>
     <script defer src="scripts/island/crt.js"></script>
     <script defer src="scripts/island/pointer.js"></script>
+    <script defer src="scripts/island/project-preview.js"></script>
     <script defer src="scripts/island/game.js"></script>
     <script defer src="scripts/name-scratches.js"></script>
     <script defer src="scripts/main.js"></script>
@@ -490,6 +492,7 @@
             <div class="crt-monitor">
               <div id="map">
                 <canvas width="288" height="181" aria-label="Pixel-art island at night"></canvas>
+                <button type="button" class="return-to-island" aria-label="Return to the island" hidden></button>
               </div>
               <button type="button" class="monitor-control" data-control="power" aria-label="Monitor power" aria-pressed="true"></button>
               <button type="button" class="monitor-control" data-control="brightness" aria-label="Bright picture" aria-pressed="false"></button>

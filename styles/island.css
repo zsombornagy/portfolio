@@ -44,6 +44,20 @@
   height: 100%;
 }
 
+#map .return-to-island {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+#map .return-to-island:focus-visible {
+  outline-offset: -8px;
+}
+
 /* Hit areas share the illustration's coordinates and stay clear of the glass. */
 .monitor-control {
   position: absolute;
