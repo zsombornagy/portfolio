@@ -292,7 +292,11 @@ h2 {
   font: 700 13px/1.2 var(--type);
   padding: 6px 10px 4px;
 }
+/* Let the cards overlap the printed margins without widening the page on a phone. */
+main { overflow-x: clip; }
 #projects {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 23px 20px;
@@ -313,7 +317,14 @@ h2 {
   border: 0;
   border-radius: 13px 14px 12px 13px;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 0.2s;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  z-index: var(--card-layer, 0);
+  transform: translate(var(--card-x, 0px), var(--card-y, 0px)) rotate(var(--card-angle, 0deg));
+  transition: transform 150ms ease-out;
 }
 .card::before,
 .card::after {
@@ -340,10 +351,12 @@ h2 {
     radial-gradient(circle, var(--ink) 0 0.95px, transparent 1.2px) 0 0 / 4px 4px,
     radial-gradient(circle, var(--ink) 0 0.95px, transparent 1.2px) 2px 2px / 4px 4px;
 }
-.card:hover {
-  transform: translateY(-2px);
+.card.dragging {
+  cursor: grabbing;
+  transition: none;
 }
 .card:focus-visible {
+  z-index: 2147483647;
   outline: none;
 }
 .card:focus-visible h3 {

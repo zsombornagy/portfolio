@@ -115,5 +115,6 @@ function createPortfolio(projects, work, gallery, dialogSettings) {
     grid.append(card);
   }
 
+  setupCardDragging(grid);
   return dialog;
 }
