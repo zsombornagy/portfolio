@@ -107,7 +107,7 @@ function createPortfolio(projects, work, gallery, dialogSettings) {
     const card = cardTemplate.content.firstElementChild.cloneNode(true);
     card.dataset.project = project.name;
     card.setAttribute('aria-label', work.card_label.replace('{name}', () => project.name));
-    card.prepend(artwork(project, true));
+    card.querySelector('.card-photo').append(artwork(project, true));
     card.querySelector('.kicker').textContent = project.label;
     card.querySelector('h3').textContent = project.name;
     card.querySelector('p').textContent = project.short;

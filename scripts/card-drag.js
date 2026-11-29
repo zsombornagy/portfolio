@@ -49,6 +49,11 @@ function setupCardDragging(grid) {
       gesture.armY = 1 - 2 * gripY;
       gesture.slots = layout();
       gesture.slot = gesture.slots.find(slot => slot.card === card);
+      gesture.originalTear = card.dataset.torn;
+      const photoBottom = card.querySelector('.card-photo').getBoundingClientRect().bottom;
+      gesture.heldPiece = gesture.y - window.scrollY < photoBottom ? 'photo' : 'caption';
+      gesture.canTear = Math.random() < .2;
+      if (gesture.originalTear) card.dataset.torn = gesture.heldPiece;
       card.style.setProperty('--card-layer', ++layer);
       card.classList.add('dragging');
     }
@@ -59,6 +64,15 @@ function setupCardDragging(grid) {
     place(card, tx, ty);
     const angle = clamp((dx * gesture.armY + dy * gesture.armX) * .08, -7, 7);
     card.style.setProperty('--card-angle', angle + 'deg');
+
+    const pull = Math.hypot(dx, dy);
+    if (!card.dataset.torn && gesture.canTear && pull >= Math.min(110, slot.width * .3)) {
+      card.dataset.torn = gesture.heldPiece;
+    }
+    if (card.dataset.torn) {
+      card.style.setProperty('--tear-drift', clamp(-dx * .2, -36, 36) + 'px');
+      card.style.setProperty('--tear-gap', clamp(pull * .12, 8, 28) + 'px');
+    }
 
     // Measure from the start of this drag so nudges never accumulate per pointer event.
     for (const other of gesture.slots) {
@@ -80,9 +94,15 @@ function setupCardDragging(grid) {
   function finish(cancelled) {
     if (gesture?.slots) {
       const { card, slots } = gesture;
-      if (cancelled) for (const slot of slots) place(slot.card, slot.x, slot.y);
+      if (cancelled) {
+        for (const slot of slots) place(slot.card, slot.x, slot.y);
+        if (gesture.originalTear) card.dataset.torn = gesture.originalTear;
+        else delete card.dataset.torn;
+      }
       card.classList.remove('dragging');
       card.style.removeProperty('--card-angle');
+      card.style.removeProperty('--tear-drift');
+      card.style.removeProperty('--tear-gap');
       suppressClick = card;
     }
     gesture = null;

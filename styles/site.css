@@ -311,7 +311,7 @@ main { overflow-x: clip; }
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 9px;
+  padding: 0;
   text-align: left;
   background: transparent;
   border: 0;
@@ -354,6 +354,69 @@ main { overflow-x: clip; }
 .card.dragging {
   cursor: grabbing;
   transition: none;
+}
+.card-photo {
+  padding: 9px 9px 0;
+  border-radius: 13px 14px 0 0;
+}
+.card-caption {
+  flex: 1;
+  padding: 0 9px 9px;
+  border-radius: 0 0 12px 13px;
+}
+.card[data-torn]::before,
+.card[data-torn]::after {
+  display: none;
+}
+.card[data-torn] {
+  filter: drop-shadow(1px 2px 0 #66534577);
+}
+.card[data-torn] .card-piece {
+  /* The same jagged edge in both pieces, measured from their 10px overlap. */
+  --edge: 0 var(--cut), 4% calc(var(--cut) + 3px), 8% calc(var(--cut) + 2px),
+    12% calc(var(--cut) + 6px), 14% calc(var(--cut) + 4px), 20% calc(var(--cut) + 8px),
+    24% calc(var(--cut) + 5px), 28% calc(var(--cut) + 7px), 36% calc(var(--cut) + 1px),
+    39% calc(var(--cut) + 4px), 44% calc(var(--cut) + 3px), 48% calc(var(--cut) + 9px),
+    53% calc(var(--cut) + 5px), 58% calc(var(--cut) + 7px), 65% calc(var(--cut) + 2px),
+    69% calc(var(--cut) + 4px), 73% var(--cut), 79% calc(var(--cut) + 5px),
+    82% calc(var(--cut) + 3px), 87% calc(var(--cut) + 8px), 91% calc(var(--cut) + 5px),
+    96% calc(var(--cut) + 7px), 100% calc(var(--cut) + 4px);
+  position: relative;
+  isolation: isolate;
+  background: #c5ad8a;
+  transition: transform 160ms ease-out;
+}
+.card[data-torn] .card-piece::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  clip-path: inherit;
+  background: var(--grain) 0 0 / 270px, linear-gradient(var(--fiber-direction), #fff5df, var(--paper) 14px);
+  background-blend-mode: multiply;
+  border: 1.6px solid var(--ink);
+  border-radius: inherit;
+}
+.card[data-torn] .card-photo {
+  --cut: calc(100% - 10px);
+  --fiber-direction: to top;
+  padding-bottom: 10px;
+  clip-path: polygon(0 0, var(--edge), 100% 0);
+}
+.card[data-torn] .card-photo::before { bottom: 2px; border-bottom: 0; }
+.card[data-torn] .card-caption {
+  --cut: 0px;
+  --fiber-direction: to bottom;
+  margin-top: -10px;
+  clip-path: polygon(0 100%, var(--edge), 100% 100%);
+}
+.card[data-torn] .card-caption::before { top: 2px; border-top: 0; }
+.card[data-torn='photo'] .card-caption {
+  transform: translate(var(--tear-drift, 3px), var(--tear-gap, 9px)) rotate(1deg);
+}
+.card[data-torn='caption'] .card-photo {
+  transform: translate(var(--tear-drift, -3px), calc(-1 * var(--tear-gap, 9px))) rotate(-1deg);
 }
 .card:focus-visible {
   z-index: 2147483647;
@@ -667,6 +730,7 @@ dialog.closing::backdrop {
     scroll-behavior: auto;
   }
   .card,
+  .card[data-torn] .card-piece,
   dialog::backdrop {
     transition: none;
   }
