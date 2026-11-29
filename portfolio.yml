@@ -238,7 +238,7 @@ projects:
         alt: Bright Glyphs stationery, poster templates and the mobile graphic editor.
 
   - name: JerryMaya Detective Agency
-    label: UNITY · MOBILE GAME
+    label: UNITY · DETECTIVE ADVENTURE
     short: Explore Valleby as a pair of young detectives in a 2D puzzle-platformer for kids.
     role: Unity Developer · Gro Play
     body: >-
@@ -246,6 +246,8 @@ projects:
       the Swedish children’s book series by Martin Widmark and Helena Willis.
       Players guide Jerry and Maya past obstacles, talk to the townspeople, and piece together
       hidden clues to work out who committed each crime.
+      The game launched on iOS and Android in 2022. It came to Steam for Windows, macOS, and Linux
+      on July 16, 2024, with Steam Deck support, and to Nintendo Switch on May 29, 2025.
     tags: ["Unity", "C#", "iOS", "Android"]
     catalog: gro_play
     motif: "⌕"
