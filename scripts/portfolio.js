@@ -75,7 +75,7 @@ function createPortfolio(projects, work, gallery, dialogSettings) {
 
   if (projects.some((project) => project.images.length > 1)) {
     window.setInterval(() => {
-      if (document.hidden || reducedMotion.matches) return;
+      if (document.hidden || reducedMotion.matches || grid.classList.contains('is-dragging')) return;
       const selector = dialog.open ? '#detail .art' : '#projects .art';
       for (const art of document.querySelectorAll(selector)) {
         nextPhoto(art);

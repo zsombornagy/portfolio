@@ -322,9 +322,10 @@ main { overflow-x: clip; }
   -webkit-user-select: none;
   -webkit-touch-callout: none;
   touch-action: manipulation;
+}
+.card:not([data-torn]),
+.card[data-torn] .card-piece {
   z-index: var(--card-layer, 0);
-  transform: translate(var(--card-x, 0px), var(--card-y, 0px)) rotate(var(--card-angle, 0deg));
-  transition: transform 150ms ease-out;
 }
 .card::before,
 .card::after {
@@ -351,9 +352,10 @@ main { overflow-x: clip; }
     radial-gradient(circle, var(--ink) 0 0.95px, transparent 1.2px) 0 0 / 4px 4px,
     radial-gradient(circle, var(--ink) 0 0.95px, transparent 1.2px) 2px 2px / 4px 4px;
 }
-.card.dragging {
+.card.dragging,
+.card[data-torn] .card-piece.dragging {
   cursor: grabbing;
-  transition: none;
+  will-change: transform;
 }
 .card-photo {
   padding: 9px 9px 0;
@@ -369,7 +371,9 @@ main { overflow-x: clip; }
   display: none;
 }
 .card[data-torn] {
-  filter: drop-shadow(1px 2px 0 #66534577);
+  /* The grid slot still sizes the row; only the two visible pieces receive hits. */
+  isolation: auto;
+  pointer-events: none;
 }
 .card[data-torn] .card-piece {
   /* The same jagged edge in both pieces, measured from their 10px overlap. */
@@ -384,7 +388,7 @@ main { overflow-x: clip; }
   position: relative;
   isolation: isolate;
   background: #c5ad8a;
-  transition: transform 160ms ease-out;
+  pointer-events: auto;
 }
 .card[data-torn] .card-piece::before {
   content: '';
@@ -412,15 +416,12 @@ main { overflow-x: clip; }
   clip-path: polygon(0 100%, var(--edge), 100% 100%);
 }
 .card[data-torn] .card-caption::before { top: 2px; border-top: 0; }
-.card[data-torn='photo'] .card-caption {
-  transform: translate(var(--tear-drift, 3px), var(--tear-gap, 9px)) rotate(1deg);
-}
-.card[data-torn='caption'] .card-photo {
-  transform: translate(var(--tear-drift, -3px), calc(-1 * var(--tear-gap, 9px))) rotate(-1deg);
-}
 .card:focus-visible {
-  z-index: 2147483647;
   outline: none;
+}
+.card:not([data-torn]):focus-visible,
+.card[data-torn]:focus-visible .card-piece {
+  z-index: 2147483647;
 }
 .card:focus-visible h3 {
   text-decoration: underline;
@@ -729,8 +730,6 @@ dialog.closing::backdrop {
   html {
     scroll-behavior: auto;
   }
-  .card,
-  .card[data-torn] .card-piece,
   dialog::backdrop {
     transition: none;
   }
