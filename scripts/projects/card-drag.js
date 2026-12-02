@@ -1,4 +1,5 @@
 function setupCardDragging(grid) {
+  const page = grid.closest('main');
   const positions = new Map([...grid.querySelectorAll('.card')].map(card => [card, { x: 0, y: 0, angle: 0 }]));
   const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
   let gesture = null;
@@ -13,22 +14,27 @@ function setupCardDragging(grid) {
     element.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${angle}deg)`;
   }
 
-  function slotFor(element, boardWidth, boardHeight) {
+  function slotFor(element, bounds) {
     const card = element.closest('.card');
-    const left = card.offsetLeft + (element === card ? 0 : element.offsetLeft);
-    const top = card.offsetTop + (element === card ? 0 : element.offsetTop);
+    const left = bounds.gridX + card.offsetLeft + (element === card ? 0 : element.offsetLeft);
+    const top = bounds.gridY + card.offsetTop + (element === card ? 0 : element.offsetTop);
     const width = element.offsetWidth;
     const height = element.offsetHeight;
-    const overhang = Math.min(48, width * .15);
+    // Let paper hang over the side while keeping its center within reach.
     return { element, card, ...positions.get(element), left, top, width, height,
-      minX: -left - overhang, maxX: boardWidth - left - width + overhang,
-      minY: -top, maxY: boardHeight - top - height };
+      minX: bounds.left - left - width / 2, maxX: bounds.right - left - width / 2,
+      minY: bounds.top - top, maxY: bounds.bottom - top - height };
   }
 
-  function layout(elements = positions.keys()) {
-    const width = grid.clientWidth;
-    const height = grid.clientHeight;
-    return Array.from(elements, element => slotFor(element, width, height));
+  function pageBounds() {
+    const board = grid.getBoundingClientRect();
+    const paper = page.getBoundingClientRect();
+    const { scrollX, scrollY } = window;
+    return {
+      gridX: board.left + scrollX, gridY: board.top + scrollY,
+      left: paper.left + scrollX, right: paper.right + scrollX,
+      top: paper.top + scrollY, bottom: paper.bottom + scrollY,
+    };
   }
 
   function start(target, x, y, id) {
@@ -43,8 +49,8 @@ function setupCardDragging(grid) {
   function pickUp(element) {
     const slot = gesture.slots.find(slot => slot.element === element);
     // Keep the grabbed point under the pointer as the surface turns about its center.
-    gesture.gripX = gesture.lastX - gesture.boardX - slot.left - slot.x - slot.width / 2;
-    gesture.gripY = gesture.lastY - gesture.boardY - slot.top - slot.y - slot.height / 2;
+    gesture.gripX = gesture.lastX - slot.left - slot.x - slot.width / 2;
+    gesture.gripY = gesture.lastY - slot.top - slot.y - slot.height / 2;
     gesture.x = gesture.lastX;
     gesture.y = gesture.lastY;
     gesture.element = element;
@@ -77,31 +83,46 @@ function setupCardDragging(grid) {
     pickUp(piece);
   }
 
-  function move(x, y) {
+  function move(clientX, clientY) {
     if (!gesture) return;
     if (!gesture.slots) {
-      if (Math.hypot(x - gesture.x, y - gesture.y) < 6) return;
-      const board = grid.getBoundingClientRect();
-      gesture.boardX = board.left + window.scrollX;
-      gesture.boardY = board.top + window.scrollY;
+      const dx = clientX + window.scrollX - gesture.x;
+      const dy = clientY + window.scrollY - gesture.y;
+      if (Math.hypot(dx, dy) < 6) return;
+      const bounds = pageBounds();
       gesture.lastX = gesture.x;
       gesture.lastY = gesture.y;
-      gesture.slots = layout();
+      gesture.slots = Array.from(positions.keys(), element => slotFor(element, bounds));
       if (gesture.element === gesture.card && Math.random() < .2) {
-        gesture.halves = layout(gesture.card.querySelectorAll('.card-piece'));
+        gesture.halves = Array.from(gesture.card.querySelectorAll('.card-piece'), piece => slotFor(piece, bounds));
       }
-      if (gesture.id !== 'touch') grid.setPointerCapture(gesture.id);
       pickUp(gesture.element);
       grid.classList.add('is-dragging');
     }
-    gesture.nextX = x;
-    gesture.nextY = y;
+    gesture.clientX = clientX;
+    gesture.clientY = clientY;
     if (!frame) frame = requestAnimationFrame(update);
   }
 
-  function update() {
+  // Keep the grab point under a stationary finger while it scrolls to another section.
+  function scrollAtEdge(now) {
+    const edge = 56;
+    const y = gesture.clientY;
+    const depth = y < edge ? y - edge : Math.max(0, y - (window.innerHeight - edge));
+    const elapsed = Math.min(32, now - (gesture.frameTime ?? now - 16));
+    gesture.frameTime = now;
+    if (!depth) return;
+    const before = window.scrollY;
+    const speed = clamp(depth / edge, -1, 1);
+    window.scrollBy({ top: Math.sign(speed) * Math.ceil(Math.abs(speed) * elapsed * .8), behavior: 'instant' });
+    if (window.scrollY !== before) frame = requestAnimationFrame(update);
+  }
+
+  function update(now) {
     frame = 0;
-    const { nextX: x, nextY: y } = gesture;
+    if (now !== undefined) scrollAtEdge(now);
+    const x = gesture.clientX + window.scrollX;
+    const y = gesture.clientY + window.scrollY;
     if (x === gesture.lastX && y === gesture.lastY) return;
     if (gesture.halves && Math.hypot(x - gesture.x, y - gesture.y) >= Math.min(110, gesture.slot.width * .3)) {
       tear();
@@ -161,17 +182,19 @@ function setupCardDragging(grid) {
     start(event.target, event.pageX, event.pageY, event.pointerId);
     if (gesture?.id === event.pointerId) gesture.element.setPointerCapture(event.pointerId);
   });
-  grid.addEventListener('pointermove', event => {
-    if (gesture?.id === event.pointerId) move(event.pageX, event.pageY);
+  window.addEventListener('pointermove', event => {
+    if (gesture?.id === event.pointerId) move(event.clientX, event.clientY);
   });
-  grid.addEventListener('pointerup', event => {
+  window.addEventListener('pointerup', event => {
     if (gesture?.id !== event.pointerId) return;
-    if (gesture.slots) move(event.pageX, event.pageY);
+    if (gesture.slots) move(event.clientX, event.clientY);
     finish(false);
   });
-  grid.addEventListener('lostpointercapture', event => {
-    if (gesture?.id === event.pointerId && !grid.hasPointerCapture(event.pointerId)) finish(true);
-  });
+  function cancelPointer(event) {
+    if (gesture?.id === event.pointerId) finish(true);
+  }
+  grid.addEventListener('lostpointercapture', cancelPointer);
+  window.addEventListener('pointercancel', cancelPointer);
 
   // A quick vertical swipe scrolls. Hold briefly or start sideways to pick up a card.
   grid.addEventListener('touchstart', event => {
@@ -189,15 +212,18 @@ function setupCardDragging(grid) {
       if (Math.abs(dy) >= 6) finish(false);
       return;
     }
-    move(touch.pageX, touch.pageY);
+    move(touch.clientX, touch.clientY);
     if (gesture.slots) event.preventDefault();
   }, { passive: false });
   grid.addEventListener('touchend', event => {
     if (gesture?.id !== 'touch') return;
-    if (gesture.slots) move(event.changedTouches[0].pageX, event.changedTouches[0].pageY);
+    if (gesture.slots) move(event.changedTouches[0].clientX, event.changedTouches[0].clientY);
     finish(false);
   });
   grid.addEventListener('touchcancel', () => finish(true));
+  window.addEventListener('scroll', () => {
+    if (gesture?.slots && !frame) frame = requestAnimationFrame(update);
+  }, { passive: true });
   window.addEventListener('blur', () => finish(true));
 
   grid.addEventListener('click', event => {
@@ -208,10 +234,14 @@ function setupCardDragging(grid) {
     }
   }, true);
 
-  new ResizeObserver(() => {
+  const resize = new ResizeObserver(() => {
     finish(true);
-    for (const slot of layout()) {
+    const bounds = pageBounds();
+    const slots = Array.from(positions.keys(), element => slotFor(element, bounds));
+    for (const slot of slots) {
       place(slot.element, clamp(slot.x, slot.minX, slot.maxX), clamp(slot.y, slot.minY, slot.maxY));
     }
-  }).observe(grid);
+  });
+  resize.observe(page);
+  resize.observe(grid);
 }

@@ -1,6 +1,7 @@
 #projects {
   position: relative;
-  isolation: isolate;
+  /* Cards can cover other sections. The sticky navigation sits one level higher. */
+  z-index: 3;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 23px 20px;
