@@ -12,6 +12,7 @@ site:
   home_label: "{brand} home"
   navigation:
     - { label: Work, href: "#work" }
+    - { label: Experiments, href: "#ai-experiments" }
     - { label: Experience, href: "#experience" }
     - { label: About, href: "#about" }
 
@@ -34,6 +35,30 @@ work:
   close_label: Close project
   close_symbol: ×
   website_label: Visit project website
+
+ai_experiments:
+  eyebrow: PERSONAL PROJECTS
+  heading: AI Experiments
+  projects:
+    - name: zsombor42.dev
+      label: WEB · CREATIVE CODING
+      short: A computer magazine you can play with, built with OpenAI Codex.
+      role: Design and development with OpenAI Codex
+      body: >-
+        I wanted my portfolio to feel like an old computer magazine. I brought the print
+        references and worked with Codex to turn them into a site you can pull apart.
+        Testing on my iPhone shaped how the paper cards drag and tear. The CRT on the cover
+        holds a little island, where a pirate answers questions about my work using
+        Cloudflare Workers AI.
+      tags: [JavaScript, Canvas, Ruby, OpenAI Codex, Cloudflare Workers AI]
+      url: https://github.com/zsombornagy/portfolio
+      link_label: View source on GitHub
+      motif: "42"
+      images:
+        - src: assets/images/projects/portfolio/cover.webp
+          alt: The portfolio’s printed cover with a pixel-art island inside an illustrated CRT monitor.
+        - src: assets/images/projects/portfolio/selected-work.webp
+          alt: Selected work presented as paper cards with pink and black halftone screenshots.
 
 experience:
   eyebrow: CAREER

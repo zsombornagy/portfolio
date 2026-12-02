@@ -4,7 +4,7 @@ I build native iOS apps and Unity games. I wanted my portfolio to feel like an o
 
 **[Explore the portfolio at zsombor42.dev](https://zsombor42.dev/)**
 
-[![The portfolio’s paper masthead and pink ink beside an illustrated CRT displaying a moonlit island](docs/portfolio-preview.webp)](https://zsombor42.dev/)
+[![The portfolio’s paper masthead and pink ink beside an illustrated CRT displaying a moonlit island](assets/images/projects/portfolio/cover.webp)](https://zsombor42.dev/)
 
 I built this site with OpenAI Codex. I brought the visual references, chose the interactions, and tried them in Safari and on my iPhone as we iterated. The cards are one example. They started as a grid of screenshots. Now you can grab a card by one corner, nudge its neighbor, and sometimes tear the photo from its caption. Each piece stays where you leave it.
 
@@ -12,7 +12,7 @@ I built this site with OpenAI Codex. I brought the visual references, chose the 
 
 Open `index.html` in a browser to explore the portfolio and play the island game. The generated page is included in the repository.
 
-To change the copy, contact links, experience, colors, or project galleries, edit `portfolio.yml`. Projects appear in file order. Each project’s first image is its cover, and an optional `landmark` places it on the island. After editing, rebuild from the repository root and refresh the page. The generator uses Ruby’s standard library. [Portfolio content](portfolio.yml)
+To change the copy, contact links, experience, colors, or project galleries, edit `portfolio.yml`. Selected Work uses `projects`. Add personal AI projects under `ai_experiments.projects`. Both sections show cards in file order. Each project’s first image is its cover, and a Selected Work project can include a `landmark` to place it on the island. After editing, rebuild from the repository root and refresh the page. The generator uses Ruby’s standard library. [Portfolio content](portfolio.yml)
 
 ```sh
 ruby scripts/build.rb

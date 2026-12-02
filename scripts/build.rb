@@ -13,6 +13,24 @@ def h(value)
   CGI.escapeHTML(value.to_s)
 end
 
+def resolve_projects(entries, catalogs, section)
+  entries.map.with_index(1) do |project, index|
+    project.fetch_values('name', 'label', 'short', 'role', 'body', 'tags', 'images')
+    project.fetch('images').each do |image|
+      image.fetch_values('src', 'alt')
+    end
+    if project.key?('catalog')
+      catalog = catalogs.fetch(project.fetch('catalog'))
+      project.merge('url' => catalog.fetch('url'), 'link_label' => catalog.fetch('label'))
+    else
+      project.fetch('url')
+      project
+    end
+  rescue KeyError => error
+    abort "portfolio.yml, #{section} project #{index} (#{project['name']}): #{error.message}"
+  end
+end
+
 root = File.expand_path('..', __dir__)
 abort 'Usage: ruby scripts/build.rb [--dist]' unless ARGV.empty? || ARGV == ['--dist']
 content = YAML.safe_load(File.read(File.join(root, 'portfolio.yml'), encoding: 'UTF-8'))
@@ -26,24 +44,14 @@ unless greetings.is_a?(Array) && !greetings.empty? && greetings.all? { |line| li
   abort 'portfolio.yml: pirate_chat.greetings must contain at least one greeting, each a non-empty string'
 end
 
-projects = content.fetch('projects').map.with_index(1) do |project, index|
-  project.fetch_values('name', 'label', 'short', 'role', 'body', 'tags', 'images')
-  project.fetch('images').each do |image|
-    image.fetch_values('src', 'alt')
-  end
-  if project.key?('catalog')
-    catalog = content.fetch('catalogs').fetch(project.fetch('catalog'))
-    project.merge('url' => catalog.fetch('url'), 'link_label' => catalog.fetch('label'))
-  else
-    project.fetch('url')
-    project
-  end
-rescue KeyError => error
-  abort "portfolio.yml, project #{index} (#{project['name']}): #{error.message}"
-end
+catalogs = content.fetch('catalogs', {})
+projects = resolve_projects(content.fetch('projects'), catalogs, 'work')
+ai_experiments = content['ai_experiments']
+experiments = ai_experiments ? resolve_projects(ai_experiments.fetch('projects'), catalogs, 'AI experiments') : []
+
 # A literal '<' inside an HTML script element could terminate the data block.
 runtime_data = JSON.pretty_generate(
-  projects: projects, work: work, island: island, gallery: gallery,
+  projects: projects, experiments: experiments, work: work, island: island, gallery: gallery,
   chat: chat.slice('greetings', 'player', 'waiting', 'unavailable', 'busy', 'daily_limit', 'verifying', 'verification_failed', 'preview', 'character_ms'),
   project_dialog: content.fetch('project_dialog')
 ).gsub('<') { '\u003c' }
@@ -52,7 +60,7 @@ template = File.read(File.join(root, 'templates/index.html.erb'), encoding: 'UTF
 page = ERB.new(template, trim_mode: '-').result(binding)
 output = root
 if ARGV == ['--dist']
-  config = pirate_worker_config(content, projects)
+  config = pirate_worker_config(content, projects, experiments)
   File.write(File.join(root, 'worker/pirate-config.json'), JSON.pretty_generate(config))
 
   output = File.join(root, 'dist')

@@ -271,7 +271,8 @@ h1 em {
 .block {
   padding-block: clamp(24px, 3vw, 42px);
 }
-.block + .block {
+.block + .block,
+#project-board + .block {
   border-top: 3px solid var(--ink);
 }
 h2 {
@@ -461,7 +462,13 @@ dialog.closing::backdrop {
   }
   .top {
     width: 94%;
-    gap: 18px;
+    gap: 12px;
+  }
+  nav, .issue-date {
+    font-size: 14px;
+  }
+  nav {
+    gap: 10px;
   }
   .stage {
     gap: 24px;

@@ -335,6 +335,35 @@
       "link_label": "Browse Gro Play’s games"
     }
   ],
+  "experiments": [
+    {
+      "name": "zsombor42.dev",
+      "label": "WEB · CREATIVE CODING",
+      "short": "A computer magazine you can play with, built with OpenAI Codex.",
+      "role": "Design and development with OpenAI Codex",
+      "body": "I wanted my portfolio to feel like an old computer magazine. I brought the print references and worked with Codex to turn them into a site you can pull apart. Testing on my iPhone shaped how the paper cards drag and tear. The CRT on the cover holds a little island, where a pirate answers questions about my work using Cloudflare Workers AI.",
+      "tags": [
+        "JavaScript",
+        "Canvas",
+        "Ruby",
+        "OpenAI Codex",
+        "Cloudflare Workers AI"
+      ],
+      "url": "https://github.com/zsombornagy/portfolio",
+      "link_label": "View source on GitHub",
+      "motif": "42",
+      "images": [
+        {
+          "src": "assets/images/projects/portfolio/cover.webp",
+          "alt": "The portfolio’s printed cover with a pixel-art island inside an illustrated CRT monitor."
+        },
+        {
+          "src": "assets/images/projects/portfolio/selected-work.webp",
+          "alt": "Selected work presented as paper cards with pink and black halftone screenshots."
+        }
+      ]
+    }
+  ],
   "work": {
     "eyebrow": "PROJECT PORTFOLIO",
     "heading": "Selected work",
@@ -475,6 +504,7 @@
         </a>
         <nav>
           <a href="#work">Work</a>
+          <a href="#ai-experiments">Experiments</a>
           <a href="#experience">Experience</a>
           <a href="#about">About</a>
         </nav>
@@ -515,11 +545,18 @@
           <span><i class="dot"></i> Based in Poland</span>
         </div>
       </div>
-      <section id="work" class="wrap block">
-        <div class="eyebrow">PROJECT PORTFOLIO</div>
-        <h2 class="ruled"><span>Selected work.</span></h2>
-        <div id="projects"></div>
-      </section>
+      <div id="project-board">
+        <section id="work" class="wrap block">
+          <div class="eyebrow">PROJECT PORTFOLIO</div>
+          <h2 class="ruled"><span>Selected work.</span></h2>
+          <div id="projects" class="project-grid"></div>
+        </section>
+        <section id="ai-experiments" class="wrap block">
+          <div class="eyebrow">PERSONAL PROJECTS</div>
+          <h2 class="ruled"><span>AI Experiments.</span></h2>
+          <div id="experiment-projects" class="project-grid"></div>
+        </section>
+      </div>
       <section id="experience" class="wrap block">
         <div class="eyebrow">CAREER</div>
         <h2 class="ruled"><span>Experience.</span></h2>

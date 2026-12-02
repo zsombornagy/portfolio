@@ -1,5 +1,5 @@
-function setupProjectGrid(projects, work, gallery, dialogSettings) {
-  const grid = document.querySelector('#projects');
+function setupProjectGrids(projects, experiments, work, gallery, dialogSettings) {
+  const board = document.querySelector('#project-board');
   const cardTemplate = document.querySelector('#project-card');
   const dialog = document.querySelector('#project-dialog');
   const detail = dialog.querySelector('#detail');
@@ -31,7 +31,7 @@ function setupProjectGrid(projects, work, gallery, dialogSettings) {
     showDialog();
   }
 
-  for (const project of projects) {
+  function addCard(grid, project) {
     const card = cardTemplate.content.firstElementChild.cloneNode(true);
     card.dataset.project = project.name;
     card.setAttribute('aria-label', work.card_label.replace('{name}', () => project.name));
@@ -45,9 +45,14 @@ function setupProjectGrid(projects, work, gallery, dialogSettings) {
     grid.append(card);
   }
 
-  if (projects.some((project) => project.images.length > 1)) {
+  const workGrid = board.querySelector('#projects');
+  const experimentGrid = board.querySelector('#experiment-projects');
+  for (const project of projects) addCard(workGrid, project);
+  for (const project of experiments) addCard(experimentGrid, project);
+
+  if ([...projects, ...experiments].some(project => project.images.length > 1)) {
     window.setInterval(() => {
-      if (document.hidden || reducedMotion.matches || grid.classList.contains('is-dragging')) return;
+      if (document.hidden || reducedMotion.matches || board.classList.contains('is-dragging')) return;
       if (dialog.open) {
         detailGallery?.advance();
       } else {
@@ -56,6 +61,6 @@ function setupProjectGrid(projects, work, gallery, dialogSettings) {
     }, gallery.interval_ms);
   }
 
-  setupCardDragging(grid);
+  setupCardDragging(board);
   return dialog;
 }

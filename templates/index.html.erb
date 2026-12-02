@@ -124,11 +124,16 @@
           <span><i class="dot"></i> <%= h hero['location'] %></span>
         </div>
       </div>
-      <section id="work" class="wrap block">
-        <div class="eyebrow"><%= h work['eyebrow'] %></div>
-        <h2 class="ruled"><span><%= h work['heading'] %>.</span></h2>
-        <div id="projects"></div>
-      </section>
+      <div id="project-board">
+<% [['work', 'projects', work], ['ai-experiments', 'experiment-projects', ai_experiments]].each do |section_id, grid_id, section| -%>
+<% next unless section -%>
+        <section id="<%= section_id %>" class="wrap block">
+          <div class="eyebrow"><%= h section['eyebrow'] %></div>
+          <h2 class="ruled"><span><%= h section['heading'] %>.</span></h2>
+          <div id="<%= grid_id %>" class="project-grid"></div>
+        </section>
+<% end -%>
+      </div>
       <section id="experience" class="wrap block">
         <div class="eyebrow"><%= h experience['eyebrow'] %></div>
         <h2 class="ruled"><span><%= h experience['heading'] %>.</span></h2>
