@@ -1,35 +1,48 @@
-# Portfolio
+# Zsombor Nagy’s portfolio
 
-Edit [portfolio.yml](portfolio.yml) for page copy, contact links, jobs, project galleries, and island settings. List entries appear in file order. Each project’s first image is its cover. To add a project, copy an entry and edit its name, description, images, and link. Include a landmark to place it on the island.
+I build native iOS apps and Unity games. I wanted my portfolio to feel like an old computer magazine you could pick up and play with. You can drag the printed project cards around the page, and the CRT on the cover has a little island running inside it.
 
-After editing, run this command from the repository root with Ruby installed.
+**[Explore the portfolio at zsombor42.dev](https://zsombor42.dev/)**
+
+[![The portfolio’s paper masthead and pink ink beside an illustrated CRT displaying a moonlit island](docs/portfolio-preview.webp)](https://zsombor42.dev/)
+
+I built this site with OpenAI Codex. I brought the visual references, chose the interactions, and tried them in Safari and on my iPhone as we iterated. The cards are one example. They started as a grid of screenshots. Now you can grab a card by one corner, nudge its neighbor, and sometimes tear the photo from its caption. Each piece stays where you leave it.
+
+## Run it locally
+
+Open `index.html` in a browser to explore the portfolio and play the island game. The generated page is included in the repository.
+
+To change the copy, contact links, experience, colors, or project galleries, edit `portfolio.yml`. Projects appear in file order. Each project’s first image is its cover, and an optional `landmark` places it on the island. After editing, rebuild from the repository root and refresh the page. The generator uses Ruby’s standard library. [Portfolio content](portfolio.yml)
 
 ```sh
 ruby scripts/build.rb
 ```
 
-Open or refresh `index.html` to preview. The generator uses Ruby’s standard library. Layout changes belong in `templates/index.html.erb` and `styles/`.
+## How it fits together
 
-Edit the magazine’s paper, ink, and accent colors under `theme` in `portfolio.yml`.
+- The Ruby build renders the page from YAML and an ERB template. Shared styles cover the magazine layout, paper textures, and typography. [Build script](scripts/build.rb) · [Page template](templates/index.html.erb) · [Styles](styles/)
+- The project grid and detail dialog use browser JavaScript for photo crossfades, pointer and touch dragging, and torn cards. [Project scripts](scripts/projects/)
+- The island runs on Canvas. The game draws the scene and project photos through a curved CRT effect and maps clicks and taps back to island coordinates. [Island scripts](scripts/island/)
+- Pirate conversations run on Cloudflare Workers AI. The browser handles the chat dialog and reveals replies character by character. Visitors who prefer reduced motion see the full reply immediately. [Chat interface](scripts/chat/) · [Worker](worker/index.mjs)
 
-The browser code is grouped under `scripts/projects/` (grid, galleries, dragging, and project dialog), `scripts/island/` (map and CRT), and `scripts/chat/` (conversation and visitor verification). Each feature has a matching stylesheet in `styles/`. Shared page layout and dialog styles live in `styles/site.css`. The template loads the scripts in dependency order so the local file preview works.
+## Deployment
 
-Cloudflare Workers Builds runs `npx wrangler deploy` for pushes to `main`. The build hook in `wrangler.toml` runs `ruby scripts/build.rb --dist` and publishes the freshly generated HTML, browser scripts, styles, and assets from `dist/`. A content-only change to `portfolio.yml` is enough to update the deployed site. Keep the Cloudflare dashboard’s separate build command empty.
+Cloudflare Workers Builds runs `npx wrangler deploy` when a change lands on `main`. The build hook runs `ruby scripts/build.rb --dist` and publishes the generated HTML, scripts, styles, and assets from `dist/`. A YAML-only change is enough to update the live site. Leave the dashboard’s separate build command empty. [Wrangler configuration](wrangler.toml)
 
-Click a pirate on the map to walk over and start a conversation. The pirate waits on the path. The **Talk to a pirate** button beneath the island opens a chat immediately. Each encounter picks a greeting at random from `pirate_chat.greetings`. Sending a message calls `POST /api/pirate` on the same Cloudflare Worker. The Worker uses its Workers AI binding and includes up to four previous exchanges. Replies appear character by character at the pace set by `pirate_chat.character_ms`. Reduced motion shows the full reply immediately.
+## Pirate chat setup
 
-Edit the dialogue instructions, model, greetings, and interface copy under `pirate_chat` in `portfolio.yml`. The deploy build generates the model configuration in `worker/pirate-config.json`, outside the public assets. Wrangler configures Workers AI and a rate limiter of ten messages per minute per IP at each Cloudflare location. Inference counts toward the account’s Workers AI usage.
+The local HTML preview opens a conversation and shows a greeting. To get model replies while developing, run `npx wrangler dev --remote` with an authenticated Cloudflare account that has Workers AI access.
 
-For live local chat, run `npx wrangler dev --remote` with an authenticated Cloudflare account that has Workers AI access. Opening the HTML file directly previews the card and greeting.
+Both an island encounter and the **Talk to a pirate** button open the chat. Each message goes to `POST /api/pirate` on the same Worker with up to four previous exchanges. The `pirate_chat` section of `portfolio.yml` holds the greetings, model, instructions, reveal speed, and daily call limit. The deploy build writes the model configuration to `worker/pirate-config.json`, outside the public asset directory.
 
-### Pirate chat limits and visitor verification
+### Usage limits
 
-The Worker reserves one call in a shared Durable Object before contacting the model. Set `pirate_chat.daily_calls` in `portfolio.yml` to adjust the site-wide limit (initially 100 per UTC day). Zero pauses inference. Failed model attempts count toward the limit. Cloudflare measures account usage in neurons, so this call limit is separate from the account’s free allowance.
+Wrangler configures a rate limit of ten requests per minute per IP at each Cloudflare location. A shared Durable Object also reserves one call before each inference attempt, including attempts that fail. The site-wide allowance resets at midnight UTC. Set `pirate_chat.daily_calls` to adjust it or use zero to pause inference. Cloudflare meters Workers AI usage separately in neurons.
 
-To enable Turnstile on the live chat:
+### Visitor verification
 
-1. In the Cloudflare dashboard, open **Turnstile → Add widget**, choose **Managed**, and add `zsombor42.dev` as an allowed hostname.
-2. Under **Workers & Pages → portfolio → Settings → Variables and Secrets**, add `TURNSTILE_SITE_KEY` as a text variable and `TURNSTILE_SECRET_KEY` as a **secret**. Use the keys from that widget. Keep the secret in Cloudflare.
-3. Deploy the Worker with both settings. Open a private browser window and send a pirate message on `zsombor42.dev`. The first message verifies the visitor. Follow-up messages use a host-only, signed HttpOnly cookie for 30 minutes.
+1. In the Cloudflare dashboard, create a **Managed** Turnstile widget and add the hostname that serves the site. This deployment uses `zsombor42.dev`.
+2. Under **Workers & Pages → portfolio → Settings → Variables and Secrets**, set `TURNSTILE_SITE_KEY` as a text variable and `TURNSTILE_SECRET_KEY` as a secret.
+3. Deploy with both settings. In a private browser window, send a message on the allowed hostname. The first message verifies the visitor. Follow-up messages use a signed, host-only HttpOnly cookie for 30 minutes.
 
-With both settings absent, the daily and per-IP limits still apply. With only one setting, the Worker declines model requests until setup is complete. A Turnstile or budget service failure also stops the model call. To test Turnstile on another hostname, add that hostname to the widget.
+Leaving both settings unset allows chat with the daily and per-IP limits. Setting only one disables model requests until setup is complete. A verification or budget service failure also stops the model call.
