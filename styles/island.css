@@ -4,6 +4,13 @@
   font-weight: 400 700;
   font-display: swap;
 }
+.island-panel {
+  display: grid;
+  min-width: 0;
+  justify-items: center;
+  gap: 16px;
+}
+
 .crt-monitor {
   position: relative;
   width: 100%;

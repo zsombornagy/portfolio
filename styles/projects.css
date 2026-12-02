@@ -1,0 +1,302 @@
+#projects {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 23px 20px;
+}
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 13px 14px 12px 13px;
+  -webkit-tap-highlight-color: transparent;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+.card:not([data-torn]),
+.card[data-torn] .card-piece {
+  z-index: var(--card-layer, 0);
+}
+.card::before,
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.card::before {
+  z-index: -1;
+  border: 1.6px solid var(--ink);
+  background:
+    var(--grain) repeat,
+    var(--paper);
+  background-size: 270px;
+  background-blend-mode: multiply;
+  box-shadow: 1px 1px var(--ink);
+}
+.card::after {
+  z-index: -2;
+  transform: translate(4px, 6px);
+  background:
+    radial-gradient(circle, var(--ink) 0 0.95px, transparent 1.2px) 0 0 / 4px 4px,
+    radial-gradient(circle, var(--ink) 0 0.95px, transparent 1.2px) 2px 2px / 4px 4px;
+}
+.card.dragging,
+.card[data-torn] .card-piece.dragging {
+  cursor: grabbing;
+  will-change: transform;
+}
+.card-photo {
+  /* Reserve the overlapping paper edge so a tear changes paint only. */
+  padding: 9px 9px 10px;
+  border-radius: 13px 14px 0 0;
+}
+.card-caption {
+  flex: 1;
+  margin-top: -10px;
+  padding: 0 9px 9px;
+  border-radius: 0 0 12px 13px;
+}
+.card[data-torn]::before,
+.card[data-torn]::after {
+  display: none;
+}
+.card[data-torn] {
+  /* The grid slot still sizes the row; only the two visible pieces receive hits. */
+  isolation: auto;
+  pointer-events: none;
+}
+.card[data-torn] .card-piece {
+  /* The same jagged edge in both pieces, measured from their 10px overlap. */
+  --edge: 0 var(--cut), 4% calc(var(--cut) + 3px), 8% calc(var(--cut) + 2px),
+    12% calc(var(--cut) + 6px), 14% calc(var(--cut) + 4px), 20% calc(var(--cut) + 8px),
+    24% calc(var(--cut) + 5px), 28% calc(var(--cut) + 7px), 36% calc(var(--cut) + 1px),
+    39% calc(var(--cut) + 4px), 44% calc(var(--cut) + 3px), 48% calc(var(--cut) + 9px),
+    53% calc(var(--cut) + 5px), 58% calc(var(--cut) + 7px), 65% calc(var(--cut) + 2px),
+    69% calc(var(--cut) + 4px), 73% var(--cut), 79% calc(var(--cut) + 5px),
+    82% calc(var(--cut) + 3px), 87% calc(var(--cut) + 8px), 91% calc(var(--cut) + 5px),
+    96% calc(var(--cut) + 7px), 100% calc(var(--cut) + 4px);
+  position: relative;
+  isolation: isolate;
+  background: #c5ad8a;
+  pointer-events: auto;
+}
+.card[data-torn] .card-piece::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  clip-path: inherit;
+  background: var(--grain) 0 0 / 270px, linear-gradient(var(--fiber-direction), #fff5df, var(--paper) 14px);
+  background-blend-mode: multiply;
+  border: 1.6px solid var(--ink);
+  border-radius: inherit;
+}
+.card[data-torn] .card-photo {
+  --cut: calc(100% - 10px);
+  --fiber-direction: to top;
+  clip-path: polygon(0 0, var(--edge), 100% 0);
+}
+.card[data-torn] .card-photo::before { bottom: 2px; border-bottom: 0; }
+.card[data-torn] .card-caption {
+  --cut: 0px;
+  --fiber-direction: to bottom;
+  clip-path: polygon(0 100%, var(--edge), 100% 100%);
+}
+.card[data-torn] .card-caption::before { top: 2px; border-top: 0; }
+.card:focus-visible {
+  outline: none;
+}
+.card:not([data-torn]):focus-visible,
+.card[data-torn]:focus-visible .card-piece {
+  z-index: 2147483647;
+}
+.card:focus-visible h3 {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+.card .art {
+  border: 1.5px solid var(--ink);
+  border-radius: 5px;
+  background: var(--ink);
+}
+.print {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  filter: url(#card-print);
+}
+.print::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* Modulate the source tones before separation so dot coverage follows image brightness. */
+  background: radial-gradient(circle, #121212, #757575 43%, #c7c7c7 83%) 0 0 / 3px 3px;
+  mix-blend-mode: overlay;
+}
+.cardbody {
+  width: 100%;
+  container-type: inline-size;
+  padding: 9px 11px 10px;
+}
+.kicker {
+  margin: 2px 0 5px;
+  padding: 3px 8px 1px;
+  color: var(--paper);
+  background: var(--ink);
+  font: 700 12px/1.15 var(--type);
+}
+.card .kicker {
+  display: table;
+  max-width: 100%;
+  margin: 0 0 6px;
+  padding: 3px 13px 1px;
+  background: var(--highlight);
+  color: var(--ink);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  clip-path: polygon(0 0, 100% 0, 99% 100%, 0 100%);
+}
+.card h3 {
+  font: 700 clamp(18px, 5.7cqi, 24px) / 1.06 var(--type);
+  letter-spacing: -0.045em;
+  margin-bottom: 5px;
+}
+.card p {
+  font-size: clamp(15px, 4.8cqi, 18px);
+  line-height: 1.24;
+}
+
+#detail {
+  max-height: calc(90dvh - 2px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pinch-zoom;
+  cursor: grab;
+}
+#detail.scrollable {
+  touch-action: pan-y pinch-zoom;
+}
+#detail.scrollable.at-top {
+  /* Allow a finger swipe up to scroll into the text and a pull down to drag. */
+  touch-action: pan-down pinch-zoom;
+}
+#detail .art {
+  touch-action: pinch-zoom;
+  user-select: none;
+}
+dialog.dragging #detail {
+  cursor: grabbing;
+  user-select: none;
+}
+.detailbody {
+  padding: 20px 24px 26px;
+}
+.detailbody h2 {
+  margin-top: 9px;
+  font-size: 34px;
+}
+.detailbody p {
+  margin: 12px 0;
+}
+.project-role {
+  color: var(--muted);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 0 20px;
+}
+.tags span {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  font: 700 13px/1.2 var(--type);
+  padding: 6px 10px 4px;
+}
+
+.art {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 20% 90%, #9b5eff, transparent 60%),
+    linear-gradient(120deg, #2f205e, #5146bd 55%, #c99bf3);
+}
+.slide,
+.art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.art img {
+  object-fit: cover;
+}
+.slide {
+  opacity: 0;
+}
+.slide.previous {
+  z-index: 1;
+  opacity: 1;
+}
+.slide.current {
+  z-index: 2;
+  opacity: 1;
+}
+.motif {
+  font: italic 85px/1 Georgia;
+  color: #fff9;
+  text-shadow: 8px 10px 0 #ffffff25;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Crossfade the incoming print over a fully opaque previous photograph. */
+  .art:has(.previous) .slide.current {
+    animation: photo-appear var(--gallery-fade) ease-in-out;
+  }
+}
+@keyframes photo-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  #projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .cardbody {
+    padding-bottom: 7px;
+  }
+}
+
+@media (max-width: 490px) {
+  #projects {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
