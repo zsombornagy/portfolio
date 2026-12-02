@@ -1,3 +1,21 @@
+async function postPirateMessage(payload, controller, verification) {
+  const timeout = setTimeout(() => controller.abort(), 30000);
+  try {
+    const response = await fetch('/api/pirate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...payload, verification }),
+      signal: controller.signal,
+    });
+    const data = await response.json();
+    if (response.status === 403 && data.code === 'verification_required' && !verification) return data;
+    if (!response.ok) throw new Error(data.code || String(response.status));
+    return data;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 function setupPirateChat(copy, pirates) {
   const dialog = document.querySelector('#pirate-chat');
   const talkButton = document.querySelector('#talk-to-pirate');
@@ -133,32 +151,15 @@ function setupPirateChat(copy, pirates) {
     send.disabled = true;
     status.textContent = copy.waiting;
     const payload = { pirate: name.textContent, greeting, message, history };
-    async function submit(verification) {
-      const timeout = setTimeout(() => controller.abort(), 30000);
-      try {
-        const response = await fetch('/api/pirate', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...payload, verification }),
-          signal: controller.signal,
-        });
-        const data = await response.json();
-        if (response.status === 403 && data.code === 'verification_required' && !verification) return data;
-        if (!response.ok) throw new Error(data.code || String(response.status));
-        return data;
-      } finally {
-        clearTimeout(timeout);
-      }
-    }
     try {
-      let result = await submit();
+      let result = await postPirateMessage(payload, controller);
       if (result.code === 'verification_required') {
         if (pending !== controller || !dialog.open) return;
         status.textContent = copy.verifying;
         const token = await verifyPirateVisitor(result.sitekey, form.querySelector('.visitor-check'), controller.signal);
         if (pending !== controller || !dialog.open) return;
         status.textContent = copy.waiting;
-        result = await submit(token);
+        result = await postPirateMessage(payload, controller, token);
       }
       const { reply } = result;
       if (typeof reply !== 'string' || !reply.trim()) throw new Error();
