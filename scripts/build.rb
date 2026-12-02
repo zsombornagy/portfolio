@@ -6,6 +6,7 @@ require 'fileutils'
 require 'json'
 require 'tempfile'
 require 'yaml'
+require_relative 'build/worker_config'
 
 def h(value)
   raise KeyError, 'Missing text in portfolio.yml' if value.nil?
@@ -16,7 +17,7 @@ root = File.expand_path('..', __dir__)
 abort 'Usage: ruby scripts/build.rb [--dist]' unless ARGV.empty? || ARGV == ['--dist']
 content = YAML.safe_load(File.read(File.join(root, 'portfolio.yml'), encoding: 'UTF-8'))
 site, hero, work, experience, about, contact, theme, gallery, island =
-  %w[site hero work experience about contact theme gallery island].map { |key| content.fetch(key) }
+  content.fetch_values('site', 'hero', 'work', 'experience', 'about', 'contact', 'theme', 'gallery', 'island')
 chat = content.fetch('pirate_chat')
 daily_calls = chat.fetch('daily_calls')
 abort 'pirate_chat.daily_calls must be a nonnegative integer' unless daily_calls.is_a?(Integer) && daily_calls >= 0
@@ -26,10 +27,9 @@ unless greetings.is_a?(Array) && !greetings.empty? && greetings.all? { |line| li
 end
 
 projects = content.fetch('projects').map.with_index(1) do |project, index|
-  %w[name label short role body tags images].each { |key| project.fetch(key) }
+  project.fetch_values('name', 'label', 'short', 'role', 'body', 'tags', 'images')
   project.fetch('images').each do |image|
-    image.fetch('src')
-    image.fetch('alt')
+    image.fetch_values('src', 'alt')
   end
   if project.key?('catalog')
     catalog = content.fetch('catalogs').fetch(project.fetch('catalog'))
@@ -52,20 +52,9 @@ template = File.read(File.join(root, 'templates/index.html.erb'), encoding: 'UTF
 page = ERB.new(template, trim_mode: '-').result(binding)
 output = root
 if ARGV == ['--dist']
-  # Wrangler bundles the model instructions with the Worker, outside the public asset directory.
-  config = chat.slice('model', 'instructions', 'greetings', 'max_tokens', 'daily_calls').merge('pirates' => island.fetch('pirates').map { |p| p.fetch('name') })
-  portfolio_facts = {
-    developer: hero.slice('first_name', 'last_name', 'role', 'introduction', 'facts', 'location'),
-    experience: experience.fetch('jobs'),
-    about: about.slice('introduction', 'background', 'details'),
-    contact: contact.slice('availability', 'email', 'links'),
-    projects: projects.map do |project|
-      project.slice('name', 'short', 'role', 'body', 'tags', 'url')
-    end
-  }
-
-  config['instructions'] += "\n\nPortfolio facts:\n" + JSON.generate(portfolio_facts)
+  config = pirate_worker_config(content, projects)
   File.write(File.join(root, 'worker/pirate-config.json'), JSON.pretty_generate(config))
+
   output = File.join(root, 'dist')
   FileUtils.rm_rf(output)
   FileUtils.mkdir_p(output)

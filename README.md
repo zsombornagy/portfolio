@@ -12,6 +12,8 @@ Open or refresh `index.html` to preview. The generator uses Ruby’s standard li
 
 Edit the magazine’s paper, ink, and accent colors under `theme` in `portfolio.yml`.
 
+The browser code is grouped under `scripts/projects/` (grid, galleries, dragging, and project dialog), `scripts/island/` (map and CRT), and `scripts/chat/` (conversation and visitor verification). Each feature has a matching stylesheet in `styles/`. Shared page layout and dialog styles live in `styles/site.css`. The template loads the scripts in dependency order so the local file preview works.
+
 Cloudflare Workers Builds runs `npx wrangler deploy` for pushes to `main`. The build hook in `wrangler.toml` runs `ruby scripts/build.rb --dist` and publishes the freshly generated HTML, browser scripts, styles, and assets from `dist/`. A content-only change to `portfolio.yml` is enough to update the deployed site. Keep the Cloudflare dashboard’s separate build command empty.
 
 Click a pirate on the map to walk over and start a conversation. The pirate waits on the path. The **Talk to a pirate** button beneath the island opens a chat immediately. Each encounter picks a greeting at random from `pirate_chat.greetings`. Sending a message calls `POST /api/pirate` on the same Cloudflare Worker. The Worker uses its Workers AI binding and includes up to four previous exchanges. Replies appear character by character at the pace set by `pirate_chat.character_ms`. Reduced motion shows the full reply immediately.
