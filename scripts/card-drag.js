@@ -13,7 +13,7 @@ function setupCardDragging(grid) {
     element.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${angle}deg)`;
   }
 
-  function slotFor(element) {
+  function slotFor(element, boardWidth, boardHeight) {
     const card = element.closest('.card');
     const left = card.offsetLeft + (element === card ? 0 : element.offsetLeft);
     const top = card.offsetTop + (element === card ? 0 : element.offsetTop);
@@ -21,12 +21,14 @@ function setupCardDragging(grid) {
     const height = element.offsetHeight;
     const overhang = Math.min(48, width * .15);
     return { element, card, ...positions.get(element), left, top, width, height,
-      minX: -left - overhang, maxX: grid.clientWidth - left - width + overhang,
-      minY: -top, maxY: grid.clientHeight - top - height };
+      minX: -left - overhang, maxX: boardWidth - left - width + overhang,
+      minY: -top, maxY: boardHeight - top - height };
   }
 
-  function layout() {
-    return Array.from(positions.keys(), slotFor);
+  function layout(elements = positions.keys()) {
+    const width = grid.clientWidth;
+    const height = grid.clientHeight;
+    return Array.from(elements, element => slotFor(element, width, height));
   }
 
   function start(target, x, y, id) {
@@ -52,7 +54,7 @@ function setupCardDragging(grid) {
   }
 
   function tear() {
-    const { card, piece, slot } = gesture;
+    const { card, piece, slot, halves } = gesture;
     const last = positions.get(card);
     positions.delete(card);
     card.dataset.torn = '';
@@ -62,7 +64,6 @@ function setupCardDragging(grid) {
     gesture.slots = gesture.slots.filter(other => other !== slot);
     // Transfer the intact card's pose to both halves before moving just the held one.
     const radians = last.angle * Math.PI / 180;
-    const halves = Array.from(card.querySelectorAll('.card-piece'), slotFor);
     for (const half of halves) {
       const cx = half.left + half.width / 2 - (slot.left + slot.width / 2);
       const cy = half.top + half.height / 2 - (slot.top + slot.height / 2);
@@ -86,7 +87,9 @@ function setupCardDragging(grid) {
       gesture.lastX = gesture.x;
       gesture.lastY = gesture.y;
       gesture.slots = layout();
-      gesture.canTear = gesture.element === gesture.card && Math.random() < .2;
+      if (gesture.element === gesture.card && Math.random() < .2) {
+        gesture.halves = layout(gesture.card.querySelectorAll('.card-piece'));
+      }
       if (gesture.id !== 'touch') grid.setPointerCapture(gesture.id);
       pickUp(gesture.element);
       grid.classList.add('is-dragging');
@@ -100,9 +103,9 @@ function setupCardDragging(grid) {
     frame = 0;
     const { nextX: x, nextY: y } = gesture;
     if (x === gesture.lastX && y === gesture.lastY) return;
-    if (gesture.canTear && Math.hypot(x - gesture.x, y - gesture.y) >= Math.min(110, gesture.slot.width * .3)) {
-      gesture.canTear = false;
+    if (gesture.halves && Math.hypot(x - gesture.x, y - gesture.y) >= Math.min(110, gesture.slot.width * .3)) {
       tear();
+      gesture.halves = null;
     }
     const { slot, gripX, gripY } = gesture;
     const dx = x - gesture.x;
