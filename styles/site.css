@@ -710,9 +710,6 @@ dialog.closing::backdrop {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .card {
-    animation: card-appear 250ms ease-out;
-  }
   /* Crossfade the incoming print over a fully opaque previous photograph. */
   .art:has(.previous) .slide.current {
     animation: photo-appear var(--gallery-fade) ease-in-out;
