@@ -1,6 +1,6 @@
-function setupCardDragging(grid) {
-  const page = grid.closest('main');
-  const positions = new Map([...grid.querySelectorAll('.card')].map(card => [card, { x: 0, y: 0, angle: 0 }]));
+function setupCardDragging(board) {
+  const page = board.closest('main');
+  const positions = new Map([...board.querySelectorAll('.card')].map(card => [card, { x: 0, y: 0, angle: 0 }]));
   const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
   let gesture = null;
   let suppressClick = null;
@@ -16,8 +16,8 @@ function setupCardDragging(grid) {
 
   function slotFor(element, bounds) {
     const card = element.closest('.card');
-    const left = bounds.gridX + card.offsetLeft + (element === card ? 0 : element.offsetLeft);
-    const top = bounds.gridY + card.offsetTop + (element === card ? 0 : element.offsetTop);
+    const left = bounds.boardX + card.offsetLeft + (element === card ? 0 : element.offsetLeft);
+    const top = bounds.boardY + card.offsetTop + (element === card ? 0 : element.offsetTop);
     const width = element.offsetWidth;
     const height = element.offsetHeight;
     // Let paper hang over the side while keeping its center within reach.
@@ -27,11 +27,11 @@ function setupCardDragging(grid) {
   }
 
   function pageBounds() {
-    const board = grid.getBoundingClientRect();
+    const origin = board.getBoundingClientRect();
     const paper = page.getBoundingClientRect();
     const { scrollX, scrollY } = window;
     return {
-      gridX: board.left + scrollX, gridY: board.top + scrollY,
+      boardX: origin.left + scrollX, boardY: origin.top + scrollY,
       left: paper.left + scrollX, right: paper.right + scrollX,
       top: paper.top + scrollY, bottom: paper.bottom + scrollY,
     };
@@ -97,7 +97,7 @@ function setupCardDragging(grid) {
         gesture.halves = Array.from(gesture.card.querySelectorAll('.card-piece'), piece => slotFor(piece, bounds));
       }
       pickUp(gesture.element);
-      grid.classList.add('is-dragging');
+      board.classList.add('is-dragging');
     }
     gesture.clientX = clientX;
     gesture.clientY = clientY;
@@ -171,13 +171,13 @@ function setupCardDragging(grid) {
     }
     if (gesture?.slots) {
       gesture.element.classList.remove('dragging');
-      grid.classList.remove('is-dragging');
+      board.classList.remove('is-dragging');
       suppressClick = gesture.card;
     }
     gesture = null;
   }
 
-  grid.addEventListener('pointerdown', event => {
+  board.addEventListener('pointerdown', event => {
     if (event.pointerType === 'touch' || !event.isPrimary || event.button !== 0) return;
     start(event.target, event.pageX, event.pageY, event.pointerId);
     if (gesture?.id === event.pointerId) gesture.element.setPointerCapture(event.pointerId);
@@ -193,16 +193,16 @@ function setupCardDragging(grid) {
   function cancelPointer(event) {
     if (gesture?.id === event.pointerId) finish(true);
   }
-  grid.addEventListener('lostpointercapture', cancelPointer);
+  board.addEventListener('lostpointercapture', cancelPointer);
   window.addEventListener('pointercancel', cancelPointer);
 
   // A quick vertical swipe scrolls. Hold briefly or start sideways to pick up a card.
-  grid.addEventListener('touchstart', event => {
+  board.addEventListener('touchstart', event => {
     if (event.touches.length !== 1) return finish(true);
     const touch = event.touches[0];
     start(event.target, touch.pageX, touch.pageY, 'touch');
   }, { passive: true });
-  grid.addEventListener('touchmove', event => {
+  board.addEventListener('touchmove', event => {
     if (gesture?.id !== 'touch') return;
     if (!event.cancelable || event.touches.length !== 1) return finish(true);
     const touch = event.touches[0];
@@ -215,18 +215,18 @@ function setupCardDragging(grid) {
     move(touch.clientX, touch.clientY);
     if (gesture.slots) event.preventDefault();
   }, { passive: false });
-  grid.addEventListener('touchend', event => {
+  board.addEventListener('touchend', event => {
     if (gesture?.id !== 'touch') return;
     if (gesture.slots) move(event.changedTouches[0].clientX, event.changedTouches[0].clientY);
     finish(false);
   });
-  grid.addEventListener('touchcancel', () => finish(true));
+  board.addEventListener('touchcancel', () => finish(true));
   window.addEventListener('scroll', () => {
     if (gesture?.slots && !frame) frame = requestAnimationFrame(update);
   }, { passive: true });
   window.addEventListener('blur', () => finish(true));
 
-  grid.addEventListener('click', event => {
+  board.addEventListener('click', event => {
     if (event.detail && suppressClick && suppressClick === event.target.closest('.card')) {
       event.stopPropagation();
       event.preventDefault();
@@ -243,5 +243,5 @@ function setupCardDragging(grid) {
     }
   });
   resize.observe(page);
-  resize.observe(grid);
+  resize.observe(board);
 }
