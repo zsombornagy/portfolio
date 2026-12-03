@@ -13,6 +13,7 @@
   isolation: isolate;
   display: flex;
   flex-direction: column;
+  align-items: stretch; /* Older Safari buttons default to flex-start. */
   min-width: 0;
   padding: 0;
   text-align: left;
