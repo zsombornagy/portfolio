@@ -19,6 +19,7 @@ def resolve_projects(entries, catalogs, section)
     project.fetch('images').each do |image|
       image.fetch_values('src', 'alt')
     end
+    project.fetch('source_label') if project.key?('source_url')
     if project.key?('catalog')
       catalog = catalogs.fetch(project.fetch('catalog'))
       project.merge('url' => catalog.fetch('url'), 'link_label' => catalog.fetch('label'))

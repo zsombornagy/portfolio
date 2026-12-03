@@ -25,9 +25,15 @@ function setupProjectGrids(projects, experiments, work, gallery, dialogSettings)
         return span;
       }),
     );
-    const link = detail.querySelector('a');
+    const link = detail.querySelector('.project-links .primary');
     link.href = project.url;
     link.textContent = project.link_label ?? work.website_label;
+    const sourceLink = detail.querySelector('.project-links .secondary');
+    sourceLink.hidden = !project.source_url;
+    if (project.source_url) {
+      sourceLink.href = project.source_url;
+      sourceLink.textContent = project.source_label;
+    }
     showDialog();
   }
 

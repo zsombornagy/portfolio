@@ -232,6 +232,14 @@ dialog.dragging #detail {
   gap: 6px;
   margin: 16px 0 20px;
 }
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.project-links [hidden] {
+  display: none;
+}
 .tags span {
   background: transparent;
   color: var(--ink);
@@ -317,9 +325,6 @@ dialog.dragging #detail {
   }
   .detailbody .tags {
     margin: 10px 0 12px;
-  }
-  .detailbody .primary {
-    align-self: flex-start;
   }
   .detailbody .project-description {
     order: 1;

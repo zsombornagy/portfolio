@@ -64,8 +64,10 @@ ai_experiments:
         decided what to change next. Each new game generates a different island.
         The same Swift code runs on macOS and in the browser through WebAssembly.
       tags: [Swift, Pixel art, Procedural generation, WebAssembly, Claude Code]
-      url: https://github.com/zsombornagy/swift-game
-      link_label: View source on GitHub
+      url: https://zsombornagy.github.io/swift-game/
+      link_label: Play in your browser
+      source_url: https://github.com/zsombornagy/swift-game
+      source_label: View source on GitHub
       motif: "E"
       images:
         - src: assets/images/projects/emberwick/title.webp
