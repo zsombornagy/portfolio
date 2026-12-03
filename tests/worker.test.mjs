@@ -158,6 +158,16 @@ test('asks an unverified visitor to verify', async () => {
   assert.equal(env.calls.length, 0);
 });
 
+test('a verified visitor keeps their session when the model fails', async t => {
+  mockSiteverify(t);
+  const failures = [[async () => ({ response: '' }), 502], [async () => { throw new Error('model down'); }, 503]];
+  for (const [run, status] of failures) {
+    const response = await ask(createEnv({ ...turnstile, AI: { run } }), { body: { verification: 'token' } });
+    assert.equal(response.status, status);
+    assert.match(response.headers.get('Set-Cookie') ?? '', /^__Host-pirate-session=/);
+  }
+});
+
 test('refuses unsuccessful or mismatched verification', async t => {
   for (const result of [{ success: false }, { hostname: 'elsewhere.test' }, { action: 'login' }]) {
     await t.test(JSON.stringify(result), async t => {

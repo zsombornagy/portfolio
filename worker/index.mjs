@@ -56,12 +56,14 @@ export default {
       return json(400, {});
     }
 
+    // A verification token works once, so even a failed reply must carry the new session.
+    let headers = {};
     try {
       const { success } = await env.PIRATE_LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') || 'local' });
       if (!success) return json(429, {}, { 'Retry-After': '60' });
       const visitor = await checkVisitor(request, env, body.verification);
       if (!visitor.verified) return json(403, { code: 'verification_required', sitekey: visitor.sitekey });
-      const headers = visitor.cookie ? { 'Set-Cookie': visitor.cookie } : {};
+      if (visitor.cookie) headers = { 'Set-Cookie': visitor.cookie };
       const meter = env.PIRATE_BUDGET.get(env.PIRATE_BUDGET.idFromName('all-visitors'));
       const reservation = await meter.fetch('https://budget/reserve?limit=' + config.daily_calls);
       if (reservation.status === 429) {
@@ -78,10 +80,10 @@ export default {
       messages.push({ role: 'user', content: message.trim() });
       const result = await env.AI.run(config.model, { messages, max_tokens: config.max_tokens });
       const reply = result?.response?.trim();
-      if (!validText(reply, 1200)) return json(502, {});
+      if (!validText(reply, 1200)) return json(502, {}, headers);
       return json(200, { reply }, headers);
     } catch {
-      return json(503, {});
+      return json(503, {}, headers);
     }
   },
 };
