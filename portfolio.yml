@@ -56,14 +56,15 @@ ai_experiments:
           alt: Selected work presented as paper cards with pink and black halftone screenshots.
     - name: Emberwick
       label: SWIFT · FANTASY ADVENTURE
-      short: Explore a pixel-art island and recover three embers to rekindle the Great Lantern.
+      short: Explore an island in pixel art or low-poly 3D and recover three embers to rekindle the Great Lantern.
       role: Game direction and playtesting with Claude Code
       body: >-
         I directed Emberwick one playtest at a time. Claude Code wrote the Swift code,
-        drew the pixel art in code, and composed the music. I played each build and
-        decided what to change next. Each new game generates a different island.
+        drew the pixel art and low-poly 3D in code, and composed the music. I played each
+        build and decided what to change next. Each new game generates a different island,
+        and one key switches between the two looks at any time.
         The same Swift code runs on macOS and in the browser through WebAssembly.
-      tags: [Swift, Pixel art, Procedural generation, WebAssembly, Claude Code]
+      tags: [Swift, Pixel art, Low-poly 3D, Procedural generation, WebAssembly, Claude Code]
       url: https://zsombornagy.github.io/swift-game/
       link_label: Play in your browser
       source_url: https://github.com/zsombornagy/swift-game
