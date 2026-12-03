@@ -84,11 +84,6 @@
           <strong><%= h site['brand'] %></strong>
           <small><%= h hero['role'] %></small>
         </a>
-        <nav>
-<% site.fetch('navigation').each do |link| -%>
-          <a href="<%= h link['href'] %>"><%= h link['label'] %></a>
-<% end -%>
-        </nav>
         <time class="issue-date" datetime="<%= h site.fetch('issue_month') %>"><%= h Date.strptime(site.fetch('issue_month'), '%Y-%m').strftime('%B %Y') %></time>
       </div>
     </header>

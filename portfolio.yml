@@ -10,11 +10,6 @@ site:
   brand: zsombor42.dev
   issue_month: "1981-08"
   home_label: "{brand} home"
-  navigation:
-    - { label: Work, href: "#work" }
-    - { label: Experiments, href: "#ai-experiments" }
-    - { label: Experience, href: "#experience" }
-    - { label: About, href: "#about" }
 
 hero:
   first_name: Zsombor

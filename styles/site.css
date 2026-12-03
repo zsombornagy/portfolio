@@ -77,7 +77,7 @@ button {
   margin-inline: auto;
 }
 
-/* The three bars fill the space between the nameplate and the navigation. */
+/* The three bars fill the space between the nameplate and the issue date. */
 header {
   position: sticky;
   top: 0;
@@ -140,29 +140,15 @@ header::after {
     var(--accent) 70%
   );
 }
-nav,
 .issue-date {
   order: 2;
-}
-.issue-date {
+  font-weight: bold;
   white-space: nowrap;
   text-transform: uppercase;
 }
-.brand, nav, .issue-date {
+.brand, .issue-date {
   position: relative;
   z-index: 2;
-}
-nav {
-  display: flex;
-  gap: clamp(13px, 2vw, 33px);
-}
-nav a,
-.issue-date {
-  font-weight: bold;
-}
-nav a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
 .stage {
@@ -357,12 +343,6 @@ footer.block {
   grid-template-columns: 35% 1fr;
   gap: 24px;
 }
-/* Leave enough page below About for its navigation link to bring it up to the header. */
-.about {
-  min-height: calc(100vh - 250px);
-  min-height: calc(100svh - 250px);
-  align-content: center;
-}
 .about > div + div,
 footer.block > div + div {
   border-left: 1.5px solid var(--ink);
@@ -483,11 +463,8 @@ dialog.closing::backdrop {
     width: 94%;
     gap: 12px;
   }
-  nav, .issue-date {
+  .issue-date {
     font-size: 14px;
-  }
-  nav {
-    gap: 10px;
   }
   .stage {
     gap: 24px;
@@ -514,9 +491,6 @@ dialog.closing::backdrop {
   }
   .issue-date {
     font-size: 13px;
-  }
-  nav {
-    display: none;
   }
   .top::after {
     width: 100%;

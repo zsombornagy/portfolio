@@ -1,6 +1,6 @@
 #project-board {
   position: relative;
-  /* Cards can cover other sections. The sticky navigation sits one level higher. */
+  /* Cards can cover other sections. The sticky header sits one level higher. */
   z-index: 3;
 }
 .project-grid {
