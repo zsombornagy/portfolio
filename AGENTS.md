@@ -10,7 +10,9 @@ See README.md for the architecture, local preview and deployment.
   Browser scripts are plain deferred scripts, not ES modules.
 
 ## Checking changes
-- There is no test suite. Check visual and interaction changes in a browser
+- Run `node --test` before committing. It covers the pirate chat Worker and
+  checks that `index.html` is up to date.
+- The tests don't cover the browser. Check visual and interaction changes there
   at desktop and phone widths.
 - Safari and iPhone matter, including older Safari. Say if you couldn't test there.
 - Respect `prefers-reduced-motion` when adding animation.
