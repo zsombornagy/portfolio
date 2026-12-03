@@ -4,19 +4,20 @@ function setupProjectDialog(dialog, detail, settings) {
   let motion = null;
   let closing = false;
   let backdropPress = false;
+  let swipe = null;
 
   function updateScrolling() {
-    detail.classList.toggle('scrollable', detail.scrollHeight > detail.clientHeight + 1);
+    dialog.classList.toggle('fits', dialog.open && dialog.scrollHeight <= dialog.clientHeight);
   }
   const sizeObserver = new ResizeObserver(updateScrolling);
+  sizeObserver.observe(dialog);
   sizeObserver.observe(detail);
-  sizeObserver.observe(detail.querySelector('.detailbody'));
   // Keep scroll input in the modal while leaving the page's native scrollbar in place.
   dialog.addEventListener(
     'wheel',
     (event) => {
       if (event.ctrlKey) return;
-      if (!detail.contains(event.target) || detail.scrollHeight <= detail.clientHeight) {
+      if ((event.target === dialog && outside(event)) || dialog.scrollHeight <= dialog.clientHeight) {
         event.preventDefault();
       }
     },
@@ -25,19 +26,19 @@ function setupProjectDialog(dialog, detail, settings) {
   dialog.addEventListener('keydown', (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
     if (event.key === ' ' && event.target.closest('button')) return;
-    const page = detail.clientHeight;
+    const page = dialog.clientHeight;
     const distance = {
       ArrowUp: -40,
       ArrowDown: 40,
       PageUp: -page,
       PageDown: page,
-      Home: -detail.scrollHeight,
-      End: detail.scrollHeight,
+      Home: -dialog.scrollHeight,
+      End: dialog.scrollHeight,
       ' ': event.shiftKey ? -page : page,
     }[event.key];
     if (distance === undefined) return;
     event.preventDefault();
-    detail.scrollBy(0, distance);
+    dialog.scrollBy(0, distance);
   });
 
   function animate(frames, duration, easing, finish) {
@@ -65,6 +66,7 @@ function setupProjectDialog(dialog, detail, settings) {
     if (!dialog.open || closing) return;
     closing = true;
     drag = null;
+    swipe = null;
     dialog.classList.remove('dragging');
     dialog.classList.add('closing');
     animate(
@@ -120,6 +122,30 @@ function setupProjectDialog(dialog, detail, settings) {
     );
   }
 
+  function sidewaysThreshold() {
+    return Math.min(dialog.offsetWidth * settings.sideways_fraction, settings.sideways_max_px);
+  }
+
+  // Observe a deliberate sideways swipe on a long card without taking over Safari's scrolling.
+  dialog.addEventListener('touchstart', event => {
+    swipe = null;
+    if (closing || event.touches.length !== 1 || dialog.classList.contains('fits') ||
+        !detail.contains(event.target) || event.target.closest('a, button')) return;
+    const touch = event.touches[0];
+    swipe = { x: touch.clientX, y: touch.clientY, scroll: dialog.scrollTop };
+  }, { passive: true });
+  dialog.addEventListener('touchend', event => {
+    if (!swipe) return;
+    const start = swipe;
+    swipe = null;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) >= sidewaysThreshold() && Math.abs(dx) > 2 * Math.abs(dy) &&
+        Math.abs(dialog.scrollTop - start.scroll) < 2) dismiss(Math.sign(dx) * innerWidth, dy);
+  }, { passive: true });
+  dialog.addEventListener('touchcancel', () => { swipe = null; });
+
   dialog.addEventListener('click', (event) => {
     if (backdropPress && event.target === dialog && outside(event)) dismiss();
     backdropPress = false;
@@ -128,18 +154,15 @@ function setupProjectDialog(dialog, detail, settings) {
     if (!event.isPrimary || event.button !== 0 || closing) return;
     backdropPress = event.target === dialog && outside(event);
     if (backdropPress || event.target.closest('button, a')) return;
-    if (
-      event.target === detail &&
-      event.clientX >= detail.getBoundingClientRect().left + detail.clientWidth
-    )
-      return;
+    if (event.pointerType === 'touch' && !dialog.classList.contains('fits')) return;
+    if (event.target === dialog &&
+        event.clientX >= dialog.getBoundingClientRect().left + dialog.clientLeft + dialog.clientWidth) return;
     if (event.pointerType === 'mouse') event.preventDefault();
     if (event.pointerType !== 'touch') dialog.setPointerCapture(event.pointerId);
     drag = {
       id: event.pointerId,
       startX: event.clientX,
       startY: event.clientY,
-      horizontalOnly: event.pointerType === 'touch' && detail.classList.contains('scrollable'),
       active: false,
     };
   });
@@ -149,11 +172,6 @@ function setupProjectDialog(dialog, detail, settings) {
     const dy = event.clientY - drag.startY;
     if (!drag.active) {
       if (Math.hypot(dx, dy) < 6) return;
-      // On a long card the browser owns vertical swipes, including those on photos.
-      if (drag.horizontalOnly && Math.abs(dy) >= Math.abs(dx)) {
-        drag = null;
-        return;
-      }
       if (event.pointerType === 'touch') dialog.setPointerCapture(event.pointerId);
       const transform = getComputedStyle(dialog).transform;
       const current = new DOMMatrix(transform === 'none' ? undefined : transform);
@@ -175,10 +193,8 @@ function setupProjectDialog(dialog, detail, settings) {
     dialog.classList.remove('dragging');
     const dx = event.clientX - gesture.startX;
     const dy = event.clientY - gesture.startY;
-    const sideways =
-      Math.abs(dx) >=
-      Math.min(dialog.offsetWidth * settings.sideways_fraction, settings.sideways_max_px);
-    const down = !gesture.horizontalOnly &&
+    const sideways = Math.abs(dx) >= sidewaysThreshold();
+    const down =
       dy >= Math.min(dialog.offsetHeight * settings.downward_fraction, settings.downward_max_px);
     if (event.type === 'pointerup' && (sideways || down)) {
       if (sideways && (!down || Math.abs(dx) > dy)) dismiss(Math.sign(dx) * innerWidth, dy);
@@ -202,11 +218,12 @@ function setupProjectDialog(dialog, detail, settings) {
   return function show() {
     closing = false;
     drag = null;
+    swipe = null;
     backdropPress = false;
     dialog.style.removeProperty('transform');
     dialog.classList.remove('dragging', 'closing');
     dialog.showModal();
-    detail.scrollTop = 0;
+    dialog.scrollTop = 0;
     updateScrolling();
     animate(
       [

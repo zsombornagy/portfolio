@@ -190,7 +190,9 @@
       </button>
     </template>
     <dialog id="project-dialog" aria-labelledby="dialog-title">
-      <button type="button" class="close" aria-label="<%= h work['close_label'] %>" autofocus><%= h work['close_symbol'] %></button>
+      <div class="project-controls">
+        <button type="button" class="close" aria-label="<%= h work['close_label'] %>" autofocus><%= h work['close_symbol'] %></button>
+      </div>
       <div id="detail">
         <div class="detailbody">
           <div class="kicker"></div>

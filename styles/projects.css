@@ -185,25 +185,28 @@
 }
 
 #project-dialog[open] {
-  display: flex;
-  flex-direction: column;
-  max-height: 90dvh;
-  touch-action: pan-y pinch-zoom;
+  max-height: 90vh;
+  max-height: 90svh;
+  overflow-y: auto;
+  touch-action: auto;
+}
+#project-dialog.fits {
+  touch-action: pinch-zoom;
 }
 #project-dialog::backdrop {
   touch-action: pinch-zoom;
 }
+.project-controls {
+  position: sticky;
+  top: 0;
+  height: 0;
+  z-index: 3;
+}
 #detail {
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  touch-action: pinch-zoom;
   cursor: grab;
 }
-#detail.scrollable {
-  touch-action: pan-y pinch-zoom;
-}
 #detail .art {
+  overflow: clip;
   user-select: none;
 }
 dialog.dragging #detail {
@@ -300,6 +303,45 @@ dialog.dragging #detail {
 @media (max-width: 680px) {
   .cardbody {
     padding-bottom: 7px;
+  }
+}
+
+@media (max-width: 680px), (pointer: coarse) and (max-height: 600px) {
+  .detailbody {
+    display: flex;
+    flex-direction: column;
+    padding: 14px 18px 18px;
+  }
+  .detailbody .project-role {
+    margin: 0;
+  }
+  .detailbody .tags {
+    margin: 10px 0 12px;
+  }
+  .detailbody .primary {
+    align-self: flex-start;
+  }
+  .detailbody .project-description {
+    order: 1;
+    margin-bottom: 0;
+  }
+}
+
+@media (min-width: 600px) and (max-height: 600px) and (pointer: coarse) {
+  #project-dialog {
+    width: min(760px, 94vw);
+  }
+  #detail {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    align-items: start;
+  }
+  .detailbody {
+    padding-right: 64px;
+  }
+  .detailbody h2 {
+    font-size: 28px;
+    margin-block: 4px 8px;
   }
 }
 
