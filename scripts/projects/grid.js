@@ -33,7 +33,6 @@ function setupProjectGrids(projects, experiments, work, gallery, dialogSettings)
 
   function addCard(grid, project) {
     const card = cardTemplate.content.firstElementChild.cloneNode(true);
-    card.dataset.project = project.name;
     card.setAttribute('aria-label', work.card_label.replace('{name}', () => project.name));
     const cardGallery = createProjectGallery(project, { printed: true });
     cardGalleries.push(cardGallery);

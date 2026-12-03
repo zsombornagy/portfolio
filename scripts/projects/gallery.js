@@ -2,7 +2,6 @@
 function createProjectGallery(project, { printed = false } = {}) {
   const element = document.createElement('div');
   element.className = 'art';
-  element.dataset.project = project.name;
   if (!printed && project.background) element.style.background = project.background;
 
   const motif = document.createElement('span');
