@@ -68,12 +68,12 @@ ai_experiments:
       link_label: View source on GitHub
       motif: "E"
       images:
-        - src: assets/images/projects/emberwick/cinderwood.webp
-          alt: A traveler among gold and orange trees beside a stream in the Cinderwood.
+        - src: assets/images/projects/emberwick/title.webp
+          alt: The Emberwick title screen, with the village in pixel art on the left and low-poly 3D on the right.
         - src: assets/images/projects/emberwick/rimefell.webp
-          alt: A lone torch lights a snowy path through the blue shadows of Rimefell.
+          alt: The traveler fights hooded monsters and bats in a snowy Rimefell shrine, in low-poly 3D.
         - src: assets/images/projects/emberwick/boss.webp
-          alt: The Hollow King sends a ring of purple projectiles across a village square.
+          alt: The Hollow King gathers a ring of purple projectiles beside the village lantern, in pixel art.
 
 experience:
   eyebrow: CAREER
