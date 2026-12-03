@@ -184,8 +184,17 @@
   line-height: 1.24;
 }
 
+#project-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  max-height: 90dvh;
+  touch-action: pan-y pinch-zoom;
+}
+#project-dialog::backdrop {
+  touch-action: pinch-zoom;
+}
 #detail {
-  max-height: calc(90dvh - 2px);
+  min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   touch-action: pinch-zoom;
@@ -194,12 +203,7 @@
 #detail.scrollable {
   touch-action: pan-y pinch-zoom;
 }
-#detail.scrollable.at-top {
-  /* Allow a finger swipe up to scroll into the text and a pull down to drag. */
-  touch-action: pan-down pinch-zoom;
-}
 #detail .art {
-  touch-action: pinch-zoom;
   user-select: none;
 }
 dialog.dragging #detail {

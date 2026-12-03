@@ -7,10 +7,10 @@ function setupProjectDialog(dialog, detail, settings) {
 
   function updateScrolling() {
     detail.classList.toggle('scrollable', detail.scrollHeight > detail.clientHeight + 1);
-    detail.classList.toggle('at-top', detail.scrollTop <= 0);
   }
-  new ResizeObserver(updateScrolling).observe(detail);
-  detail.addEventListener('scroll', updateScrolling, { passive: true });
+  const sizeObserver = new ResizeObserver(updateScrolling);
+  sizeObserver.observe(detail);
+  sizeObserver.observe(detail.querySelector('.detailbody'));
   // Keep scroll input in the modal while leaving the page's native scrollbar in place.
   dialog.addEventListener(
     'wheel',
@@ -134,12 +134,12 @@ function setupProjectDialog(dialog, detail, settings) {
     )
       return;
     if (event.pointerType === 'mouse') event.preventDefault();
-    dialog.setPointerCapture(event.pointerId);
+    if (event.pointerType !== 'touch') dialog.setPointerCapture(event.pointerId);
     drag = {
       id: event.pointerId,
       startX: event.clientX,
       startY: event.clientY,
-      onArtwork: !!event.target.closest('.art'),
+      horizontalOnly: event.pointerType === 'touch' && detail.classList.contains('scrollable'),
       active: false,
     };
   });
@@ -149,16 +149,12 @@ function setupProjectDialog(dialog, detail, settings) {
     const dy = event.clientY - drag.startY;
     if (!drag.active) {
       if (Math.hypot(dx, dy) < 6) return;
-      const scrollText =
-        event.pointerType === 'touch' &&
-        !drag.onArtwork &&
-        detail.classList.contains('scrollable') &&
-        Math.abs(dy) > Math.abs(dx) &&
-        (dy < 0 || detail.scrollTop > 0);
-      if (scrollText) {
+      // On a long card the browser owns vertical swipes, including those on photos.
+      if (drag.horizontalOnly && Math.abs(dy) >= Math.abs(dx)) {
         drag = null;
         return;
       }
+      if (event.pointerType === 'touch') dialog.setPointerCapture(event.pointerId);
       const transform = getComputedStyle(dialog).transform;
       const current = new DOMMatrix(transform === 'none' ? undefined : transform);
       motion?.cancel();
@@ -182,10 +178,10 @@ function setupProjectDialog(dialog, detail, settings) {
     const sideways =
       Math.abs(dx) >=
       Math.min(dialog.offsetWidth * settings.sideways_fraction, settings.sideways_max_px);
-    const down =
+    const down = !gesture.horizontalOnly &&
       dy >= Math.min(dialog.offsetHeight * settings.downward_fraction, settings.downward_max_px);
     if (event.type === 'pointerup' && (sideways || down)) {
-      if (sideways && Math.abs(dx) > dy) dismiss(Math.sign(dx) * innerWidth, dy);
+      if (sideways && (!down || Math.abs(dx) > dy)) dismiss(Math.sign(dx) * innerWidth, dy);
       else dismiss(dx, innerHeight);
       return;
     }
