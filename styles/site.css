@@ -26,7 +26,6 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 100px;
   background: #1b1719;
 }
 body {
@@ -79,9 +78,7 @@ button {
 
 /* The three bars fill the space between the nameplate and the issue date. */
 header {
-  position: sticky;
-  top: 0;
-  z-index: 4;
+  position: relative;
   margin: clamp(5px, 0.65vw, 11px);
   color: var(--paper);
   background-color: var(--ink);
@@ -467,9 +464,6 @@ dialog.closing::backdrop {
   }
 }
 @media (max-width: 680px) {
-  html {
-    scroll-padding-top: 78px;
-  }
   .top {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;

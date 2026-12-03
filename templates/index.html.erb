@@ -80,14 +80,14 @@
     </svg>
     <header>
       <div class="wrap top">
-        <a class="brand" href="#home" aria-label="<%= h site.fetch('home_label').gsub('{brand}') { site.fetch('brand') } %>">
+        <a class="brand" href="#top" aria-label="<%= h site.fetch('home_label').gsub('{brand}') { site.fetch('brand') } %>">
           <strong><%= h site.fetch('brand') %></strong>
           <small><%= h hero.fetch('role') %></small>
         </a>
         <time class="issue-date" datetime="<%= h site.fetch('issue_month') %>"><%= h Date.strptime(site.fetch('issue_month'), '%Y-%m').strftime('%B %Y') %></time>
       </div>
     </header>
-    <main id="home">
+    <main>
       <section class="hero">
         <div class="wrap stage">
           <div class="intro">
