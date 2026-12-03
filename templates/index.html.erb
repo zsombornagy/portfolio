@@ -171,7 +171,7 @@
           <div class="contact-links">
             <a class="primary email" href="mailto:<%= h contact['email'] %>"><%= h contact['email'] %></a>
 <% contact.fetch('links').each do |link| -%>
-            <a class="secondary" href="<%= h link['url'] %>"><%= h link['label'] %></a>
+            <a class="secondary" href="<%= h link['url'] %>" target="_blank" rel="noopener"><%= h link['label'] %></a>
 <% end -%>
           </div>
         </div>
@@ -200,7 +200,7 @@
           <p class="project-role"></p>
           <p class="project-description"></p>
           <div class="tags"></div>
-          <a class="primary"></a>
+          <a class="primary" target="_blank" rel="noopener"></a>
         </div>
       </div>
     </dialog>
