@@ -269,7 +269,7 @@ h1 em {
 }
 
 .block {
-  padding-block: clamp(24px, 3vw, 42px);
+  padding-block: clamp(36px, 5vw, 72px);
 }
 .block + .block,
 #project-board + .block {
@@ -346,6 +346,12 @@ footer.block {
   display: grid;
   grid-template-columns: 35% 1fr;
   gap: 24px;
+}
+/* Leave enough page below About for its navigation link to bring it up to the header. */
+.about {
+  min-height: calc(100vh - 250px);
+  min-height: calc(100svh - 250px);
+  align-content: center;
 }
 .about > div + div,
 footer.block > div + div {
