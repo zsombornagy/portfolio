@@ -283,6 +283,16 @@ h2 {
 .block h2 span {
   box-shadow: inset 0 -0.105em var(--highlight);
 }
+/* A swipe of highlighter marks the section a link has brought you to. */
+.block h2 span.arrived {
+  animation: arrive 900ms ease-in-out;
+}
+@keyframes arrive {
+  35%,
+  60% {
+    box-shadow: inset 0 -1.1em var(--highlight);
+  }
+}
 .ruled {
   display: flex;
   align-items: baseline;
@@ -459,6 +469,9 @@ dialog.closing::backdrop {
   }
   dialog::backdrop {
     transition: none;
+  }
+  .block h2 span.arrived {
+    animation: none;
   }
 }
 

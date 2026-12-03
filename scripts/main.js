@@ -1,3 +1,4 @@
+setupSectionLinks();
 const {
   projects,
   experiments,
