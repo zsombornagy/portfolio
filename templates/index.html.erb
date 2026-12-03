@@ -1,22 +1,22 @@
 <!doctype html>
 <!-- Generated from portfolio.yml by scripts/build.rb. Edit the YAML and rebuild. -->
-<html lang="<%= h site['language'] %>">
+<html lang="<%= h site.fetch('language') %>">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="<%= h theme.fetch('ink') %>" />
-    <title><%= h site['title'] %></title>
-    <meta name="description" content="<%= h site['description'] %>" />
+    <title><%= h site.fetch('title') %></title>
+    <meta name="description" content="<%= h site.fetch('description') %>" />
     <link rel="stylesheet" href="styles/site.css" />
     <link rel="stylesheet" href="styles/projects.css" />
     <link rel="stylesheet" href="styles/chat.css" />
     <link rel="stylesheet" href="styles/island.css" />
     <style>
       :root {
-        --paper: <%= h theme['paper'] %>;
-        --ink: <%= h theme['ink'] %>;
-        --accent: <%= h theme['accent'] %>;
-        --muted: <%= h theme['muted_text'] %>;
+        --paper: <%= h theme.fetch('paper') %>;
+        --ink: <%= h theme.fetch('ink') %>;
+        --accent: <%= h theme.fetch('accent') %>;
+        --muted: <%= h theme.fetch('muted_text') %>;
         --gallery-fade: <%= Integer(gallery.fetch('fade_ms')) %>ms;
       }
     </style>
@@ -81,8 +81,8 @@
     <header>
       <div class="wrap top">
         <a class="brand" href="#home" aria-label="<%= h site.fetch('home_label').gsub('{brand}') { site.fetch('brand') } %>">
-          <strong><%= h site['brand'] %></strong>
-          <small><%= h hero['role'] %></small>
+          <strong><%= h site.fetch('brand') %></strong>
+          <small><%= h hero.fetch('role') %></small>
         </a>
         <time class="issue-date" datetime="<%= h site.fetch('issue_month') %>"><%= h Date.strptime(site.fetch('issue_month'), '%Y-%m').strftime('%B %Y') %></time>
       </div>
@@ -91,17 +91,17 @@
       <section class="hero">
         <div class="wrap stage">
           <div class="intro">
-            <h1><span class="printed-name"><%= h hero['first_name'] %></span><br /><em class="printed-name"><%= h hero['last_name'] %></em></h1>
-            <p><%= h hero['introduction'] %></p>
+            <h1><span class="printed-name"><%= h hero.fetch('first_name') %></span><br /><em class="printed-name"><%= h hero.fetch('last_name') %></em></h1>
+            <p><%= h hero.fetch('introduction') %></p>
             <div class="intro-links">
-              <a class="primary" href="#work"><%= h hero['work_link'] %></a>
-              <a class="secondary" href="#about"><%= h about['heading'] %></a>
+              <a class="primary" href="#work"><%= h hero.fetch('work_link') %></a>
+              <a class="secondary" href="#about"><%= h about.fetch('heading') %></a>
             </div>
           </div>
           <div class="island-panel">
             <div class="crt-monitor">
               <div id="map">
-                <canvas width="288" height="181" aria-label="<%= h island['description'] %>"></canvas>
+                <canvas width="288" height="181" aria-label="<%= h island.fetch('description') %>"></canvas>
                 <button type="button" class="return-to-island" aria-label="<%= h island.fetch('return_label') %>" hidden></button>
               </div>
 <% %w[power brightness phosphor scanlines].each do |control| -%>
@@ -115,59 +115,59 @@
       <div class="strip">
         <div class="wrap facts">
 <% hero.fetch('facts').each do |fact| -%>
-          <span><%= h fact['label'] %> <strong><%= h fact['value'] %></strong></span>
+          <span><%= h fact.fetch('label') %> <strong><%= h fact.fetch('value') %></strong></span>
 <% end -%>
-          <span><i class="dot"></i> <%= h hero['location'] %></span>
+          <span><i class="dot"></i> <%= h hero.fetch('location') %></span>
         </div>
       </div>
       <div id="project-board">
 <% [['work', 'projects', work], ['ai-experiments', 'experiment-projects', ai_experiments]].each do |section_id, grid_id, section| -%>
 <% next unless section -%>
         <section id="<%= section_id %>" class="wrap block">
-          <div class="eyebrow"><%= h section['eyebrow'] %></div>
-          <h2 class="ruled"><span><%= h section['heading'] %>.</span></h2>
+          <div class="eyebrow"><%= h section.fetch('eyebrow') %></div>
+          <h2 class="ruled"><span><%= h section.fetch('heading') %>.</span></h2>
           <div id="<%= grid_id %>" class="project-grid"></div>
         </section>
 <% end -%>
       </div>
       <section id="experience" class="wrap block">
-        <div class="eyebrow"><%= h experience['eyebrow'] %></div>
-        <h2 class="ruled"><span><%= h experience['heading'] %>.</span></h2>
+        <div class="eyebrow"><%= h experience.fetch('eyebrow') %></div>
+        <h2 class="ruled"><span><%= h experience.fetch('heading') %>.</span></h2>
         <div id="jobs">
 <% experience.fetch('jobs').each do |job| -%>
           <details>
-            <summary><time><%= h job['dates'] %></time><strong><%= h job['company'] %></strong><small><%= h job['role'] %></small></summary>
-            <p><%= h job['description'] %></p>
+            <summary><time><%= h job.fetch('dates') %></time><strong><%= h job.fetch('company') %></strong><small><%= h job.fetch('role') %></small></summary>
+            <p><%= h job.fetch('description') %></p>
           </details>
 <% end -%>
         </div>
       </section>
       <section id="about" class="wrap block about">
         <div>
-          <div class="eyebrow"><%= h about['eyebrow'] %></div>
-          <h2><span><%= h about['heading'] %>.</span></h2>
+          <div class="eyebrow"><%= h about.fetch('eyebrow') %></div>
+          <h2><span><%= h about.fetch('heading') %>.</span></h2>
           <img class="computer" src="assets/images/magazine/computer.webp" width="361" height="209" alt="" loading="lazy" />
         </div>
         <div>
-          <p class="lead"><%= h about['introduction'] %></p>
-          <p><%= h about['background'] %></p>
+          <p class="lead"><%= h about.fetch('introduction') %></p>
+          <p><%= h about.fetch('background') %></p>
 <% about.fetch('details').each do |detail| -%>
-          <h3><%= h detail['heading'] %></h3>
-          <p><%= h detail['text'] %></p>
+          <h3><%= h detail.fetch('heading') %></h3>
+          <p><%= h detail.fetch('text') %></p>
 <% end -%>
         </div>
       </section>
       <footer id="contact" class="wrap block">
         <div>
-          <div class="eyebrow"><%= h contact['eyebrow'] %></div>
-          <h2><span><%= h contact['heading'] %>.</span></h2>
+          <div class="eyebrow"><%= h contact.fetch('eyebrow') %></div>
+          <h2><span><%= h contact.fetch('heading') %>.</span></h2>
         </div>
         <div>
-          <p><%= h contact['availability'] %></p>
+          <p><%= h contact.fetch('availability') %></p>
           <div class="contact-links">
-            <a class="primary email" href="mailto:<%= h contact['email'] %>"><%= h contact['email'] %></a>
+            <a class="primary email" href="mailto:<%= h contact.fetch('email') %>"><%= h contact.fetch('email') %></a>
 <% contact.fetch('links').each do |link| -%>
-            <a class="secondary" href="<%= h link['url'] %>" target="_blank" rel="noopener"><%= h link['label'] %></a>
+            <a class="secondary" href="<%= h link.fetch('url') %>" target="_blank" rel="noopener"><%= h link.fetch('label') %></a>
 <% end -%>
           </div>
         </div>
@@ -187,7 +187,7 @@
     </template>
     <dialog id="project-dialog" aria-labelledby="dialog-title">
       <div class="project-controls">
-        <button type="button" class="close" aria-label="<%= h work['close_label'] %>" autofocus><%= h work['close_symbol'] %></button>
+        <button type="button" class="close" aria-label="<%= h work.fetch('close_label') %>" autofocus><%= h work.fetch('close_symbol') %></button>
       </div>
       <div id="detail">
         <div class="detailbody">
