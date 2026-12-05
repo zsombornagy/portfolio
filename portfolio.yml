@@ -131,6 +131,8 @@ contact:
   links:
     - label: LinkedIn
       url: https://www.linkedin.com/in/zsombornagy/
+    - label: GitHub
+      url: https://github.com/zsombornagy
 
 theme:
   paper: "#f8e7cb"
