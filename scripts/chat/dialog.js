@@ -31,6 +31,10 @@ function setupPirateChat(copy, pirates) {
   let finishReveal = null;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+  function atLogBottom() {
+    return log.scrollHeight - log.clientHeight - log.scrollTop <= 2;
+  }
+
   function line(speaker, text) {
     const row = document.createElement('p');
     const label = document.createElement('strong');
@@ -67,7 +71,7 @@ function setupPirateChat(copy, pirates) {
       const end = reducedMotion.matches ? characters.length :
         Math.min(characters.length, 1 + Math.floor((now - start) / delay));
       if (end > count) {
-        const atBottom = log.scrollTop + log.clientHeight >= log.scrollHeight - 2;
+        const atBottom = atLogBottom();
         visible.append(characters.slice(count, end).join(''));
         count = end;
         if (atBottom) log.scrollTop = log.scrollHeight;
@@ -88,7 +92,7 @@ function setupPirateChat(copy, pirates) {
   function fitViewport() {
     layoutFrame = 0;
     if (!viewport) return;
-    const atBottom = log.scrollHeight - log.clientHeight - log.scrollTop <= 2;
+    const atBottom = atLogBottom();
     dialog.style.setProperty('--chat-top', Math.round(viewport.offsetTop) + 'px');
     dialog.style.setProperty('--chat-left', Math.round(viewport.offsetLeft) + 'px');
     dialog.style.setProperty('--chat-width', Math.round(viewport.width) + 'px');
@@ -100,11 +104,15 @@ function setupPirateChat(copy, pirates) {
     if (!layoutFrame) layoutFrame = requestAnimationFrame(fitViewport);
   }
 
-  function open(pirate) {
-    if (dialog.open) return;
+  function stopConversation() {
     finishReveal?.();
     pending?.abort();
     pending = null;
+  }
+
+  function open(pirate) {
+    if (dialog.open) return;
+    stopConversation();
     name.textContent = pirate;
     history = [];
     log.replaceChildren();
@@ -134,9 +142,7 @@ function setupPirateChat(copy, pirates) {
     viewport?.removeEventListener('scroll', scheduleFit);
     cancelAnimationFrame(layoutFrame);
     layoutFrame = 0;
-    finishReveal?.();
-    pending?.abort();
-    pending = null;
+    stopConversation();
   });
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -145,6 +151,7 @@ function setupPirateChat(copy, pirates) {
     finishReveal?.();
     const controller = new AbortController();
     pending = controller;
+    const isCurrent = () => pending === controller && dialog.open;
     const row = line(copy.player, message);
     input.value = '';
     input.readOnly = true;
@@ -154,22 +161,22 @@ function setupPirateChat(copy, pirates) {
     try {
       let result = await postPirateMessage(payload, controller);
       if (result.code === 'verification_required') {
-        if (pending !== controller || !dialog.open) return;
+        if (!isCurrent()) return;
         status.textContent = copy.verifying;
         const token = await verifyPirateVisitor(result.sitekey, form.querySelector('.visitor-check'), controller.signal);
-        if (pending !== controller || !dialog.open) return;
+        if (!isCurrent()) return;
         status.textContent = copy.waiting;
         result = await postPirateMessage(payload, controller, token);
       }
       const { reply } = result;
       if (typeof reply !== 'string' || !reply.trim()) throw new Error();
-      if (pending !== controller || !dialog.open) return;
+      if (!isCurrent()) return;
       revealReply(reply);
       history.push({ question: message, reply });
       history = history.slice(-4);
       status.textContent = '';
     } catch (error) {
-      if (pending !== controller || !dialog.open) return;
+      if (!isCurrent()) return;
       row.remove();
       input.value = message;
       const notices = { '429': copy.busy, daily_limit: copy.daily_limit,
