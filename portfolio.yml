@@ -204,7 +204,7 @@ contact:
 theme:
   paper: "#f8e7cb"
   ink: "#251e23"
-  accent: "#487eb8"  # A darker shade of the blue from the island monitor’s indicator glow.
+  accent: "#3e71a9"  # A darker shade of the blue from the island monitor’s indicator glow.
   muted_text: "#504046"
 
 pirate_chat:
