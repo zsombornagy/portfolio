@@ -205,6 +205,7 @@ theme:
   muted_text: "#504046"
 
 pirate_chat:
+  attribution: Inspired by The Secret of Monkey Island (1990) by Lucasfilm Games. An independent tribute, not affiliated with the original creators or rights holders.
   button: Talk to a pirate
   character_ms: 20  # Delay per character when revealing a reply. Use 0 for instant text.
   greetings:
