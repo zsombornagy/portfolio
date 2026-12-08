@@ -271,40 +271,32 @@ main { overflow-x: clip; }
   position: absolute;
   pointer-events: none;
 }
-#jobs details {
+#jobs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#jobs li {
   border-bottom: 1px solid var(--ink);
 }
-#jobs summary {
+.job-heading {
   display: grid;
-  grid-template-columns: minmax(120px, 18%) minmax(155px, 31%) 1fr auto;
+  grid-template-columns: minmax(120px, 18%) minmax(155px, 31%) 1fr;
   align-items: baseline;
   gap: 12px;
   padding: 9px 8px 6px;
-  cursor: pointer;
-  list-style: none;
 }
-#jobs summary::-webkit-details-marker {
-  display: none;
-}
-#jobs summary time,
-#jobs summary strong {
+.job-heading time,
+.job-heading strong {
   font-weight: 700;
 }
-#jobs summary strong {
+.job-heading strong {
   font-size: 19px;
 }
-#jobs summary small {
+.job-heading small {
   font-size: 16px;
 }
-#jobs summary::after {
-  content: '+';
-  color: #a50d51;
-  font: 700 23px/1 var(--type);
-}
-#jobs details[open] summary::after {
-  content: '−';
-}
-#jobs details p {
+#jobs p {
   padding: 0 12px 14px;
   color: var(--muted);
 }
@@ -507,19 +499,9 @@ dialog.closing::backdrop {
   .facts span {
     font-size: 13px;
   }
-  #jobs summary {
-    grid-template-columns: 1fr auto;
-    gap: 2px 8px;
-  }
-  #jobs summary time,
-  #jobs summary strong,
-  #jobs summary small {
-    grid-column: 1;
-  }
-  #jobs summary::after {
-    grid-column: 2;
-    grid-row: 1 / 4;
-    align-self: center;
+  .job-heading {
+    grid-template-columns: 1fr;
+    gap: 2px;
   }
   .about,
   footer.block {

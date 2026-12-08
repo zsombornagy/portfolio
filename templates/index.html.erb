@@ -167,14 +167,14 @@
       </div>
       <section id="experience" class="wrap block">
         <h2 class="ruled"><span><%= h experience.fetch('heading') %></span></h2>
-        <div id="jobs">
+        <ul id="jobs">
 <% experience.fetch('jobs').each do |job| -%>
-          <details>
-            <summary><time><%= h job.fetch('dates') %></time><strong><%= h job.fetch('company') %></strong><small><%= h job.fetch('role') %></small></summary>
+          <li>
+            <div class="job-heading"><time><%= h job.fetch('dates') %></time><strong><%= h job.fetch('company') %></strong><small><%= h job.fetch('role') %></small></div>
             <p><%= h job.fetch('description') %></p>
-          </details>
+          </li>
 <% end -%>
-        </div>
+        </ul>
       </section>
       <section id="about" class="wrap block about">
         <div>
