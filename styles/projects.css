@@ -203,9 +203,16 @@ dialog.dragging #detail {
 .detailbody {
   padding: 20px 24px 26px;
 }
-.detailbody h2 {
-  margin-top: 9px;
-  font-size: 34px;
+.project-heading {
+  padding: 16px 70px 14px 24px;
+}
+.project-heading h2 {
+  margin: 0 0 4px;
+  font-size: clamp(28px, 5vw, 34px);
+}
+.project-heading .kicker,
+.detailbody p.project-role {
+  margin: 0;
 }
 .detailbody p {
   margin: 12px 0;
@@ -293,20 +300,11 @@ dialog.dragging #detail {
 }
 
 @media (max-width: 680px), (pointer: coarse) and (max-height: 600px) {
+  .project-heading {
+    padding-left: 18px;
+  }
   .detailbody {
-    display: flex;
-    flex-direction: column;
     padding: 14px 18px 18px;
-  }
-  .detailbody .project-role {
-    margin: 0;
-  }
-  .detailbody .tags {
-    margin: 10px 0 12px;
-  }
-  .detailbody .project-description {
-    order: 1;
-    margin-bottom: 0;
   }
 }
 
@@ -319,17 +317,7 @@ dialog.dragging #detail {
     grid-template-columns: 2fr 3fr;
     align-items: start;
   }
-  .detailbody {
-    padding-right: 64px;
-  }
-  .detailbody h2 {
-    font-size: 28px;
-    margin-block: 4px 8px;
-  }
-}
-
-@media (max-width: 490px) {
-  .project-grid {
-    grid-template-columns: minmax(0, 1fr);
+  .project-heading {
+    grid-column: 1 / -1;
   }
 }

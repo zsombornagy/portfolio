@@ -13,7 +13,7 @@ function setupProjectGrids(projects, experiments, work, gallery, dialogSettings)
   function openProject(project) {
     detailGallery?.element.remove();
     detailGallery = createProjectGallery(project);
-    detail.prepend(detailGallery.element);
+    detail.querySelector('.detailbody').before(detailGallery.element);
     detail.querySelector('.kicker').textContent = project.label;
     detail.querySelector('h2').textContent = project.name;
     detail.querySelector('.project-role').textContent = project.role;
