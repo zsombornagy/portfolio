@@ -26,6 +26,7 @@ hero:
 work:
   heading: Selected work
   card_label: "View {name}"
+  reset_label: Reset cards
   close_label: Close project
   close_symbol: ×
   website_label: Visit project website

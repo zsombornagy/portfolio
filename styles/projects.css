@@ -323,6 +323,13 @@ dialog.dragging #detail {
 .project-entry summary::-webkit-details-marker {
   display: none;
 }
+.reset-cards {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  right: 16px;
+  z-index: 20;
+  background: var(--paper);
+}
 .next-screenshot {
   position: absolute;
   right: 10px;
@@ -334,7 +341,7 @@ dialog.dragging #detail {
   border: 1px solid var(--ink);
   color: var(--ink);
 }
-.next-screenshot[hidden] {
+.reset-cards[hidden], .next-screenshot[hidden] {
   display: none;
 }
 .card:hover .print,

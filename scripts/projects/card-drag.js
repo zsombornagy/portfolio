@@ -6,6 +6,25 @@ function setupCardDragging(board) {
   let suppressClick = null;
   let layer = 0;
 
+  const reset = document.querySelector('.reset-cards');
+  let lastMoved;
+  reset.addEventListener('click', () => {
+    finish(true);
+    positions.clear();
+    for (const card of board.querySelectorAll('.card')) {
+      card.removeAttribute('data-torn');
+      for (const element of [card, ...card.querySelectorAll('.card-piece')]) {
+        element.style.removeProperty('transform');
+        element.style.removeProperty('--card-layer');
+      }
+      positions.set(card, { x: 0, y: 0, angle: 0 });
+    }
+    layer = 0;
+    suppressClick = null;
+    reset.hidden = true;
+    lastMoved?.focus({ preventScroll: true });
+  });
+
   let frame = 0;
   function place(element, x, y, angle = positions.get(element)?.angle ?? 0) {
     const position = positions.get(element);
@@ -98,6 +117,8 @@ function setupCardDragging(board) {
       }
       pickUp(gesture.element);
       board.classList.add('is-dragging');
+      lastMoved = gesture.card;
+      reset.hidden = false;
     }
     gesture.clientX = clientX;
     gesture.clientY = clientY;
