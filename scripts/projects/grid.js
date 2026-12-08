@@ -1,4 +1,4 @@
-function setupProjectGrids(projects, experiments, gallery, dialogSettings) {
+function setupProjectGrids(projects, experiments, dialogSettings) {
   const board = document.querySelector('#project-board');
   const dialog = document.querySelector('#project-dialog');
   const detail = dialog.querySelector('#detail');
@@ -19,8 +19,7 @@ function setupProjectGrids(projects, experiments, gallery, dialogSettings) {
       card.addEventListener('click', event => {
         event.preventDefault();
         heading.querySelector('h2').textContent = project.name;
-        heading.querySelector('.kicker').textContent = project.label;
-        detail.replaceChildren(heading, createProjectGallery(project, gallery),
+        detail.replaceChildren(heading, createProjectCover(project),
           entry.querySelector('.detailbody').cloneNode(true));
         showDialog();
       });

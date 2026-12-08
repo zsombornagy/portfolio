@@ -35,7 +35,6 @@ ai_experiments:
   heading: AI Experiments
   projects:
     - name: zsombor42.dev
-      label: WEB · CREATIVE CODING
       short: A computer magazine you can play with, built with OpenAI Codex.
       role: Design and development with OpenAI Codex
       body: >-
@@ -54,7 +53,6 @@ ai_experiments:
         - src: assets/images/projects/portfolio/selected-work.webp
           alt: Selected work presented as paper cards with pink and black halftone screenshots.
     - name: Emberwick
-      label: SWIFT · FANTASY ADVENTURE
       short: Explore an island in pixel art or low-poly 3D and recover three embers to rekindle the Great Lantern.
       role: Game direction and playtesting with Claude Code
       body: >-
@@ -77,7 +75,6 @@ ai_experiments:
         - src: assets/images/projects/emberwick/boss.webp
           alt: The Hollow King gathers a ring of purple projectiles beside the village lantern, in pixel art.
     - name: Hearthline
-      label: WEB · 3D HOUSE DESIGN
       short: Draw rooms, furnish up to four storeys, shape the garden, then walk through the house.
       role: Product direction and testing with an AI coding assistant
       body: >-
@@ -99,7 +96,6 @@ ai_experiments:
         - src: assets/images/projects/hearthline/walk-through.webp
           alt: A first-person view of an upstairs room with a wardrobe, a desk and a staircase railing.
     - name: Pirate Ship Maker
-      label: WEB · 3D PRINTING
       short: Design a pirate ship in your browser and download a model you can 3D print.
       role: Direction and testing with Claude Code
       body: >-
@@ -121,7 +117,6 @@ ai_experiments:
         - src: assets/images/projects/pirate-ship-maker/ghost-ship.webp
           alt: A dark ghost ship with ragged pale-green sails and a serpent figurehead.
     - name: Escape from Barnacle Bay
-      label: WEB · POINT-AND-CLICK ADVENTURE
       short: Help a stranded ship’s cook get off the island in a short pixel-art pirate adventure.
       role: Direction and playtesting with Claude Code
       body: >-
@@ -143,7 +138,6 @@ ai_experiments:
         - src: assets/images/projects/barnacle-bay/jungle.webp
           alt: An old hermit beside a Keep Out sign in front of a thatched hut in the jungle at night.
     - name: Autumn Wanderer
-      label: SWIFT · REAL-TIME RENDERING
       short: Walk through an autumn valley built entirely in code, with no engine and no asset files.
       role: Direction and testing with Claude Code
       body: >-
@@ -165,7 +159,6 @@ ai_experiments:
         - src: assets/images/projects/autumn-wanderer/thunderstorm.webp
           alt: Lightning strikes over a lake and a red torii gate in a rainstorm.
     - name: Pixel Pitch
-      label: WEB · ARCADE FOOTBALL
       short: A retro top-down football game for up to four players on one screen.
       role: Direction and playtesting with Claude Code
       body: >-
@@ -187,7 +180,6 @@ ai_experiments:
         - src: assets/images/projects/pixel-pitch/goal.webp
           alt: A large GOAL! banner over the pitch with confetti after Dynamo Volta score.
     - name: Last Call
-      label: GODOT · REAL-TIME RENDERING
       short: A rain-soaked alley at night, a ringing payphone, and a short real-time rendering demo.
       role: Direction with Claude Code
       body: >-
@@ -267,11 +259,6 @@ theme:
   ink: "#251e23"
   accent: "#ef4388"
   muted_text: "#504046"
-
-gallery:
-  next_label: Next
-  next_accessible_label: Next screenshot
-  fade_ms: 700
 
 pirate_chat:
   button: Talk to a pirate
@@ -393,7 +380,6 @@ catalogs:
 # The landmark is optional. Coordinates are pixels on the 288 × 181 walking map.
 projects:
   - name: Art Logo Maker
-    label: NATIVE iOS · DESIGN TOOLS
     short: Create logos, flyers, and social posts from customizable templates on iPhone and iPad.
     role: Senior iOS Developer · Logofly · 2014–present
     body: >-
@@ -413,7 +399,6 @@ projects:
         alt: Bright Glyphs stationery, poster templates and the mobile graphic editor.
 
   - name: JerryMaya Detective Agency
-    label: UNITY · DETECTIVE ADVENTURE
     short: Explore Valleby as a pair of young detectives in a 2D puzzle-platformer for kids.
     role: Unity Developer · Gro Play
     body: >-
@@ -437,7 +422,6 @@ projects:
         alt: A case board with suspect portraits, crossed-out leads and a mystery silhouette.
 
   - name: Cook-Out
-    label: VR · PLATFORM PORT
     short: Bringing a VR cooking game to Pico.
     role: Unity Developer · Gro Play / Resolution Games
     body: >-
@@ -456,7 +440,6 @@ projects:
         alt: A line of colorful fantasy diners waiting at the kitchen window.
 
   - name: Grow Planet
-    label: UNITY · EDUCATION
     short: Explore a village, build with blocks, and program a garden robot.
     role: Unity Developer · Gro Play
     body: >-
@@ -475,7 +458,6 @@ projects:
         alt: A grid of garden plots above a visual programming sequence.
 
   - name: Orro World
-    label: UNITY · INTERACTIVE 3D
     short: A meditation app with 3D sound gardens, built in Unity.
     role: Main programmer · Orro World · 2018–2024
     body: >-
@@ -498,7 +480,6 @@ projects:
         alt: Orro’s meditative gardens and pink dreamscape shown on paired phone screens.
 
   - name: Grow Forest
-    label: UNITY · MOBILE GAME
     short: Plant trees and follow the wood from the forest to the workshop.
     role: Unity Developer · Gro Play
     body: >-
@@ -517,7 +498,6 @@ projects:
         alt: A rabbit in a wood-floored house with a bed, chairs and a chest.
 
   - name: Play 123, Alfie Atkins
-    label: UNITY · MOBILE GAME
     short: Practice counting and measuring in Alfie’s kitchen.
     role: Unity Developer · Gro Play
     body: >-
@@ -536,7 +516,6 @@ projects:
         alt: Three graduated measuring jugs with different quantities of liquid.
 
   - name: Find Adventure! Alfie Atkins
-    label: UNITY · MOBILE GAME
     short: Build a vehicle with Alfie and fly it to other worlds.
     role: Unity Developer · Gro Play
     body: >-
@@ -555,7 +534,6 @@ projects:
         alt: Alfie’s craft approaches a castle on a red planet in a starry sky.
 
   - name: Grow Flowers & Bees
-    label: UNITY · MOBILE GAME
     short: Design colorful flowers and watch bees visit them.
     role: Unity Developer · Gro Play
     body: >-

@@ -17,7 +17,6 @@
         --ink: <%= h theme.fetch('ink') %>;
         --accent: <%= h theme.fetch('accent') %>;
         --muted: <%= h theme.fetch('muted_text') %>;
-        --gallery-fade: <%= Integer(gallery.fetch('fade_ms')) %>ms;
       }
     </style>
     <script type="application/json" id="portfolio-data">
@@ -140,7 +139,6 @@
                 </div>
                 <div class="card-piece card-caption">
                   <div class="cardbody">
-                    <div class="kicker"><%= h project.fetch('label') %></div>
                     <h3><%= h project.fetch('name') %></h3>
                     <p><%= h project.fetch('short') %></p>
                   </div>
@@ -149,7 +147,6 @@
               <div class="detailbody">
                 <p class="project-role"><%= h project.fetch('role') %></p>
                 <p class="project-description"><%= h project.fetch('body') %></p>
-                <p class="tags"><%= h project.fetch('tags').join(', ') %></p>
                 <div class="project-links">
                   <a class="primary" href="<%= h project.fetch('url') %>" target="_blank" rel="noopener"><%= h project.fetch('link_label', work.fetch('website_label')) %></a>
 <% if project['source_url'] -%>
@@ -211,7 +208,6 @@
       <div id="detail">
         <div class="project-heading">
           <h2 id="dialog-title"></h2>
-          <div class="kicker"></div>
         </div>
 
       </div>

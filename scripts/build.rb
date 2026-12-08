@@ -15,7 +15,7 @@ end
 
 def resolve_projects(entries, catalogs, section)
   entries.map.with_index(1) do |project, index|
-    project.fetch_values('name', 'label', 'short', 'role', 'body', 'tags', 'images')
+    project.fetch_values('name', 'short', 'role', 'body', 'tags', 'images')
     project.fetch('images').each do |image|
       image.fetch_values('src', 'alt')
     end
@@ -35,8 +35,8 @@ end
 root = File.expand_path('..', __dir__)
 abort 'Usage: ruby scripts/build.rb [--dist]' unless ARGV.empty? || ARGV == ['--dist']
 content = YAML.safe_load(File.read(File.join(root, 'portfolio.yml'), encoding: 'UTF-8'))
-site, hero, work, experience, about, contact, theme, gallery, island =
-  content.fetch_values('site', 'hero', 'work', 'experience', 'about', 'contact', 'theme', 'gallery', 'island')
+site, hero, work, experience, about, contact, theme, island =
+  content.fetch_values('site', 'hero', 'work', 'experience', 'about', 'contact', 'theme', 'island')
 chat = content.fetch('pirate_chat')
 daily_calls = chat.fetch('daily_calls')
 abort 'pirate_chat.daily_calls must be a nonnegative integer' unless daily_calls.is_a?(Integer) && daily_calls >= 0
@@ -51,11 +51,11 @@ ai_experiments = content['ai_experiments']
 experiments = ai_experiments ? resolve_projects(ai_experiments.fetch('projects'), catalogs, 'AI experiments') : []
 
 # A literal '<' inside an HTML script element could terminate the data block.
-browser_fields = %w[name label images landmark motif show_motif background]
+browser_fields = %w[name images landmark motif show_motif background]
 runtime_data = JSON.pretty_generate(
   projects: projects.map { |project| project.slice(*browser_fields) },
   experiments: experiments.map { |project| project.slice(*browser_fields) },
-  island: island, gallery: gallery,
+  island: island,
   chat: chat.slice('greetings', 'player', 'waiting', 'unavailable', 'busy', 'daily_limit', 'verifying', 'verification_failed', 'preview', 'character_ms'),
   project_dialog: content.fetch('project_dialog')
 ).gsub('<') { '\u003c' }

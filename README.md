@@ -31,7 +31,7 @@ The tests cover the pirate chat Worker’s request validation, usage limits, and
 ## How it fits together
 
 - The Ruby build renders the page from YAML and an ERB template. Shared styles cover the magazine layout, paper textures, and typography. [Build script](scripts/build.rb) · [Page template](templates/index.html.erb) · [Styles](styles/)
-- Ruby builds the project cards as expandable HTML. JavaScript adds project dialogs with manual screenshot browsing, draggable cards, and a reset button. [Project scripts](scripts/projects/)
+- Ruby builds the project cards as expandable HTML. JavaScript adds project dialogs with full-color covers, draggable cards, and a reset button. [Project scripts](scripts/projects/)
 - The island runs on Canvas. The game draws the scene and project photos through a curved CRT effect and maps clicks and taps back to island coordinates. [Island scripts](scripts/island/)
 - Pirate conversations run on Cloudflare Workers AI. The browser handles the chat dialog and reveals replies character by character. Visitors who prefer reduced motion see the full reply immediately. [Chat interface](scripts/chat/) · [Worker](worker/index.mjs)
 
