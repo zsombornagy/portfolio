@@ -1,10 +1,10 @@
 # Build the deployable index.html from portfolio.yml using the Ruby standard library.
 require 'cgi'
 require 'erb'
-require 'fileutils'
 require 'json'
 require 'tempfile'
 require 'yaml'
+require_relative 'build/distribution'
 require_relative 'build/worker_config'
 
 def h(value)
@@ -60,18 +60,7 @@ page = ERB.new(template, trim_mode: '-').result(binding)
 output = root
 if ARGV == ['--dist']
   config = pirate_worker_config(content, projects, experiments)
-  File.write(File.join(root, 'worker/pirate-config.json'), JSON.pretty_generate(config))
-
-  output = File.join(root, 'dist')
-  FileUtils.rm_rf(output)
-  FileUtils.mkdir_p(output)
-  Dir.glob(['assets/**/*', 'styles/**/*.css', 'scripts/**/*.js'], base: root).each do |path|
-    source = File.join(root, path)
-    next unless File.file?(source)
-    target = File.join(output, path)
-    FileUtils.mkdir_p(File.dirname(target))
-    FileUtils.cp(source, target)
-  end
+  output = prepare_distribution(root, config)
 end
 # A failed rebuild leaves the previously published page intact.
 Tempfile.create(['.portfolio-', '.html'], output) do |file|
