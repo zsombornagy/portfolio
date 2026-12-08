@@ -4,7 +4,7 @@ I build native iOS apps and Unity games. I wanted my portfolio to feel like an o
 
 **[Explore the portfolio at zsombor42.dev](https://zsombor42.dev/)**
 
-[![The portfolio’s paper masthead and pink ink beside an illustrated CRT displaying a moonlit island](assets/images/projects/portfolio/cover.webp)](https://zsombor42.dev/)
+[![Zsombor Nagy’s magazine-style portfolio cover, with an orange-striped masthead and a moonlit island on the CRT](docs/portfolio.webp)](https://zsombor42.dev/)
 
 I built this site with OpenAI Codex. I brought the visual references, chose the interactions, and tried them in Safari and on my iPhone as we iterated. The cards are one example. They started as a grid of screenshots. Now you can grab a card by one corner, nudge its neighbor, and sometimes tear the photo from its caption. Each piece stays where you leave it.
 
@@ -43,7 +43,9 @@ Cloudflare Workers Builds runs `npx wrangler deploy` when a change lands on `mai
 
 The local HTML preview opens a conversation and shows a greeting. To get model replies while developing, run `npx wrangler dev --remote` with an authenticated Cloudflare account that has Workers AI access.
 
-Both an island encounter and the **Talk to a pirate** button open the chat. Each message goes to `POST /api/pirate` on the same Worker with up to four previous exchanges. The `pirate_chat` section of `portfolio.yml` holds the greetings, model, instructions, reveal speed, and daily call limit. The deploy build writes the model configuration to `worker/pirate-config.json`, outside the public asset directory.
+Meet a pirate on the island or use **Talk to a pirate** on the cover. Type a message to trade insults, ask for island gossip, or hear a dubious tale. The pirates stay in the world of Mêlée Island.
+
+Each message goes to `POST /api/pirate` on the same Worker with up to four previous exchanges. The `pirate_chat` section of `portfolio.yml` holds the greetings, model, instructions, reveal speed, and daily call limit. The deploy build writes the model configuration to `worker/pirate-config.json`, outside the public asset directory.
 
 ### Usage limits
 
