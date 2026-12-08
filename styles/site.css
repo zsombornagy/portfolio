@@ -139,6 +139,7 @@ header::after {
 }
 .issue-label {
   order: 2;
+  text-transform: uppercase;
   font-weight: bold;
   white-space: nowrap;
 }
