@@ -15,7 +15,7 @@
       :root {
         --paper: #f8e7cb;
         --ink: #251e23;
-        --accent: #548bc5;
+        --accent: #487eb8;
         --muted: #504046;
       }
       .computer { filter: url(#computer-ink); }
@@ -224,12 +224,14 @@
             C.041 .9663 .0268 .9438 .0198 .8966
             C.0071 .7933 0 .5416 .0099 .3573Z" />
         </clipPath>
-        <!-- Isolate the magenta ink by its blue excess over green. -->
+        <!-- Use blue excess over green as the ink mask and a neutral underprint beneath it. -->
         <filter id="computer-ink" color-interpolation-filters="sRGB">
           <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -4 4 0 -.12" result="ink-mask" />
+          <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 1 0 0 0  0 0 0 1 0" result="neutral" />
+          <feBlend in="SourceGraphic" in2="neutral" mode="darken" result="underprint" />
           <feFlood flood-color="var(--accent)" />
           <feComposite in2="ink-mask" operator="in" />
-          <feComposite in2="SourceGraphic" operator="over" />
+          <feComposite in2="underprint" operator="over" />
         </filter>
         <filter id="card-print" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
           <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .27 .62 .11 0 0" result="tone" />
@@ -724,7 +726,7 @@
           </div>
           <label class="ink-control" hidden>
             Ink color
-            <input id="ink-color" type="color" value="#548bc5" />
+            <input id="ink-color" type="color" value="#487eb8" />
           </label>
         </div>
       </footer>
