@@ -284,6 +284,7 @@ project_dialog:
 
 island:
   description: Pixel-art island at night
+  map_credit: Mêlée Island map adapted from The Secret of Monkey Island (1990), by Lucasfilm Games.
   return_label: Return to the island
   terrain: assets/images/project-island.png
   controls:
