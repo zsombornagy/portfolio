@@ -133,7 +133,7 @@
 <% [['work', 'projects', work, projects], ['ai-experiments', 'experiment-projects', ai_experiments, experiments]].each do |section_id, grid_id, section, entries| -%>
 <% next unless section -%>
         <section id="<%= section_id %>" class="wrap block">
-          <h2 class="ruled"><span><%= h section.fetch('heading') %>.</span></h2>
+          <h2 class="ruled"><span><%= h section.fetch('heading') %></span></h2>
           <div id="<%= grid_id %>" class="project-grid">
 <% entries.each do |project| -%>
             <details class="project-entry">
@@ -167,7 +167,7 @@
 <% end -%>
       </div>
       <section id="experience" class="wrap block">
-        <h2 class="ruled"><span><%= h experience.fetch('heading') %>.</span></h2>
+        <h2 class="ruled"><span><%= h experience.fetch('heading') %></span></h2>
         <div id="jobs">
 <% experience.fetch('jobs').each do |job| -%>
           <details>
@@ -179,7 +179,7 @@
       </section>
       <section id="about" class="wrap block about">
         <div>
-          <h2><span><%= h about.fetch('heading') %>.</span></h2>
+          <h2><span><%= h about.fetch('heading') %></span></h2>
           <img class="computer" src="assets/images/magazine/computer.webp" width="361" height="209" alt="" loading="lazy" />
         </div>
         <div>
@@ -193,7 +193,7 @@
       </section>
       <footer id="contact" class="wrap block">
         <div>
-          <h2><span><%= h contact.fetch('heading') %>.</span></h2>
+          <h2><span><%= h contact.fetch('heading') %></span></h2>
         </div>
         <div>
           <p><%= h contact.fetch('availability') %></p>
