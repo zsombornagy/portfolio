@@ -11,7 +11,7 @@ function createIslandRenderer(ctx, projects, reduced, terrainUrl) {
     i,
   })).filter((p) => !onLand(p.x, p.y) && !onLand(p.x + 6, p.y));
   function ground(clock) {
-    box(seaView.x, seaView.y, seaView.width, seaView.height, '#123549');
+    box(seaView.x, seaView.y, seaView.width, seaView.height, '#02051b');
     if (terrain.complete && terrain.naturalWidth) {
       ctx.drawImage(terrain, 0, 0);
     }
@@ -24,7 +24,7 @@ function createIslandRenderer(ctx, projects, reduced, terrainUrl) {
   }
   function drawLandmark(project) {
     const { x, y, light } = project.landmark;
-    // Lanterns mark the salt wharf on the eastern headland.
+    // Lanterns hang along the wharf on the eastern headland.
     if (light === 'lanterns') {
       box(x - 10, y, 21, 4, '#2b202c');
       box(x - 10, y + 2, 21, 1, '#945726');
