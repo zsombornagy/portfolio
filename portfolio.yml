@@ -43,7 +43,6 @@ ai_experiments:
         Testing on my iPhone shaped how the paper cards drag and tear. The CRT on the cover
         holds a little island, where a pirate answers questions about my work using
         Cloudflare Workers AI.
-      tags: [JavaScript, Canvas, Ruby, OpenAI Codex, Cloudflare Workers AI]
       url: https://github.com/zsombornagy/portfolio
       link_label: View source on GitHub
       motif: "42"
@@ -61,7 +60,6 @@ ai_experiments:
         build and decided what to change next. Each new game generates a different island,
         and one key switches between the two looks at any time.
         The same Swift code runs on macOS and in the browser through WebAssembly.
-      tags: [Swift, Pixel art, Low-poly 3D, Procedural generation, WebAssembly, Claude Code]
       url: https://zsombornagy.github.io/swift-game/
       link_label: Play in your browser
       source_url: https://github.com/zsombornagy/swift-game
@@ -82,7 +80,6 @@ ai_experiments:
         snap together and rooms are detected as you draw. You can add doors, windows, stairs
         and roofs, choose from more than 50 pieces of furniture, and change the time of day.
         Every model and texture is generated in code.
-      tags: [TypeScript, React, Three.js, Procedural generation]
       url: https://zsombornagy.github.io/hearthline/
       link_label: Try it in your browser
       source_url: https://github.com/zsombornagy/hearthline
@@ -103,7 +100,6 @@ ai_experiments:
         the ship is generated from parameters, from the hull and sails to the cannons and
         flag. More than 60 controls rebuild it instantly, and a wobble slider makes it look
         hand-built. The ship exports as an STL, a coloured 3MF or a GLB, scaled for printing.
-      tags: [TypeScript, Three.js, 3D printing, Procedural generation, Claude Code]
       url: https://zsombornagy.github.io/pirate-ship-maker/
       link_label: Try it in your browser
       source_url: https://github.com/zsombornagy/pirate-ship-maker
@@ -124,7 +120,6 @@ ai_experiments:
         with his secret chowder recipe. The game started as an AI-generated single HTML file.
         With Claude Code I split it into modules, gave it a visual pass, music and a
         generated voice-over. All the art is drawn in code and the music is synthesised live.
-      tags: [JavaScript, Canvas, Pixel art, Web Audio, Claude Code]
       url: https://zsombornagy.github.io/escape-from-barnacle-bay/
       link_label: Play in your browser
       source_url: https://github.com/zsombornagy/escape-from-barnacle-bay
@@ -145,7 +140,6 @@ ai_experiments:
         and every mesh, texture, tree and animation is generated at launch. The day and night
         cycle and the weather change the valley, from rain and snow to lightning. A WebGL 2
         version with the same shaders runs in the browser.
-      tags: [Swift, Metal, WebGL 2, Procedural generation, Claude Code]
       url: https://zsombornagy.github.io/autumn-wanderer/
       link_label: Walk through it in your browser
       source_url: https://github.com/zsombornagy/autumn-wanderer
@@ -166,7 +160,6 @@ ai_experiments:
         match flow. Up to four people can play with any mix of keyboard and gamepads.
         Every sprite is drawn in code, and the chiptune music and sound effects are
         synthesised in the browser.
-      tags: [TypeScript, Canvas, Pixel art, Web Audio, Claude Code]
       url: https://zsombornagy.github.io/retro-football/
       link_label: Play in your browser
       source_url: https://github.com/zsombornagy/retro-football
@@ -187,7 +180,6 @@ ai_experiments:
         and assembled the scene from CC0 scanned assets. Windows trace fake rooms behind
         the glass, rain darkens every surface and fills the puddles, and the neon sign is
         built from tubes with real area lights. Mac and Windows builds are available.
-      tags: [Godot, GDScript, Shaders, Claude Code]
       url: https://github.com/zsombornagy/last-call-godot/releases/latest
       link_label: Download for Mac and Windows
       source_url: https://github.com/zsombornagy/last-call-godot
@@ -386,7 +378,6 @@ projects:
       I built the iOS app from scratch and remain its main developer. I develop the editing tools,
       look after how designs are saved and synced across devices, and ship updates to the App Store.
       I work with our backend developer, and other programmers have contributed to the iOS app over the years.
-    tags: ["Swift", "SwiftUI", "Objective-C", "UIKit"]
     url: https://logofly.app/
     motif: "Aa"
     landmark: { x: 62, y: 108 }
@@ -408,7 +399,6 @@ projects:
       hidden clues to work out who committed each crime.
       The game launched on iOS and Android in 2022. It came to Steam for Windows, macOS, and Linux
       on July 16, 2024, with Steam Deck support, and to Nintendo Switch on May 29, 2025.
-    tags: ["Unity", "C#", "iOS", "Android"]
     catalog: gro_play
     motif: "⌕"
     background: "linear-gradient(140deg, #204652, #328a8e, #eab357)"
@@ -426,7 +416,6 @@ projects:
     role: Unity Developer · Gro Play / Resolution Games
     body: >-
       I helped port Cook-Out to Pico through Gro Play’s collaboration with Resolution Games.
-    tags: ["Unity", "VR", "Pico"]
     url: https://www.resolutiongames.com/cookout
     motif: "◈"
     background: "linear-gradient(140deg, #a84d38, #ef934f, #f8cf96)"
@@ -444,7 +433,6 @@ projects:
     role: Unity Developer · Gro Play
     body: >-
       At Gro Play, I worked on Grow Planet, an educational game designed for schools.
-    tags: ["Unity", "C#", "Education"]
     catalog: gro_play
     motif: "◉"
     background: "linear-gradient(140deg, #2b6b7e, #51c2ba, #d1df91)"
@@ -463,7 +451,6 @@ projects:
     body: >-
       I was Orro World’s main programmer and helped shape the concept as we tried different versions of the app.
       I worked closely with our 3D artist on how the gardens looked and moved, building animations and writing shaders.
-    tags: ["Unity", "C#", "Interactive 3D"]
     url: https://orroworld.com/
     motif: "◌"
     background: >-
@@ -484,7 +471,6 @@ projects:
     role: Unity Developer · Gro Play
     body: >-
       I worked on Grow Forest as part of Gro Play’s educational games team.
-    tags: ["Unity", "C#", "iOS", "Android"]
     catalog: gro_play
     motif: "△"
     background: "linear-gradient(140deg, #1e6536, #7ea948, #afd4a1)"
@@ -503,7 +489,6 @@ projects:
     body: >-
       At Gro Play, I worked on this Unity game about everyday maths. Children form numbers
       with sweets and compare quantities using measuring jugs.
-    tags: ["Unity", "C#", "Mobile"]
     catalog: gro_play
     motif: "123"
     landmark: { x: 116, y: 81, light: pink }
@@ -521,7 +506,6 @@ projects:
     body: >-
       I worked on this mobile adventure at Gro Play. It moves between Alfie’s craft table,
       where players assemble a flying machine, and the worlds they visit in it.
-    tags: ["Unity", "C#", "Mobile"]
     catalog: gro_play
     motif: "☼"
     landmark: { x: 111, y: 142 }
@@ -539,7 +523,6 @@ projects:
     body: >-
       I was part of the Gro Play team behind this garden game. Children paint petals for
       flowers in their meadow and learn how bees pollinate them.
-    tags: ["Unity", "C#", "Mobile"]
     catalog: gro_play
     motif: "✿"
     landmark: { x: 132, y: 25 }
