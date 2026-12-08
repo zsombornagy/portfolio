@@ -90,7 +90,7 @@ export default {
       const reply = typeof answer?.reply === 'string' && answer.reply.trim();
       const labels = Array.isArray(answer?.suggestions) ? answer.suggestions : [];
       const suggestions = [...new Set(labels.filter(label => typeof label === 'string')
-        .map(label => label.trim()).filter(label => label && label.length <= 100))].slice(0, 3);
+        .map(label => label.trim()).filter(label => label && label.length <= 100 && !/\bask me about\b/i.test(label)))].slice(0, 3);
       if (!validReply(reply)) return json(502, {}, headers);
       return json(200, { reply, suggestions }, headers);
     } catch {

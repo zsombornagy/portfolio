@@ -42,6 +42,10 @@
   font-size: 14px;
   color: var(--muted);
 }
+.conversation .visually-hidden {
+  -webkit-user-select: none;
+  user-select: none;
+}
 .visually-hidden {
   position: absolute;
   width: 1px;

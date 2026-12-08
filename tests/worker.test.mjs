@@ -81,6 +81,7 @@ test('keeps usable dialogue when the model varies its formatting', async () => {
   const suggestions = ['Which grog?', 'Where?', 'Again?'];
   for (const [output, expected] of [
     [reply, []],
+    [{ reply, suggestions: ["Ask me about Zsombor Nagy's career", 'Which grog?'] }, ['Which grog?']],
     ['```json\n' + JSON.stringify({ reply, suggestions }) + '\n```', suggestions],
   ]) {
     const env = createEnv({ AI: { run: async () => ({ response: output }) } });
