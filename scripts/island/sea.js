@@ -151,14 +151,22 @@ const shore = [
   [7, 48],
 ];
 
-function onLand(x, y) {
-  let inside = false;
+function shoreCrossings(y) {
+  const crossings = [];
   for (let i = 0, j = shore.length - 1; i < shore.length; j = i++) {
-    const [ax, ay] = shore[i],
-      [bx, by] = shore[j];
-    if (ay > y !== by > y && x < ((bx - ax) * (y - ay)) / (by - ay) + ax) inside = !inside;
+    const [ax, ay] = shore[j];
+    const [bx, by] = shore[i];
+    if (ay > y !== by > y) crossings.push(ax + ((y - ay) * (bx - ax)) / (by - ay));
   }
-  return inside;
+  return crossings.sort((a, b) => a - b);
+}
+
+function onLand(x, y) {
+  const crossings = shoreCrossings(y);
+  for (let i = 0; i < crossings.length; i += 2) {
+    if (x >= crossings[i] && x < crossings[i + 1]) return true;
+  }
+  return false;
 }
 
 const harbor = {
@@ -178,13 +186,7 @@ function createSeaNavigator() {
     water.fill(1, row * width + 8, (row + 1) * width - 8);
   }
   for (let y = 0; y < 181; y++) {
-    const crossings = [];
-    for (let i = 0, j = shore.length - 1; i < shore.length; j = i++) {
-      const [ax, ay] = shore[j];
-      const [bx, by] = shore[i];
-      if (ay > y !== by > y) crossings.push(ax + ((y - ay) * (bx - ax)) / (by - ay));
-    }
-    crossings.sort((a, b) => a - b);
+    const crossings = shoreCrossings(y);
     for (let i = 0; i < crossings.length; i += 2) {
       for (let dy = -2; dy <= 2; dy++) {
         const row = (y - top + dy) * width;
