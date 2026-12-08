@@ -261,10 +261,16 @@
         </a>
         <div class="issue-label">
           <span>issue #42</span>
-          <label class="ink-control" hidden>
-            Ink color
-            <input id="ink-color" type="color" value="#ef4388" />
-          </label>
+          <div class="ink-control" hidden>
+            <select id="ink-preset" aria-label="Ink preset">
+                            <option value="#ef4388">Press pink</option>
+                            <option value="#238e88">Ocean teal</option>
+                            <option value="#e49b27">Marigold</option>
+                            <option value="#9470cd">Iris violet</option>
+                            <option value="" disabled>Custom ink</option>
+            </select>
+            <input id="ink-color" type="color" value="#ef4388" aria-label="Ink color" />
+          </div>
         </div>
       </div>
     </header>

@@ -1,29 +1,25 @@
 (() => {
   const picker = document.querySelector('#ink-color');
-  const storageKey = 'portfolio-ink-color';
+  const menu = document.querySelector('#ink-preset');
+  const presets = Array.from(menu.options).filter(option => option.value);
+
   function applyColor() {
-    document.documentElement.classList.toggle('custom-ink', picker.value !== picker.defaultValue.toLowerCase());
-    document.documentElement.style.setProperty('--accent', picker.value);
+    const color = picker.value;
+    const match = presets.find(option => option.value.toLowerCase() === color);
+    menu.value = match ? match.value : '';
+    document.documentElement.classList.toggle('custom-ink', color !== picker.defaultValue.toLowerCase());
+    document.documentElement.style.setProperty('--accent', color);
   }
 
-  try {
-    const saved = localStorage.getItem(storageKey);
-    if (/^#[0-9a-f]{6}$/i.test(saved)) {
-      picker.value = saved;
-      applyColor();
-    }
-  } catch {
-    // File previews and private browsing can restrict storage.
+  if (presets.length) {
+    picker.value = presets[Math.floor(Math.random() * presets.length)].value;
   }
-
-  picker.addEventListener('input', applyColor);
-  picker.addEventListener('change', () => {
+  applyColor();
+  menu.addEventListener('change', () => {
+    picker.value = menu.value;
     applyColor();
-    try {
-      localStorage.setItem(storageKey, picker.value);
-    } catch {
-      // The selected ink still applies for this visit.
-    }
   });
+  picker.addEventListener('input', applyColor);
+  picker.addEventListener('change', applyColor);
   picker.parentElement.hidden = false;
 })();

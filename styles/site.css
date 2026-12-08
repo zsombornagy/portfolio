@@ -152,6 +152,14 @@ header::after {
   font-size: 11px;
   cursor: pointer;
 }
+.ink-control select {
+  height: 24px;
+  font: inherit;
+  color: var(--paper);
+  background: var(--ink);
+  border: 1px solid currentColor;
+  cursor: pointer;
+}
 .ink-control input {
   width: 28px;
   height: 24px;
