@@ -294,11 +294,3 @@ dialog.dragging #detail {
 .reset-cards[hidden] {
   display: none;
 }
-.card:hover .print,
-.card:focus-visible .print {
-  filter: none;
-}
-.card:hover .print::after,
-.card:focus-visible .print::after {
-  display: none;
-}
