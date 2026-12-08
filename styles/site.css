@@ -19,6 +19,7 @@
   --highlight: color-mix(in srgb, var(--accent) 62%, white);
   --display: 'Archivo Black', 'Arial Black', sans-serif;
   --type: 'Courier Prime', 'Courier New', monospace;
+  --ink-wear: url('../assets/images/magazine/ink-wear.webp');
   --grain: url('../assets/images/magazine/paper.webp');
 }
 * {
@@ -91,7 +92,7 @@ header::after {
   pointer-events: none;
 }
 header::before {
-  background: url('../assets/images/magazine/ink-wear.webp') 0 0 / 250px auto repeat;
+  background: var(--ink-wear) 0 0 / 250px auto repeat;
   z-index: 1;
 }
 header::after {
@@ -239,7 +240,18 @@ h2 {
   margin-block: 6px 14px;
 }
 .block h2 span {
+  position: relative;
+  isolation: isolate;
   box-shadow: inset 0 -0.105em var(--highlight);
+}
+.block h2 span::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 0.105em;
+  z-index: -1;
+  background: var(--ink-wear) center / 250px auto repeat;
+  pointer-events: none;
 }
 /* A swipe of highlighter marks the section a link has brought you to. */
 .block h2 span.arrived {
@@ -252,6 +264,9 @@ h2 {
   }
 }
 .ruled {
+  --rule-shape:
+    linear-gradient(to right, #000 0 calc(100% - 28px), transparent 0),
+    repeating-linear-gradient(to left, #000 0 6px, transparent 6px 10px);
   display: flex;
   align-items: baseline;
   gap: 0.22em;
@@ -261,9 +276,9 @@ h2 {
   flex: 1;
   height: 0.19em;
   transform: skew(-28deg);
-  background:
-    linear-gradient(to right, var(--accent) 0 calc(100% - 28px), transparent 0),
-    repeating-linear-gradient(to left, var(--accent) 0 6px, transparent 6px 10px);
+  background: var(--ink-wear) center / 250px auto repeat, var(--accent);
+  -webkit-mask: var(--rule-shape);
+  mask: var(--rule-shape);
 }
 /* Let the cards overlap the printed margins without widening the page on a phone. */
 main { overflow-x: clip; }
