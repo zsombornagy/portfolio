@@ -25,6 +25,16 @@ function setupPirateChat(copy, pirates) {
   const input = form.querySelector('input');
   const send = form.querySelector('[type="submit"]');
   const choices = form.querySelector('.chat-suggestions');
+  function pickStarters() {
+    const pool = copy.starters.slice();
+    const picked = [];
+    while (pool.length && picked.length < 3) {
+      const index = Math.floor(Math.random() * pool.length);
+      picked.push(pool.splice(index, 1)[0]);
+    }
+    return picked;
+  }
+
   function showChoices(labels) {
     choices.replaceChildren();
     for (const label of labels) {
@@ -136,7 +146,7 @@ function setupPirateChat(copy, pirates) {
     greeting = copy.greetings[Math.floor(Math.random() * copy.greetings.length)];
     line(pirate, greeting);
     choices.hidden = false;
-    showChoices(input.disabled ? [] : copy.starters);
+    showChoices(input.disabled ? [] : pickStarters());
     dialog.showModal();
     fitViewport();
     viewport?.addEventListener('resize', scheduleFit);
@@ -188,7 +198,7 @@ function setupPirateChat(copy, pirates) {
       const { reply } = result;
       if (typeof reply !== 'string' || !reply.trim()) throw new Error();
       if (!isCurrent()) return;
-      showChoices(result.suggestions ?? copy.starters);
+      showChoices(result.suggestions?.length === 3 ? result.suggestions : pickStarters());
       revealReply(reply);
       history.push({ question: message, reply });
       history = history.slice(-4);

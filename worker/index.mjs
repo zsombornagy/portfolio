@@ -77,7 +77,7 @@ export default {
       const suggestions = [...new Set(labels.filter(label => typeof label === 'string')
         .map(label => label.trim()).filter(label => label && label.length <= 100))].slice(0, 3);
       if (!validReply(reply)) return json(502, {}, headers);
-      return json(200, { reply, suggestions: suggestions.length === 3 ? suggestions : config.starters }, headers);
+      return json(200, { reply, suggestions: suggestions.length === 3 ? suggestions : config.starters.slice(0, 3) }, headers);
     } catch {
       return json(503, {}, headers);
     }

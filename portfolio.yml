@@ -221,6 +221,18 @@ pirate_chat:
     - Heard any island gossip?
     - Teach me a pirate insult.
     - Where can I find buried treasure?
+    - What's in the grog?
+    - Tell me about your first ship.
+    - Who taught you to sword fight?
+    - Is that a three-headed monkey?
+    - How do I become a pirate?
+    - Why carry a rubber chicken?
+    - Have you ever seen a ghost ship?
+    - What's your finest hour at sea?
+    - Who owes you the most money?
+    - How long can you hold your breath?
+    - Got anything worth trading?
+    - What's the worst job on a pirate ship?
   player: You
   input_label: Your reply
   send: Send
