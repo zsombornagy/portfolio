@@ -26,7 +26,7 @@ With Ruby and Node.js 22 or later installed, run this from the repository root:
 node --test
 ```
 
-The tests cover the pirate chat Worker’s request validation, usage limits, and visitor verification, and check that `index.html` matches its sources. They use local stand-ins for Cloudflare’s services and don’t run in a browser. [Tests](tests/)
+The tests cover the pirate chat Worker’s request validation, usage limits, and visitor verification. They check that sailing routes stay in the water, and verify that `index.html` matches its sources. They use local stand-ins for Cloudflare’s services and don’t run in a browser. [Tests](tests/)
 
 ## How it fits together
 
