@@ -9,8 +9,6 @@ site:
     a software developer based in Poland.
   brand: zsombor42.dev
   tint_label: Ink color
-  preset_label: Ink preset
-  custom_ink_label: Custom ink
   issue_label: "issue #42"
   home_label: "{brand} home"
 
@@ -206,12 +204,7 @@ contact:
 theme:
   paper: "#f8e7cb"
   ink: "#251e23"
-  accent: "#ef4388"
-  ink_presets:
-    - { name: Press pink, color: "#ef4388" }
-    - { name: Ocean teal, color: "#238e88" }
-    - { name: Marigold, color: "#e49b27" }
-    - { name: Iris violet, color: "#9470cd" }
+  accent: "#659bd4"  # Blue from the island monitor’s indicator glow.
   muted_text: "#504046"
 
 pirate_chat:

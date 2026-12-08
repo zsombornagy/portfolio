@@ -143,31 +143,6 @@ header::after {
   font-weight: bold;
   white-space: nowrap;
 }
-.ink-control:not([hidden]) {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 5px;
-  min-height: 24px;
-  font-size: 11px;
-  cursor: pointer;
-}
-.ink-control select {
-  height: 24px;
-  font: inherit;
-  color: var(--paper);
-  background: var(--ink);
-  border: 1px solid currentColor;
-  cursor: pointer;
-}
-.ink-control input {
-  width: 28px;
-  height: 24px;
-  padding: 1px;
-  border: 1px solid var(--paper);
-  background: var(--ink);
-  cursor: pointer;
-}
 .brand, .issue-label {
   position: relative;
   z-index: 2;
@@ -374,6 +349,23 @@ footer.block > div + div {
 }
 footer p {
   margin-bottom: 14px;
+}
+.ink-control:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  margin-top: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.ink-control input {
+  width: 36px;
+  height: 28px;
+  padding: 1px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  cursor: pointer;
 }
 .intro-links,
 .contact-links {

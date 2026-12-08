@@ -15,10 +15,10 @@
       :root {
         --paper: #f8e7cb;
         --ink: #251e23;
-        --accent: #ef4388;
+        --accent: #659bd4;
         --muted: #504046;
       }
-      .custom-ink .computer { filter: url(#computer-ink); }
+      .computer { filter: url(#computer-ink); }
     </style>
     <script type="application/json" id="portfolio-data">
 {
@@ -259,19 +259,7 @@
           <strong>zsombor42.dev</strong>
           <small>iOS &amp; Unity Developer</small>
         </a>
-        <div class="issue-label">
-          <span>issue #42</span>
-          <div class="ink-control" hidden>
-            <select id="ink-preset" aria-label="Ink preset">
-                            <option value="#ef4388">Press pink</option>
-                            <option value="#238e88">Ocean teal</option>
-                            <option value="#e49b27">Marigold</option>
-                            <option value="#9470cd">Iris violet</option>
-                            <option value="" disabled>Custom ink</option>
-            </select>
-            <input id="ink-color" type="color" value="#ef4388" aria-label="Ink color" />
-          </div>
-        </div>
+        <span class="issue-label">issue #42</span>
       </div>
     </header>
     <main>
@@ -734,6 +722,10 @@
             <a class="secondary" href="https://www.linkedin.com/in/zsombornagy/" target="_blank" rel="noopener">LinkedIn</a>
             <a class="secondary" href="https://github.com/zsombornagy" target="_blank" rel="noopener">GitHub</a>
           </div>
+          <label class="ink-control" hidden>
+            Ink color
+            <input id="ink-color" type="color" value="#659bd4" />
+          </label>
         </div>
       </footer>
     </main>
