@@ -23,7 +23,19 @@ function setupPirateChat(copy, pirates) {
   const log = dialog.querySelector('[role="log"]');
   const form = dialog.querySelector('form');
   const input = form.querySelector('input');
-  const send = form.querySelector('button');
+  const send = form.querySelector('[type="submit"]');
+  const choices = form.querySelector('.chat-suggestions');
+  function showChoices(labels) {
+    choices.replaceChildren();
+    for (const label of labels) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'secondary';
+      button.textContent = label;
+      button.addEventListener('click', () => submitMessage(label));
+      choices.append(button);
+    }
+  }
   const status = form.querySelector('[role="status"]');
   let history = [];
   let greeting;
@@ -123,6 +135,8 @@ function setupPirateChat(copy, pirates) {
     status.textContent = input.disabled ? copy.preview : '';
     greeting = copy.greetings[Math.floor(Math.random() * copy.greetings.length)];
     line(pirate, greeting);
+    choices.hidden = false;
+    showChoices(input.disabled ? [] : copy.starters);
     dialog.showModal();
     fitViewport();
     viewport?.addEventListener('resize', scheduleFit);
@@ -144,13 +158,16 @@ function setupPirateChat(copy, pirates) {
     layoutFrame = 0;
     stopConversation();
   });
-  form.addEventListener('submit', async (event) => {
+  form.addEventListener('submit', (event) => {
     event.preventDefault();
-    const message = input.value.trim();
+    submitMessage(input.value.trim());
+  });
+  async function submitMessage(message) {
     if (!message || pending || input.disabled) return;
     finishReveal?.();
     const controller = new AbortController();
     pending = controller;
+    choices.hidden = true;
     const isCurrent = () => pending === controller && dialog.open;
     const row = line(copy.player, message);
     input.value = '';
@@ -171,6 +188,7 @@ function setupPirateChat(copy, pirates) {
       const { reply } = result;
       if (typeof reply !== 'string' || !reply.trim()) throw new Error();
       if (!isCurrent()) return;
+      showChoices(result.suggestions ?? copy.starters);
       revealReply(reply);
       history.push({ question: message, reply });
       history = history.slice(-4);
@@ -185,10 +203,11 @@ function setupPirateChat(copy, pirates) {
     } finally {
       if (pending === controller) {
         pending = null;
+        choices.hidden = false;
         input.readOnly = false;
         send.disabled = false;
       }
     }
-  });
+  }
   return { open, dialog };
 }

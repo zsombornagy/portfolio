@@ -64,9 +64,20 @@ export default {
       if (!reservation.ok) return json(503, {}, headers);
       const messages = conversationMessages(body, config);
       const result = await env.AI.run(config.model, { messages, max_tokens: config.max_tokens });
-      const reply = result?.response?.trim();
+      let answer = result?.response;
+      if (typeof answer === 'string') {
+        try {
+          answer = JSON.parse(answer);
+        } catch {
+          return json(502, {}, headers);
+        }
+      }
+      const reply = typeof answer?.reply === 'string' && answer.reply.trim();
+      const labels = Array.isArray(answer?.suggestions) ? answer.suggestions : [];
+      const suggestions = [...new Set(labels.filter(label => typeof label === 'string')
+        .map(label => label.trim()).filter(label => label && label.length <= 100))].slice(0, 3);
       if (!validReply(reply)) return json(502, {}, headers);
-      return json(200, { reply }, headers);
+      return json(200, { reply, suggestions: suggestions.length === 3 ? suggestions : config.starters }, headers);
     } catch {
       return json(503, {}, headers);
     }

@@ -10,7 +10,7 @@ def pirate_worker_config(content, projects, experiments)
     projects: projects.map { |project| project.slice(*project_fields) },
     ai_experiments: experiments.map { |project| project.slice(*project_fields) }
   }
-  chat.slice('model', 'instructions', 'greetings', 'max_tokens', 'daily_calls').merge(
+  chat.slice('starters', 'model', 'instructions', 'greetings', 'max_tokens', 'daily_calls').merge(
     'instructions' => chat.fetch('instructions') + "\n\nPortfolio facts:\n" + JSON.generate(facts),
     'pirates' => content.fetch('island').fetch('pirates').map { |pirate| pirate.fetch('name') }
   )

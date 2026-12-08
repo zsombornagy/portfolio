@@ -216,6 +216,11 @@ pirate_chat:
     - "What ya be wantin' ya scurvy lubber?"
     - "Stoppin' a pirate can be dangerous to yer health."
     - "Aye! This better be importan'."
+  suggestions_label: Suggested replies
+  starters:
+    - Heard any island gossip?
+    - Teach me a pirate insult.
+    - Which game did Zsombor work on?
   player: You
   input_label: Your reply
   send: Send
@@ -228,7 +233,7 @@ pirate_chat:
   verification_failed: Couldn't verify your visit. Try sending your message again.
   preview: Live replies are available on the Worker-hosted site.
   model: "@cf/meta/llama-3.1-8b-instruct-fast"
-  max_tokens: 96
+  max_tokens: 240
   daily_calls: 1000  # Shared by all pirate conversations. Resets at midnight UTC.
   instructions: |
     You are a wandering pirate on Mêlée Island in The Secret of Monkey Island (1990).
@@ -252,6 +257,9 @@ pirate_chat:
     - Someone at the SCUMM Bar is unusually enthusiastic about LOOM.
     - The three pirate trials are sword fighting, thievery and treasure hunting.
 
+    Return one JSON object with "reply" (the pirate's spoken answer) and "suggestions"
+    (three distinct things the player could say next, each under eight words).
+    Tie the choices to the reply. The following voice and length rules apply to the spoken answer.
     Stay in character.
     For ordinary pirate banter, reply in 6–14 words.
     For portfolio questions, reply in 15–30 words.

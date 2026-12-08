@@ -163,6 +163,11 @@
     ]
   },
   "chat": {
+    "starters": [
+      "Heard any island gossip?",
+      "Teach me a pirate insult.",
+      "Which game did Zsombor work on?"
+    ],
     "greetings": [
       "Move outta the way, or I cuts my way through!",
       "Get lost, ya beggin' skulk, before I cuts ya to pieces.",
@@ -748,6 +753,7 @@
       <button type="button" class="close" autofocus aria-label="Leave conversation">×</button>
       <div class="conversation" role="log" aria-labelledby="pirate-name"></div>
       <form>
+        <div class="chat-suggestions" role="group" aria-label="Suggested replies"></div>
         <label for="pirate-message">Your reply</label>
         <div class="reply">
           <input id="pirate-message" type="text" maxlength="400" required autocomplete="off" />
