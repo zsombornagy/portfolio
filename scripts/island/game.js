@@ -2,9 +2,9 @@ function startIsland(projects, dialog, island, pirateChat) {
   const map = document.querySelector('#map');
   const canvas = map.querySelector('canvas');
   const returnButton = map.querySelector('.return-to-island');
-  let preview = null;
-  function leaveProject() {
-    preview = null;
+  let drawProjectPreview = null;
+  function closeProjectPreview() {
+    drawProjectPreview = null;
     returnButton.hidden = true;
     canvas.setAttribute('aria-label', island.description);
   }
@@ -14,14 +14,14 @@ function startIsland(projects, dialog, island, pirateChat) {
   const screen = createCrtScreen(canvas, view, island.crt_curvature ?? 0.04);
   let zoomProgress = 0;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const stops = projects.map((project) => project.landmark);
+  const landmarks = projects.map((project) => project.landmark);
   const player = { x: 50, y: 82, facing: 1, steps: 0 };
-  let destination = -1,
+  let destinationProjectIndex = -1,
     route = [],
     clock = 30;
 
-  const { doors, nearest, pathBetween } = createRoadNetwork(stops);
-  const landing = nearest(harbor.landing.x, harbor.landing.y);
+  const { landmarkEntrances, nearestRoadNode, findRoadPath } = createRoadNetwork(landmarks);
+  const landing = nearestRoadNode(harbor.landing.x, harbor.landing.y);
   const ship = { ...harbor.berth, facing: 1, steps: 0 };
   let findSeaRoute;
   let meetingPirate = null;
@@ -51,15 +51,15 @@ function startIsland(projects, dialog, island, pirateChat) {
   }
   applyZoom();
   const draw = createIslandRenderer(screen.ctx, projects, reduced, island.terrain);
-  function travel(end, project = -1) {
-    if (!end) return;
-    const start = route[0]?.links ? route[0] : nearest(player.x, player.y);
-    route = pathBetween(start, end);
+  function walkToRoadNode(endNode, projectIndex = -1) {
+    if (!endNode) return;
+    const start = route[0]?.links ? route[0] : nearestRoadNode(player.x, player.y);
+    route = findRoadPath(start, endNode);
     mode = 'walking';
-    destination = project;
+    destinationProjectIndex = projectIndex;
   }
   function boardShip() {
-    travel(landing);
+    walkToRoadNode(landing);
     route.push({
       x: harbor.berth.x + harbor.deckOffset.x,
       y: harbor.berth.y + harbor.deckOffset.y,
@@ -68,7 +68,7 @@ function startIsland(projects, dialog, island, pirateChat) {
   }
 
   function walkToPirate() {
-    travel(nearest(meetingPirate.x, meetingPirate.y));
+    walkToRoadNode(nearestRoadNode(meetingPirate.x, meetingPirate.y));
     // A roaming pirate can stop between two road nodes.
     route.push({ x: meetingPirate.x, y: meetingPirate.y });
   }
@@ -113,15 +113,15 @@ function startIsland(projects, dialog, island, pirateChat) {
       }
     }
   }
-  const startingPorts = [];
-  const pirates = (doors.length ? island.pirates : []).map(({ name, band }, i) => {
-    if (!startingPorts.length) startingPorts.push(...doors.keys());
-    const [port] = startingPorts.splice(Math.floor(Math.random() * startingPorts.length), 1);
+  const availableStartingIndices = [];
+  const pirates = (landmarkEntrances.length ? island.pirates : []).map(({ name, band }, i) => {
+    if (!availableStartingIndices.length) availableStartingIndices.push(...landmarkEntrances.keys());
+    const [landmarkIndex] = availableStartingIndices.splice(Math.floor(Math.random() * availableStartingIndices.length), 1);
     return {
       name,
-      x: doors[port].x,
-      y: doors[port].y,
-      port,
+      x: landmarkEntrances[landmarkIndex].x,
+      y: landmarkEntrances[landmarkIndex].y,
+      landmarkIndex,
       band,
       path: [],
       wait: Math.random() + i * 0.5,
@@ -136,10 +136,10 @@ function startIsland(projects, dialog, island, pirateChat) {
       if (!pirate.path.length) {
         pirate.wait -= dt;
         if (pirate.wait > 0) continue;
-        const next =
-          (pirate.port + 1 + Math.floor(Math.random() * (doors.length - 1))) % doors.length;
-        pirate.path = pathBetween(doors[pirate.port], doors[next]);
-        pirate.port = next;
+        const nextLandmarkIndex =
+          (pirate.landmarkIndex + 1 + Math.floor(Math.random() * (landmarkEntrances.length - 1))) % landmarkEntrances.length;
+        pirate.path = findRoadPath(landmarkEntrances[pirate.landmarkIndex], landmarkEntrances[nextLandmarkIndex]);
+        pirate.landmarkIndex = nextLandmarkIndex;
         pirate.wait = 1.5 + Math.random() * 5;
       }
       advance(pirate, pirate.path, dt * pirate.speed);
@@ -165,22 +165,23 @@ function startIsland(projects, dialog, island, pirateChat) {
       const arrived = meetingPirate;
       meetingPirate = null;
       pirateChat.open(arrived.name);
-    } else if (!route.length && destination >= 0) {
-      const arrived = destination;
-      destination = -1;
-      preview = createIslandProjectPreview(projects[arrived], screen.ctx, view, canvas);
+    } else if (!route.length && destinationProjectIndex >= 0) {
+      const arrived = destinationProjectIndex;
+      destinationProjectIndex = -1;
+      drawProjectPreview = createIslandProjectPreview(projects[arrived], screen.ctx, view, canvas);
       returnButton.hidden = false;
     }
   }
-  function landmarkAt(x, y) {
-    return stops.findIndex((h) => Math.abs(h.x - x) <= 9 && y >= h.y - 15 && y <= h.y + 4);
+  function landmarkIndexAt(x, y) {
+    return landmarks.findIndex(landmark =>
+      Math.abs(landmark.x - x) <= 9 && y >= landmark.y - 15 && y <= landmark.y + 4);
   }
   function targetAt(x, y) {
     const dock = Math.abs(x - harbor.landing.x) <= 9 && Math.abs(y - harbor.landing.y) <= 5;
     const overShip = Math.abs(x - ship.x) <= 9 && y >= ship.y - 11 && y <= ship.y + 2;
     if (overShip) return 'ship';
     if (dock) return 'dock';
-    return aboard() ? -1 : landmarkAt(x, y);
+    return aboard() ? -1 : landmarkIndexAt(x, y);
   }
   function pirateAt(x, y) {
     return pirates.findLast((p) => Math.abs(p.x - x) <= 2 && y >= p.y - 5 && y <= p.y + 1);
@@ -193,14 +194,14 @@ function startIsland(projects, dialog, island, pirateChat) {
     if (target === 'dock') return island.dock_label;
     if (target >= 0) return projects[target].name;
     if (!aboard()) {
-      const road = nearest(x, y);
+      const road = nearestRoadNode(x, y);
       if (road.links.size > 2 && Math.hypot(road.x - x, road.y - y) <= 3) return island.fork_label;
     }
     return '';
   });
   map.onclick = (e) => {
-    if (preview) {
-      leaveProject();
+    if (drawProjectPreview) {
+      closeProjectPreview();
       return;
     }
     const point = screen.mapPoint(e);
@@ -212,15 +213,15 @@ function startIsland(projects, dialog, island, pirateChat) {
       else walkToPirate();
       return;
     }
-    const index = targetAt(x, y);
-    if (index === 'dock' || (index === 'ship' && (!aboard() || moored()))) {
+    const target = targetAt(x, y);
+    if (target === 'dock' || (target === 'ship' && (!aboard() || moored()))) {
       usePort();
     } else if (aboard()) {
       sailTo({ x, y });
-    } else if (index >= 0) {
-      travel(doors[index], index);
+    } else if (target >= 0) {
+      walkToRoadNode(landmarkEntrances[target], target);
     } else {
-      travel(nearest(x, y));
+      walkToRoadNode(nearestRoadNode(x, y));
     }
   };
   // A conversation started from the page button supersedes a pending map encounter.
@@ -255,7 +256,7 @@ function startIsland(projects, dialog, island, pirateChat) {
     const dt = Math.min(0.035, elapsedMs / 1000);
     previous = now;
     const inDialog = dialog.open || pirateChat.dialog.open;
-    if (!inDialog && !preview) {
+    if (!inDialog && !drawProjectPreview) {
       if (!reduced.matches) roam(dt);
       move(dt);
     }
@@ -263,9 +264,9 @@ function startIsland(projects, dialog, island, pirateChat) {
     if (!reduced.matches) {
       clock += dt;
     }
-    if (preview && !preview()) leaveProject();
-    if (!preview) draw(player, pirates, clock, ship, aboard());
-    pointer.draw(clock, inDialog || !!preview);
+    if (drawProjectPreview && !drawProjectPreview()) closeProjectPreview();
+    if (!drawProjectPreview) draw(player, pirates, clock, ship, aboard());
+    pointer.draw(clock, inDialog || !!drawProjectPreview);
     screen.present(scanlines);
     frame = requestAnimationFrame(tick);
   }

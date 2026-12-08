@@ -1,4 +1,4 @@
-function createRoadNetwork(stops) {
+function createRoadNetwork(landmarks) {
   const roads = [
     [
       [62, 111],
@@ -84,7 +84,7 @@ function createRoadNetwork(stops) {
       }
     }
   }
-  function nearest(x, y) {
+  function nearestRoadNode(x, y) {
     let best = null,
       distance = Infinity;
     for (const n of nodes.values()) {
@@ -96,8 +96,8 @@ function createRoadNetwork(stops) {
     }
     return best;
   }
-  const doors = stops.map(({ x, y }) => nearest(x, y + 3));
-  function pathBetween(start, end) {
+  const landmarkEntrances = landmarks.map(({ x, y }) => nearestRoadNode(x, y + 3));
+  function findRoadPath(start, end) {
     const queue = [start],
       parents = new Map([[start, null]]);
     for (let i = 0; i < queue.length && !parents.has(end); i++) {
@@ -113,5 +113,5 @@ function createRoadNetwork(stops) {
     return path.reverse();
   }
 
-  return { doors, nearest, pathBetween };
+  return { landmarkEntrances, nearestRoadNode, findRoadPath };
 }
