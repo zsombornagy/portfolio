@@ -205,14 +205,8 @@ dialog.dragging #detail {
   margin: 0;
   font-size: clamp(28px, 5vw, 34px);
 }
-.detailbody p.project-role {
-  margin: 0 0 12px;
-}
 .detailbody .project-description {
   margin: 12px 0 0;
-}
-.project-role {
-  color: var(--muted);
 }
 .project-links {
   display: flex;
