@@ -35,7 +35,6 @@
     <script defer src="scripts/island/pointer.js"></script>
     <script defer src="scripts/island/project-preview.js"></script>
     <script defer src="scripts/island/game.js"></script>
-    <script defer src="scripts/name-scratches.js"></script>
     <script defer src="scripts/section-links.js"></script>
     <script defer src="scripts/ink-color.js"></script>
     <script defer src="scripts/main.js"></script>
@@ -99,7 +98,7 @@
       <section class="hero">
         <div class="wrap stage">
           <div class="intro">
-            <h1><span class="printed-name"><%= h hero.fetch('first_name') %></span><br /><em class="printed-name"><%= h hero.fetch('last_name') %></em></h1>
+            <h1><%= h hero.fetch('first_name') %><br /><em><%= h hero.fetch('last_name') %></em></h1>
             <p><%= h hero.fetch('introduction') %></p>
             <div class="intro-links">
               <a class="primary" href="#work"><%= h hero.fetch('work_link') %></a>
