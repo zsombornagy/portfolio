@@ -204,6 +204,7 @@
     <script defer src="scripts/island/game.js"></script>
     <script defer src="scripts/name-scratches.js"></script>
     <script defer src="scripts/section-links.js"></script>
+    <script defer src="scripts/ink-color.js"></script>
     <script defer src="scripts/main.js"></script>
   </head>
   <body>
@@ -250,7 +251,13 @@
           <strong>zsombor42.dev</strong>
           <small>iOS &amp; Unity Developer</small>
         </a>
-        <span class="issue-label">issue #42</span>
+        <div class="issue-label">
+          <span>issue #42</span>
+          <label class="ink-control" hidden>
+            Ink color
+            <input id="ink-color" type="color" value="#ef4388" />
+          </label>
+        </div>
       </div>
     </header>
     <main>
