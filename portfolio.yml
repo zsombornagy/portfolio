@@ -220,7 +220,7 @@ pirate_chat:
   starters:
     - Heard any island gossip?
     - Teach me a pirate insult.
-    - Which game did Zsombor work on?
+    - Where can I find buried treasure?
   player: You
   input_label: Your reply
   send: Send
