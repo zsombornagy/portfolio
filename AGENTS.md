@@ -1,6 +1,6 @@
 # AGENTS.md
 
-See README.md for the architecture, local preview and deployment.
+The Ruby build is in `scripts/build.rb`. Cloudflare deployment and Worker bindings are configured in `wrangler.toml`.
 
 ## Editing
 - `index.html` is generated. Edit `portfolio.yml` or `templates/index.html.erb`,
