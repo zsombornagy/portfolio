@@ -187,7 +187,7 @@ h1 em {
 }
 
 .intro p {
-  max-width: 33ch;
+  text-wrap: balance;
   font-size: clamp(16px, 1.45vw, 21px);
   margin-bottom: 20px;
 }
@@ -486,9 +486,6 @@ dialog.closing::backdrop {
     font-size: clamp(51px, 11.7vw, 75px);
   }
 
-  .intro p {
-    max-width: 38ch;
-  }
   .facts {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
