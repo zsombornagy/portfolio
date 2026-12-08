@@ -59,7 +59,7 @@ template = File.read(File.join(root, 'templates/index.html.erb'), encoding: 'UTF
 page = ERB.new(template, trim_mode: '-').result(binding)
 output = root
 if ARGV == ['--dist']
-  config = pirate_worker_config(content, projects, experiments)
+  config = pirate_worker_config(content)
   output = prepare_distribution(root, config)
 end
 # A failed rebuild leaves the previously published page intact.
