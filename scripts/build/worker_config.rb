@@ -1,7 +1,7 @@
 # Wrangler bundles this configuration with the Worker, outside the public asset directory.
 def pirate_worker_config(content, projects, experiments)
   chat = content.fetch('pirate_chat')
-  project_fields = %w[name short role body url]
+  project_fields = %w[name short body url]
   facts = {
     developer: content.fetch('hero').slice('first_name', 'last_name', 'role', 'introduction', 'facts', 'location'),
     experience: content.fetch('experience').fetch('jobs'),

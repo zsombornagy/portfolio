@@ -15,7 +15,7 @@ end
 
 def resolve_projects(entries, catalogs, section)
   entries.map.with_index(1) do |project, index|
-    project.fetch_values('name', 'short', 'role', 'body', 'images')
+    project.fetch_values('name', 'short', 'body', 'images')
     project.fetch('images').each do |image|
       image.fetch_values('src', 'alt')
     end

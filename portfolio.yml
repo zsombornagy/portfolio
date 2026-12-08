@@ -36,7 +36,6 @@ ai_experiments:
   projects:
     - name: zsombor42.dev
       short: A computer magazine you can play with, built with OpenAI Codex.
-      role: Design and development with OpenAI Codex
       body: >-
         I wanted my portfolio to feel like an old computer magazine. I brought the print
         references and worked with Codex to turn them into a site you can pull apart.
@@ -53,7 +52,6 @@ ai_experiments:
           alt: Selected work presented as paper cards with pink and black halftone screenshots.
     - name: Emberwick
       short: Explore an island in pixel art or low-poly 3D and recover three embers to rekindle the Great Lantern.
-      role: Game direction and playtesting with Claude Code
       body: >-
         I directed Emberwick one playtest at a time. Claude Code wrote the Swift code,
         drew the pixel art and low-poly 3D in code, and composed the music. I played each
@@ -74,7 +72,6 @@ ai_experiments:
           alt: The Hollow King gathers a ring of purple projectiles beside the village lantern, in pixel art.
     - name: Hearthline
       short: Draw rooms, furnish up to four storeys, shape the garden, then walk through the house.
-      role: Product direction and testing with an AI coding assistant
       body: >-
         Hearthline is a house builder and interior designer that runs in the browser. Walls
         snap together and rooms are detected as you draw. You can add doors, windows, stairs
@@ -94,7 +91,6 @@ ai_experiments:
           alt: A first-person view of an upstairs room with a wardrobe, a desk and a staircase railing.
     - name: Pirate Ship Maker
       short: Design a pirate ship in your browser and download a model you can 3D print.
-      role: Direction and testing with Claude Code
       body: >-
         I set the direction and Claude Code did most of the implementation. Every part of
         the ship is generated from parameters, from the hull and sails to the cannons and
@@ -114,7 +110,6 @@ ai_experiments:
           alt: A dark ghost ship with ragged pale-green sails and a serpent figurehead.
     - name: Escape from Barnacle Bay
       short: Help a stranded ship’s cook get off the island in a short pixel-art pirate adventure.
-      role: Direction and playtesting with Claude Code
       body: >-
         Fennimore Pike wakes from a nap in a flour barrel to find his crew has sailed off
         with his secret chowder recipe. The game started as an AI-generated single HTML file.
@@ -134,7 +129,6 @@ ai_experiments:
           alt: An old hermit beside a Keep Out sign in front of a thatched hut in the jungle at night.
     - name: Autumn Wanderer
       short: Walk through an autumn valley built entirely in code, with no engine and no asset files.
-      role: Direction and testing with Claude Code
       body: >-
         A real-time tech demo with the look of a big-budget game. Swift drives Metal directly,
         and every mesh, texture, tree and animation is generated at launch. The day and night
@@ -154,7 +148,6 @@ ai_experiments:
           alt: Lightning strikes over a lake and a red torii gate in a rainstorm.
     - name: Pixel Pitch
       short: A retro top-down football game for up to four players on one screen.
-      role: Direction and playtesting with Claude Code
       body: >-
         An eleven-a-side arcade football game with aftertouch, CPU teammates and a full
         match flow. Up to four people can play with any mix of keyboard and gamepads.
@@ -174,7 +167,6 @@ ai_experiments:
           alt: A large GOAL! banner over the pitch with confetti after Dynamo Volta score.
     - name: Last Call
       short: A rain-soaked alley at night, a ringing payphone, and a short real-time rendering demo.
-      role: Direction with Claude Code
       body: >-
         I set the direction, and Claude Code wrote the code, shaders and audio synthesis,
         and assembled the scene from CC0 scanned assets. Windows trace fake rooms behind
@@ -373,7 +365,6 @@ catalogs:
 projects:
   - name: Art Logo Maker
     short: Create logos, flyers, and social posts from customizable templates on iPhone and iPad.
-    role: Senior iOS Developer · Logofly · 2014–present
     body: >-
       I built the iOS app from scratch and remain its main developer. I develop the editing tools,
       look after how designs are saved and synced across devices, and ship updates to the App Store.
@@ -391,7 +382,6 @@ projects:
 
   - name: JerryMaya Detective Agency
     short: Explore Valleby as a pair of young detectives in a 2D puzzle-platformer for kids.
-    role: Unity Developer · Gro Play
     body: >-
       I was a Unity developer on Gro Play’s iOS and Android adaptation of LasseMajas Detektivbyrå,
       the Swedish children’s book series by Martin Widmark and Helena Willis.
@@ -413,7 +403,6 @@ projects:
 
   - name: Cook-Out
     short: Bringing a VR cooking game to Pico.
-    role: Unity Developer · Gro Play / Resolution Games
     body: >-
       I helped port Cook-Out to Pico through Gro Play’s collaboration with Resolution Games.
     url: https://www.resolutiongames.com/cookout
@@ -430,7 +419,6 @@ projects:
 
   - name: Grow Planet
     short: Explore a village, build with blocks, and program a garden robot.
-    role: Unity Developer · Gro Play
     body: >-
       At Gro Play, I worked on Grow Planet, an educational game designed for schools.
     catalog: gro_play
@@ -447,7 +435,6 @@ projects:
 
   - name: Orro World
     short: A meditation app with 3D sound gardens, built in Unity.
-    role: Main programmer · Orro World · 2018–2024
     body: >-
       I was Orro World’s main programmer and helped shape the concept as we tried different versions of the app.
       I worked closely with our 3D artist on how the gardens looked and moved, building animations and writing shaders.
@@ -468,7 +455,6 @@ projects:
 
   - name: Grow Forest
     short: Plant trees and follow the wood from the forest to the workshop.
-    role: Unity Developer · Gro Play
     body: >-
       I worked on Grow Forest as part of Gro Play’s educational games team.
     catalog: gro_play
@@ -485,7 +471,6 @@ projects:
 
   - name: Play 123, Alfie Atkins
     short: Practice counting and measuring in Alfie’s kitchen.
-    role: Unity Developer · Gro Play
     body: >-
       At Gro Play, I worked on this Unity game about everyday maths. Children form numbers
       with sweets and compare quantities using measuring jugs.
@@ -502,7 +487,6 @@ projects:
 
   - name: Find Adventure! Alfie Atkins
     short: Build a vehicle with Alfie and fly it to other worlds.
-    role: Unity Developer · Gro Play
     body: >-
       I worked on this mobile adventure at Gro Play. It moves between Alfie’s craft table,
       where players assemble a flying machine, and the worlds they visit in it.
@@ -519,7 +503,6 @@ projects:
 
   - name: Grow Flowers & Bees
     short: Design colorful flowers and watch bees visit them.
-    role: Unity Developer · Gro Play
     body: >-
       I was part of the Gro Play team behind this garden game. Children paint petals for
       flowers in their meadow and learn how bees pollinate them.
