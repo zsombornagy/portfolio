@@ -30,6 +30,7 @@ function createProjectGallery(project, gallery) {
   next.className = 'next-screenshot';
   next.type = 'button';
   next.textContent = gallery.next_label;
+  next.setAttribute('aria-label', gallery.next_accessible_label);
   next.hidden = true;
   next.addEventListener('click', advance);
   element.append(next);

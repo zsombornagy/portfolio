@@ -269,7 +269,8 @@ theme:
   muted_text: "#504046"
 
 gallery:
-  next_label: Next screenshot
+  next_label: Next
+  next_accessible_label: Next screenshot
   fade_ms: 700
 
 pirate_chat:
