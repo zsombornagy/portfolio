@@ -76,7 +76,7 @@ button {
   margin-inline: auto;
 }
 
-/* The three bars fill the space between the nameplate and the issue date. */
+/* The three bars fill the space between the nameplate and the issue number. */
 header {
   position: relative;
   margin: clamp(5px, 0.65vw, 11px);
@@ -137,14 +137,12 @@ header::after {
     var(--accent) 70%
   );
 }
-.header-contact {
+.issue-label {
   order: 2;
-  text-underline-offset: 0.2em;
   font-weight: bold;
   white-space: nowrap;
-  text-transform: uppercase;
 }
-.brand, .header-contact {
+.brand, .issue-label {
   position: relative;
   z-index: 2;
 }
@@ -438,7 +436,7 @@ dialog.closing::backdrop {
     width: 94%;
     gap: 12px;
   }
-  .header-contact {
+  .issue-label {
     font-size: 14px;
   }
   .stage {
@@ -461,7 +459,7 @@ dialog.closing::backdrop {
   .brand small {
     font-size: 8px;
   }
-  .header-contact {
+  .issue-label {
     font-size: 13px;
   }
   .top::after {
