@@ -168,6 +168,9 @@ h1 {
 @supports ((background-clip: text) or (-webkit-background-clip: text)) {
   @media screen and (forced-colors: none) {
     h1 span {
+      /* Allow the italic overhang and descenders to extend past the text box. */
+      padding: 0.2em;
+      margin: 0 -0.2em;
       background: linear-gradient(#251e2359, #251e2359), var(--ink-wear) center / 250px auto, var(--ink);
       -webkit-background-clip: text;
       background-clip: text;
