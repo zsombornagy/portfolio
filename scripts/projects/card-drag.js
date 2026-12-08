@@ -3,11 +3,11 @@ function setupCardDragging(board) {
   const positions = new Map([...board.querySelectorAll('.card')].map(card => [card, { x: 0, y: 0, angle: 0 }]));
   const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
   let gesture = null;
-  let suppressClick = null;
+  let cardToSuppressClick = null;
   let layer = 0;
 
   const reset = document.querySelector('.reset-cards');
-  let lastMoved;
+  let lastMovedCard;
   reset.addEventListener('click', () => {
     finish(true);
     positions.clear();
@@ -20,9 +20,9 @@ function setupCardDragging(board) {
       positions.set(card, { x: 0, y: 0, angle: 0 });
     }
     layer = 0;
-    suppressClick = null;
+    cardToSuppressClick = null;
     reset.hidden = true;
-    lastMoved?.focus({ preventScroll: true });
+    lastMovedCard?.focus({ preventScroll: true });
   });
 
   let frame = 0;
@@ -56,22 +56,22 @@ function setupCardDragging(board) {
     };
   }
 
-  function start(target, x, y, id) {
-    suppressClick = null;
+  function start(target, anchorPageX, anchorPageY, id) {
+    cardToSuppressClick = null;
     const card = target.closest('.card');
     if (!card || gesture) return;
     const piece = target.closest('.card-piece') || card.querySelector('.card-photo');
     const element = card.hasAttribute('data-torn') ? piece : card;
-    gesture = { card, piece, element, x, y, id, started: performance.now(), slots: null };
+    gesture = { card, piece, element, anchorPageX, anchorPageY, id, started: performance.now(), slots: null };
   }
 
   function pickUp(element) {
     const slot = gesture.slots.find(slot => slot.element === element);
     // Keep the grabbed point under the pointer as the surface turns about its center.
-    gesture.gripX = gesture.lastX - slot.left - slot.x - slot.width / 2;
-    gesture.gripY = gesture.lastY - slot.top - slot.y - slot.height / 2;
-    gesture.x = gesture.lastX;
-    gesture.y = gesture.lastY;
+    gesture.gripX = gesture.lastPageX - slot.left - slot.x - slot.width / 2;
+    gesture.gripY = gesture.lastPageY - slot.top - slot.y - slot.height / 2;
+    gesture.anchorPageX = gesture.lastPageX;
+    gesture.anchorPageY = gesture.lastPageY;
     gesture.element = element;
     gesture.slot = slot;
     element.style.setProperty('--card-layer', ++layer);
@@ -105,19 +105,19 @@ function setupCardDragging(board) {
   function move(clientX, clientY) {
     if (!gesture) return;
     if (!gesture.slots) {
-      const dx = clientX + window.scrollX - gesture.x;
-      const dy = clientY + window.scrollY - gesture.y;
+      const dx = clientX + window.scrollX - gesture.anchorPageX;
+      const dy = clientY + window.scrollY - gesture.anchorPageY;
       if (Math.hypot(dx, dy) < 6) return;
       const bounds = pageBounds();
-      gesture.lastX = gesture.x;
-      gesture.lastY = gesture.y;
+      gesture.lastPageX = gesture.anchorPageX;
+      gesture.lastPageY = gesture.anchorPageY;
       gesture.slots = Array.from(positions.keys(), element => slotFor(element, bounds));
       if (gesture.element === gesture.card && Math.random() < .2) {
         gesture.halves = Array.from(gesture.card.querySelectorAll('.card-piece'), piece => slotFor(piece, bounds));
       }
       pickUp(gesture.element);
       board.classList.add('is-dragging');
-      lastMoved = gesture.card;
+      lastMovedCard = gesture.card;
       reset.hidden = false;
     }
     gesture.clientX = clientX;
@@ -144,14 +144,14 @@ function setupCardDragging(board) {
     if (now !== undefined) scrollAtEdge(now);
     const x = gesture.clientX + window.scrollX;
     const y = gesture.clientY + window.scrollY;
-    if (x === gesture.lastX && y === gesture.lastY) return;
-    if (gesture.halves && Math.hypot(x - gesture.x, y - gesture.y) >= Math.min(110, gesture.slot.width * .3)) {
+    if (x === gesture.lastPageX && y === gesture.lastPageY) return;
+    if (gesture.halves && Math.hypot(x - gesture.anchorPageX, y - gesture.anchorPageY) >= Math.min(110, gesture.slot.width * .3)) {
       tear();
       gesture.halves = null;
     }
     const { slot, gripX, gripY } = gesture;
-    const dx = x - gesture.x;
-    const dy = y - gesture.y;
+    const dx = x - gesture.anchorPageX;
+    const dy = y - gesture.anchorPageY;
     const torque = 2 * (dy * gripX / slot.width - dx * gripY / slot.height);
     const angle = clamp(slot.angle + torque * .08, -7, 7);
     const turn = (angle - slot.angle) * Math.PI / 180;
@@ -160,8 +160,8 @@ function setupCardDragging(board) {
     const last = positions.get(slot.element);
     const stepX = tx - last.x, stepY = ty - last.y;
     place(slot.element, tx, ty, angle);
-    gesture.lastX = x;
-    gesture.lastY = y;
+    gesture.lastPageX = x;
+    gesture.lastPageY = y;
 
     // Push only on contact and in the direction of travel. Leaving a neighbor never pulls it back.
     for (const other of gesture.slots) {
@@ -193,7 +193,7 @@ function setupCardDragging(board) {
     if (gesture?.slots) {
       gesture.element.classList.remove('dragging');
       board.classList.remove('is-dragging');
-      suppressClick = gesture.card;
+      cardToSuppressClick = gesture.card;
     }
     gesture = null;
   }
@@ -227,8 +227,8 @@ function setupCardDragging(board) {
     if (gesture?.id !== 'touch') return;
     if (!event.cancelable || event.touches.length !== 1) return finish(true);
     const touch = event.touches[0];
-    const dx = touch.pageX - gesture.x;
-    const dy = touch.pageY - gesture.y;
+    const dx = touch.pageX - gesture.anchorPageX;
+    const dy = touch.pageY - gesture.anchorPageY;
     if (!gesture.slots && Math.abs(dy) > Math.abs(dx) && performance.now() - gesture.started < 220) {
       if (Math.abs(dy) >= 6) finish(false);
       return;
@@ -248,10 +248,10 @@ function setupCardDragging(board) {
   window.addEventListener('blur', () => finish(true));
 
   board.addEventListener('click', event => {
-    if (event.detail && suppressClick && suppressClick === event.target.closest('.card')) {
+    if (event.detail && cardToSuppressClick && cardToSuppressClick === event.target.closest('.card')) {
       event.stopPropagation();
       event.preventDefault();
-      suppressClick = null;
+      cardToSuppressClick = null;
     }
   }, true);
 
