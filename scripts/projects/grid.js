@@ -18,13 +18,7 @@ function setupProjectGrids(projects, experiments, work, gallery, dialogSettings)
     detail.querySelector('h2').textContent = project.name;
     detail.querySelector('.project-role').textContent = project.role;
     detail.querySelector('.project-description').textContent = project.body;
-    detail.querySelector('.tags').replaceChildren(
-      ...project.tags.map((tag) => {
-        const span = document.createElement('span');
-        span.textContent = tag;
-        return span;
-      }),
-    );
+    detail.querySelector('.tags').textContent = project.tags.join(', ');
     const link = detail.querySelector('.project-links .primary');
     link.href = project.url;
     link.textContent = project.link_label ?? work.website_label;
