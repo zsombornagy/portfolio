@@ -1,4 +1,5 @@
 import config from './pirate-config.json' with { type: 'json' };
+import { conversationMessages, validConversation, validReply } from './pirate-conversation.mjs';
 import { checkVisitor } from './pirate-session.mjs';
 export { PirateBudget } from './pirate-budget.mjs';
 
@@ -27,10 +28,6 @@ async function readBody(request) {
   return JSON.parse(text + decoder.decode());
 }
 
-function validText(value, limit) {
-  return typeof value === 'string' && value.trim().length > 0 && value.length <= limit;
-}
-
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -48,13 +45,7 @@ export default {
     } catch (error) {
       return json(error instanceof RangeError ? 413 : 400, {});
     }
-    const { pirate, greeting, message, history } = body ?? {};
-    if (!config.pirates.includes(pirate) || !validText(message, 400) ||
-        (greeting !== undefined && !config.greetings.includes(greeting)) ||
-        !Array.isArray(history) || history.length > 4 ||
-        !history.every(turn => validText(turn?.question, 400) && validText(turn?.reply, 1200))) {
-      return json(400, {});
-    }
+    if (!validConversation(body, config)) return json(400, {});
 
     // A verification token works once, so even a failed reply must carry the new session.
     let headers = {};
@@ -71,16 +62,10 @@ export default {
         return json(429, { code: 'daily_limit' }, { ...headers, 'Retry-After': String(secondsUntilReset) });
       }
       if (!reservation.ok) return json(503, {}, headers);
-      let instructions = config.instructions + '\nYour name is ' + pirate + '.';
-      if (greeting) instructions += '\nYour opening line was: ' + greeting;
-      const messages = [{ role: 'system', content: instructions }];
-      for (const { question, reply } of history) {
-        messages.push({ role: 'user', content: question }, { role: 'assistant', content: reply });
-      }
-      messages.push({ role: 'user', content: message.trim() });
+      const messages = conversationMessages(body, config);
       const result = await env.AI.run(config.model, { messages, max_tokens: config.max_tokens });
       const reply = result?.response?.trim();
-      if (!validText(reply, 1200)) return json(502, {}, headers);
+      if (!validReply(reply)) return json(502, {}, headers);
       return json(200, { reply }, headers);
     } catch {
       return json(503, {}, headers);
