@@ -60,6 +60,7 @@
   margin-top: 10px;
 }
 .chat-suggestions button.secondary {
+  text-align: left;
   margin: 0;
   padding: 6px 10px;
   font-size: 0.9rem;
