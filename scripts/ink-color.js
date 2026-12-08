@@ -2,6 +2,7 @@
   const picker = document.querySelector('#ink-color');
   const storageKey = 'portfolio-ink-color';
   function applyColor() {
+    document.documentElement.classList.toggle('custom-ink', picker.value !== picker.defaultValue.toLowerCase());
     document.documentElement.style.setProperty('--accent', picker.value);
   }
 

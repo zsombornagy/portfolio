@@ -18,6 +18,7 @@
         --accent: <%= h theme.fetch('accent') %>;
         --muted: <%= h theme.fetch('muted_text') %>;
       }
+      .custom-ink .computer { filter: url(#computer-ink); }
     </style>
     <script type="application/json" id="portfolio-data">
 <%= runtime_data %>
@@ -55,6 +56,13 @@
             C.041 .9663 .0268 .9438 .0198 .8966
             C.0071 .7933 0 .5416 .0099 .3573Z" />
         </clipPath>
+        <!-- Isolate the magenta ink by its blue excess over green. -->
+        <filter id="computer-ink" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -4 4 0 -.12" result="ink-mask" />
+          <feFlood flood-color="var(--accent)" />
+          <feComposite in2="ink-mask" operator="in" />
+          <feComposite in2="SourceGraphic" operator="over" />
+        </filter>
         <filter id="card-print" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
           <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .27 .62 .11 0 0" result="tone" />
           <feComponentTransfer in="tone" result="pink-plate">
