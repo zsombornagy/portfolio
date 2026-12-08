@@ -24,7 +24,6 @@
     </script>
     <script defer src="scripts/projects/project-dialog.js"></script>
     <script defer src="scripts/projects/card-drag.js"></script>
-    <script defer src="scripts/projects/gallery.js"></script>
     <script defer src="scripts/projects/grid.js"></script>
     <script defer src="scripts/chat/verification.js"></script>
     <script defer src="scripts/chat/dialog.js"></script>
@@ -130,11 +129,8 @@
               <summary class="card" aria-label="<%= h work.fetch('card_label').gsub('{name}') { project.fetch('name') } %>">
                 <div class="card-piece card-photo">
                   <div class="art">
-<% if (cover = project.fetch('images').first) -%>
+<% cover = project.fetch('cover') -%>
                     <div class="print"><img src="<%= h cover.fetch('src') %>" alt="<%= h cover.fetch('alt') %>" loading="lazy" draggable="false" /></div>
-<% elsif project.fetch('show_motif', true) -%>
-                    <span class="motif" aria-hidden="true"><%= h project['motif'] %></span>
-<% end -%>
                   </div>
                 </div>
                 <div class="card-piece card-caption">

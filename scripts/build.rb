@@ -1,6 +1,5 @@
 # Build the deployable index.html from portfolio.yml using the Ruby standard library.
 require 'cgi'
-require 'date'
 require 'erb'
 require 'fileutils'
 require 'json'
@@ -15,10 +14,8 @@ end
 
 def resolve_projects(entries, catalogs, section)
   entries.map.with_index(1) do |project, index|
-    project.fetch_values('name', 'short', 'body', 'images')
-    project.fetch('images').each do |image|
-      image.fetch_values('src', 'alt')
-    end
+    project.fetch_values('name', 'short', 'body')
+    project.fetch('cover').fetch_values('src', 'alt')
     project.fetch('source_label') if project.key?('source_url')
     if project.key?('catalog')
       catalog = catalogs.fetch(project.fetch('catalog'))
@@ -51,10 +48,8 @@ ai_experiments = content['ai_experiments']
 experiments = ai_experiments ? resolve_projects(ai_experiments.fetch('projects'), catalogs, 'AI experiments') : []
 
 # A literal '<' inside an HTML script element could terminate the data block.
-browser_fields = %w[name images landmark motif show_motif background]
 runtime_data = JSON.pretty_generate(
-  projects: projects.map { |project| project.slice(*browser_fields) },
-  experiments: experiments.map { |project| project.slice(*browser_fields) },
+  projects: projects.select { |project| project['landmark'] }.map { |project| project.slice('name', 'landmark', 'cover') },
   island: island,
   chat: chat.slice('greetings', 'player', 'waiting', 'unavailable', 'busy', 'daily_limit', 'verifying', 'verification_failed', 'preview', 'character_ms'),
   project_dialog: content.fetch('project_dialog')

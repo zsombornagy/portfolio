@@ -1,12 +1,8 @@
 // Draw the photos into the island scene so they pass through the same curved CRT glass.
 function createIslandProjectPreview(project, ctx, view, canvas) {
-  const photos = project.images.map(({ src, alt }) => {
-    const image = new Image();
-    image.alt = alt;
-    image.src = src;
-    return image;
-  });
-  let current = null;
+  const image = new Image();
+  image.src = project.cover.src;
+  let announced = false;
 
   // Fit the same 16:9 thumbnail crop as the project grid inside the monitor.
   function drawPhoto(image) {
@@ -21,17 +17,15 @@ function createIslandProjectPreview(project, ctx, view, canvas) {
   }
 
   return function drawPreview() {
-    if (!current) {
-      // Prefer the cover, skipping failed images in publication order.
-      const candidate = photos.find(image => !image.complete || image.naturalWidth);
-      if (!candidate) return false;
-      if (!candidate.naturalWidth) return true;
-      current = candidate;
-      canvas.setAttribute('aria-label', project.name + '. ' + current.alt);
+    if (!image.complete) return true;
+    if (!image.naturalWidth) return false;
+    if (!announced) {
+      canvas.setAttribute('aria-label', project.name + '. ' + project.cover.alt);
+      announced = true;
     }
     ctx.fillStyle = '#050610';
     ctx.fillRect(view.x, view.y, view.width, view.height);
-    drawPhoto(current);
+    drawPhoto(image);
     return true;
   };
 }
