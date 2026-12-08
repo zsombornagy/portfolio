@@ -8,7 +8,6 @@ site:
     Explore native iOS apps, Unity games, and interactive projects by Zsombor Nagy,
     a software developer based in Poland.
   brand: zsombor42.dev
-  issue_month: "1981-08"
   home_label: "{brand} home"
 
 hero:
@@ -24,7 +23,6 @@ hero:
   location: Based in Poland
 
 work:
-  eyebrow: PROJECT PORTFOLIO
   heading: Selected work
   card_label: "View {name}"
   close_label: Close project
@@ -32,7 +30,6 @@ work:
   website_label: Visit project website
 
 ai_experiments:
-  eyebrow: PERSONAL PROJECTS
   heading: AI Experiments
   projects:
     - name: zsombor42.dev
@@ -211,7 +208,6 @@ ai_experiments:
           alt: A red neon sign reading 여관 glows above a dark, rainy street.
 
 experience:
-  eyebrow: CAREER
   heading: Experience
   jobs:
     - company: Logofly LLC
@@ -241,7 +237,6 @@ experience:
       description: Worked on distributed computing research in Python and C++.
 
 about:
-  eyebrow: BACKGROUND
   heading: About me
   introduction: >-
     I’m a Hungarian software developer based in Poland. I obsess over the details because I
@@ -256,7 +251,6 @@ about:
       text: Hungarian (native), English (fluent), Polish (beginner).
 
 contact:
-  eyebrow: CONTACT
   heading: Get in touch
   availability: Open to remote contracts and long-term engagements.
   email: work@zsombor42.dev

@@ -78,13 +78,13 @@
         </filter>
       </defs>
     </svg>
-    <header>
+    <header id="top">
       <div class="wrap top">
         <a class="brand" href="#top" aria-label="<%= h site.fetch('home_label').gsub('{brand}') { site.fetch('brand') } %>">
           <strong><%= h site.fetch('brand') %></strong>
           <small><%= h hero.fetch('role') %></small>
         </a>
-        <time class="issue-date" datetime="<%= h site.fetch('issue_month') %>"><%= h Date.strptime(site.fetch('issue_month'), '%Y-%m').strftime('%B %Y') %></time>
+        <a class="header-contact" href="#contact"><%= h contact.fetch('heading') %></a>
       </div>
     </header>
     <main>
@@ -117,21 +117,19 @@
 <% hero.fetch('facts').each do |fact| -%>
           <span><%= h fact.fetch('label') %> <strong><%= h fact.fetch('value') %></strong></span>
 <% end -%>
-          <span><i class="dot"></i> <%= h hero.fetch('location') %></span>
+          <span><%= h hero.fetch('location') %></span>
         </div>
       </div>
       <div id="project-board">
 <% [['work', 'projects', work], ['ai-experiments', 'experiment-projects', ai_experiments]].each do |section_id, grid_id, section| -%>
 <% next unless section -%>
         <section id="<%= section_id %>" class="wrap block">
-          <div class="eyebrow"><%= h section.fetch('eyebrow') %></div>
           <h2 class="ruled"><span><%= h section.fetch('heading') %>.</span></h2>
           <div id="<%= grid_id %>" class="project-grid"></div>
         </section>
 <% end -%>
       </div>
       <section id="experience" class="wrap block">
-        <div class="eyebrow"><%= h experience.fetch('eyebrow') %></div>
         <h2 class="ruled"><span><%= h experience.fetch('heading') %>.</span></h2>
         <div id="jobs">
 <% experience.fetch('jobs').each do |job| -%>
@@ -144,7 +142,6 @@
       </section>
       <section id="about" class="wrap block about">
         <div>
-          <div class="eyebrow"><%= h about.fetch('eyebrow') %></div>
           <h2><span><%= h about.fetch('heading') %>.</span></h2>
           <img class="computer" src="assets/images/magazine/computer.webp" width="361" height="209" alt="" loading="lazy" />
         </div>
@@ -159,7 +156,6 @@
       </section>
       <footer id="contact" class="wrap block">
         <div>
-          <div class="eyebrow"><%= h contact.fetch('eyebrow') %></div>
           <h2><span><%= h contact.fetch('heading') %>.</span></h2>
         </div>
         <div>
