@@ -27,3 +27,11 @@ test('sailing rejects a destination on land or outside the chart', () => {
   assert.equal(routeTo(berth, { x: 50, y: 82 }), null);
   assert.equal(routeTo(berth, { x: -100, y: 80 }), null);
 });
+
+test('the ship can enter the bell inlet between the salt headlands', () => {
+  const inlet = { x: 162, y: 98 };
+  const path = routeTo(berth, inlet);
+  assert.ok(path);
+  assert.deepEqual({ ...path.at(-1) }, inlet);
+  assert.ok(path.every(({ x, y }) => !onLand(x, y)));
+});

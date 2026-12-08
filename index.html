@@ -37,8 +37,8 @@
     {
       "name": "JerryMaya Detective Agency",
       "landmark": {
-        "x": 79,
-        "y": 20
+        "x": 68,
+        "y": 44
       },
       "cover": {
         "src": "assets/images/projects/jerrymaya/cafe-investigation.webp",
@@ -48,8 +48,8 @@
     {
       "name": "Cook-Out",
       "landmark": {
-        "x": 179,
-        "y": 136,
+        "x": 216,
+        "y": 127,
         "light": "lanterns"
       },
       "cover": {
@@ -60,8 +60,8 @@
     {
       "name": "Grow Planet",
       "landmark": {
-        "x": 179,
-        "y": 21
+        "x": 183,
+        "y": 45
       },
       "cover": {
         "src": "assets/images/projects/grow-planet/village-harbor.webp",
@@ -71,8 +71,8 @@
     {
       "name": "Orro World",
       "landmark": {
-        "x": 238,
-        "y": 107
+        "x": 214,
+        "y": 145
       },
       "cover": {
         "src": "assets/images/projects/orro-world/meditation-worlds.webp",
@@ -82,7 +82,7 @@
     {
       "name": "Grow Forest",
       "landmark": {
-        "x": 36,
+        "x": 50,
         "y": 79
       },
       "cover": {
@@ -93,8 +93,8 @@
     {
       "name": "Play 123, Alfie Atkins",
       "landmark": {
-        "x": 116,
-        "y": 81,
+        "x": 154,
+        "y": 55,
         "light": "pink"
       },
       "cover": {
@@ -105,8 +105,8 @@
     {
       "name": "Find Adventure! Alfie Atkins",
       "landmark": {
-        "x": 111,
-        "y": 142
+        "x": 96,
+        "y": 121
       },
       "cover": {
         "src": "assets/images/projects/find-adventure/vehicle-workshop.webp",
@@ -116,8 +116,8 @@
     {
       "name": "Grow Flowers & Bees",
       "landmark": {
-        "x": 132,
-        "y": 25
+        "x": 126,
+        "y": 30
       },
       "cover": {
         "src": "assets/images/projects/grow-flowers/flower-designer.webp",
@@ -126,8 +126,7 @@
     }
   ],
   "island": {
-    "description": "Pixel-art island at night",
-    "map_credit": "Mêlée Island map adapted from The Secret of Monkey Island (Lucasfilm Games, 1990).",
+    "description": "Kilnwake Shoal, a salt island with wind pumps and a deep tidal inlet",
     "return_label": "Return to the island",
     "terrain": "assets/images/project-island.png",
     "controls": {
@@ -137,7 +136,7 @@
       "scanlines": "Scanlines"
     },
     "crt_curvature": 0.065,
-    "ship_name": "The Unsinkable II",
+    "ship_name": "The Spare Clapper",
     "dock_label": "dock",
     "fork_label": "fork",
     "walking_speed": 38,
@@ -146,30 +145,30 @@
     "touch_label_ms": 1200,
     "pirates": [
       {
-        "name": "Bloodthirsty Pirate",
+        "name": "Kett Spindrift",
         "band": "#fff39a"
       },
       {
-        "name": "Dirty Rotten Pirate",
+        "name": "Rill Two-Scoops",
         "band": "#fce67a"
       },
       {
-        "name": "Stinking Pirate",
+        "name": "Noll Halfstroke",
         "band": "#fff0a4"
       },
       {
-        "name": "Ugly Pirate",
+        "name": "Vessa Brinepin",
         "band": "#efd481"
       }
     ]
   },
   "chat": {
     "greetings": [
-      "Move outta the way, or I cuts my way through!",
-      "Get lost, ya beggin' skulk, before I cuts ya to pieces.",
-      "What ya be wantin' ya scurvy lubber?",
-      "Stoppin' a pirate can be dangerous to yer health.",
-      "Aye! This better be importan'."
+      "Quick, hold this end. The other end owes me money.",
+      "Walk soft. I just got the salt to settle.",
+      "If you hear a bell, count your boots.",
+      "Wind's late again. Got a watch on you?",
+      "Mind the pink pan. That batch is for birthdays."
     ],
     "player": "You",
     "waiting": "Waiting for the pirate…",
@@ -277,7 +276,7 @@
           <div class="island-panel">
             <div class="crt-monitor">
               <div id="map">
-                <canvas width="288" height="181" aria-label="Pixel-art island at night"></canvas>
+                <canvas width="288" height="181" aria-label="Kilnwake Shoal, a salt island with wind pumps and a deep tidal inlet"></canvas>
                 <button type="button" class="return-to-island" aria-label="Return to the island" hidden></button>
               </div>
               <button type="button" class="monitor-control" data-control="power" aria-label="Monitor power" aria-pressed="true"></button>
@@ -286,7 +285,6 @@
               <button type="button" class="monitor-control" data-control="scanlines" aria-label="Scanlines" aria-pressed="true"></button>
             </div>
             <button id="talk-to-pirate" class="secondary" type="button" aria-haspopup="dialog" aria-controls="pirate-chat">Talk to a pirate</button>
-            <small class="map-credit">Mêlée Island map adapted from The Secret of Monkey Island (Lucasfilm Games, 1990).</small>
           </div>
         </div>
       </section>
@@ -514,7 +512,7 @@
                 <div class="project-links">
                   <a class="primary" href="https://github.com/zsombornagy/portfolio" target="_blank" rel="noopener">View source on GitHub</a>
                 </div>
-                <p class="project-description">I wanted my portfolio to feel like an old computer magazine. I brought the print references and worked with Codex to turn them into a site you can pull apart. Testing on my iPhone shaped how the paper cards drag and tear. The CRT on the cover holds a little island, where a pirate answers questions about my work using Cloudflare Workers AI.</p>
+                <p class="project-description">I wanted my portfolio to feel like an old computer magazine. I brought the print references and worked with Codex to turn them into a site you can pull apart. Testing on my iPhone shaped how the paper cards drag and tear. The CRT on the cover holds Kilnwake Shoal, where the pirate crew trades salt-pan gossip using Cloudflare Workers AI.</p>
               </div>
             </details>
             <details class="project-entry">
@@ -758,7 +756,6 @@
         <div class="visitor-check"></div>
         <p role="status"></p>
       </form>
-      <p class="chat-attribution"><small>Inspired by The Secret of Monkey Island (1990) by Lucasfilm Games. An independent tribute, not affiliated with the original creators or rights holders.</small></p>
     </dialog>
   </body>
 </html>

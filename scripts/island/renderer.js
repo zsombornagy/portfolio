@@ -11,11 +11,9 @@ function createIslandRenderer(ctx, projects, reduced, terrainUrl) {
     i,
   })).filter((p) => !onLand(p.x, p.y) && !onLand(p.x + 6, p.y));
   function ground(clock) {
-    box(seaView.x, seaView.y, seaView.width, seaView.height, '#02051b');
+    box(seaView.x, seaView.y, seaView.width, seaView.height, '#123549');
     if (terrain.complete && terrain.naturalWidth) {
       ctx.drawImage(terrain, 0, 0);
-      glow(212, 16, 2.5, 0.45);
-      box(211, 15, 1, 1, '#ffc260');
     }
     for (const { x, y, i } of ripples) {
       const swell = Math.sin(clock * 1.6 + i * 0.7);
@@ -26,7 +24,7 @@ function createIslandRenderer(ctx, projects, reduced, terrainUrl) {
   }
   function drawLandmark(project) {
     const { x, y, light } = project.landmark;
-    // The emporium's lanterns hang between uneven masts along the southern road.
+    // Lanterns mark the salt wharf on the eastern headland.
     if (light === 'lanterns') {
       box(x - 10, y, 21, 4, '#2b202c');
       box(x - 10, y + 2, 21, 1, '#945726');

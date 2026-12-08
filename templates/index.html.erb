@@ -116,7 +116,6 @@
 <% end -%>
             </div>
             <button id="talk-to-pirate" class="secondary" type="button" aria-haspopup="dialog" aria-controls="pirate-chat"><%= h chat.fetch('button') %></button>
-            <small class="map-credit"><%= h island.fetch('map_credit') %></small>
           </div>
         </div>
       </section>
@@ -236,7 +235,6 @@
         <div class="visitor-check"></div>
         <p role="status"></p>
       </form>
-      <p class="chat-attribution"><small><%= h chat.fetch('attribution') %></small></p>
     </dialog>
   </body>
 </html>

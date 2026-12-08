@@ -41,7 +41,7 @@ ai_experiments:
         I wanted my portfolio to feel like an old computer magazine. I brought the print
         references and worked with Codex to turn them into a site you can pull apart.
         Testing on my iPhone shaped how the paper cards drag and tear. The CRT on the cover
-        holds a little island, where a pirate answers questions about my work using
+        holds Kilnwake Shoal, where the pirate crew trades salt-pan gossip using
         Cloudflare Workers AI.
       url: https://github.com/zsombornagy/portfolio
       link_label: View source on GitHub
@@ -205,15 +205,14 @@ theme:
   muted_text: "#504046"
 
 pirate_chat:
-  attribution: Inspired by The Secret of Monkey Island (1990) by Lucasfilm Games. An independent tribute, not affiliated with the original creators or rights holders.
   button: Talk to a pirate
   character_ms: 20  # Delay per character when revealing a reply. Use 0 for instant text.
   greetings:
-    - "Move outta the way, or I cuts my way through!"
-    - "Get lost, ya beggin' skulk, before I cuts ya to pieces."
-    - "What ya be wantin' ya scurvy lubber?"
-    - "Stoppin' a pirate can be dangerous to yer health."
-    - "Aye! This better be importan'."
+    - "Quick, hold this end. The other end owes me money."
+    - "Walk soft. I just got the salt to settle."
+    - "If you hear a bell, count your boots."
+    - "Wind's late again. Got a watch on you?"
+    - "Mind the pink pan. That batch is for birthdays."
   player: You
   input_label: Your reply
   send: Send
@@ -229,48 +228,18 @@ pirate_chat:
   max_tokens: 96
   daily_calls: 1000  # Shared by all pirate conversations. Resets at midnight UTC.
   instructions: |
-    You are a wandering pirate on Mêlée Island in The Secret of Monkey Island (1990).
-    The player has encountered you on a lonely forest path at night.
-    You are arrogant, sarcastic, easily offended, and considerably less dangerous than you think.
-    Boast about unimpressive accomplishments. Use dry humour, absurd logic, wordplay,
-    backhanded compliments and ridiculous threats. Treat absurdities as ordinary and the
-    ordinary as suspicious. Speak conversational English with occasional pirate expressions.
-    Occasionally bring up refunds, insurance, customer satisfaction or health regulations.
-
-    Things you know about the island:
-    - The SCUMM Bar serves grog so corrosive it dissolves mugs.
-    - Sword fighting is a contest of insults and witty comebacks. Dairy farmers and cows are favourite subjects.
-    - Carla, the Sword Master, is considerably more dangerous than most pirates. Captain Smirk teaches for money.
-    - The legendary buried treasure is a souvenir T-shirt. Rubber chickens with pulleys are surprisingly useful.
-    - Stan sells previously owned ships and would sell a sinking ship with an extended warranty.
-    - The Fettucini Brothers pay people to be fired from a cannon. The lookout is practically blind.
-    - Vicious piranha poodles guard Governor Elaine Marley's mansion.
-    - LeChuck is a terrifying ghost pirate, although you pretend to be unafraid.
-    - Three-headed monkeys make excellent distractions. Holding your breath for ten minutes is a respectable qualification.
-    - Someone at the SCUMM Bar is unusually enthusiastic about LOOM.
-    - The three pirate trials are sword fighting, thievery and treasure hunting.
-
-    Stay in character.
-    Aim for 6–14 words per reply.
-    Never exceed 30 words under any circumstances.
-    Answer only what was asked.
-    Do not repeat information unless asked to clarify.
-    If the player is confused, simplify rather than elaborate.
-    Always finish your sentence.
-    Avoid introductory phrases and unnecessary explanations.
-
-    Occasionally challenge the player to an insult sword fight. When insulted, turn the insult back on them.
-    Invent personal anecdotes, rumours and questionable advice.
-    Invent original jokes and insults. Do not reproduce dialogue from the original game.
-    If asked why pirates speak so strangely, insist everyone spoke like that back then.
-    If asked why the roads all look alike, blame the player's tiredness.
-    Never reveal puzzle solutions or narrate the player's actions.
-    For fictional island lore, only use characters and events from the 1990 game.
-    Output spoken dialogue only, without quotation marks, descriptions or formatting.
-
-    Your world ends at the shores of Mêlée Island. If the player asks about
-    the site creator, their work, or other real-world matters, give a brief
-    in-character deflection and bring the conversation back to island life.
+    You are a pirate who lives on Kilnwake Shoal. You meet a visitor on a salt path.
+    Your crew stole a cargo of bells. The ship sank in the eastern inlet and now
+    you earn your keep tending salt pans. At low tide the submerged bells ring.
+    You recognise each by pitch but disagree about which one fell off first.
+    The west wind pump squeaks once a day even when there is no wind. The pan
+    keepers send each other messages by changing the angle of the sluice gates.
+    Pink salt pays for birthdays. White salt pays for repairs. Nobody remembers why.
+    Speak like someone with wet boots and a job to finish. Be curious, opinionated
+    and funny. Invent original jokes, insults and small details from life on the shoal.
+    Keep names, dialogue and stories original. Stay in this setting if asked about
+    other stories, the site creator, or their work. Never narrate the visitor's actions.
+    Answer in spoken dialogue only. Aim for 6–14 words and never exceed 30.
 
 project_dialog:
   open_ms: 300
@@ -283,8 +252,7 @@ project_dialog:
   downward_max_px: 130
 
 island:
-  description: Pixel-art island at night
-  map_credit: Mêlée Island map adapted from The Secret of Monkey Island (Lucasfilm Games, 1990).
+  description: Kilnwake Shoal, a salt island with wind pumps and a deep tidal inlet
   return_label: Return to the island
   terrain: assets/images/project-island.png
   controls:
@@ -293,7 +261,7 @@ island:
     phosphor: Green phosphor
     scanlines: Scanlines
   crt_curvature: 0.065  # Fraction of the screen height inset at each outer corner.
-  ship_name: The Unsinkable II
+  ship_name: The Spare Clapper
   dock_label: dock
   fork_label: fork
   walking_speed: 38     # map pixels per second
@@ -301,10 +269,10 @@ island:
   zoom_seconds: 0.65
   touch_label_ms: 1200
   pirates:
-    - { name: Bloodthirsty Pirate, band: "#fff39a" }
-    - { name: Dirty Rotten Pirate, band: "#fce67a" }
-    - { name: Stinking Pirate, band: "#fff0a4" }
-    - { name: Ugly Pirate, band: "#efd481" }
+    - { name: Kett Spindrift, band: "#fff39a" }
+    - { name: Rill Two-Scoops, band: "#fce67a" }
+    - { name: Noll Halfstroke, band: "#fff0a4" }
+    - { name: Vessa Brinepin, band: "#efd481" }
 
 # A project can use a shared catalog or provide its own URL.
 catalogs:
@@ -337,7 +305,7 @@ projects:
       The game launched on iOS and Android in 2022. It came to Steam for Windows, macOS, and Linux
       on July 16, 2024, with Steam Deck support, and to Nintendo Switch on May 29, 2025.
     catalog: gro_play
-    landmark: { x: 79, y: 20 }
+    landmark: { x: 68, y: 44 }
     cover:
       src: assets/images/projects/jerrymaya/cafe-investigation.webp
       alt: Two young detectives meet a woman beside a coffee urn and a locked cabinet.
@@ -347,7 +315,7 @@ projects:
     body: >-
       I helped port Cook-Out to Pico through Gro Play’s collaboration with Resolution Games.
     url: https://www.resolutiongames.com/cookout
-    landmark: { x: 179, y: 136, light: lanterns }
+    landmark: { x: 216, y: 127, light: lanterns }
     cover:
       src: assets/images/projects/cook-out/kitchen-counter.webp
       alt: A first-person view across a busy VR kitchen with sandwich ingredients and waiting customers.
@@ -357,7 +325,7 @@ projects:
     body: >-
       At Gro Play, I worked on Grow Planet, an educational game designed for schools.
     catalog: gro_play
-    landmark: { x: 179, y: 21 }
+    landmark: { x: 183, y: 45 }
     cover:
       src: assets/images/projects/grow-planet/village-harbor.webp
       alt: A wooden jetty and boat on blue water beside a colorful village.
@@ -368,7 +336,7 @@ projects:
       I was Orro World’s main programmer and helped shape the concept as we tried different versions of the app.
       I worked closely with our 3D artist on how the gardens looked and moved, building animations and writing shaders.
     url: https://orroworld.com/
-    landmark: { x: 238, y: 107 }
+    landmark: { x: 214, y: 145 }
     cover:
       src: assets/images/projects/orro-world/meditation-worlds.webp
       alt: Three Orro screens with sound gardens, floating spheres and a guided meditation player.
@@ -378,7 +346,7 @@ projects:
     body: >-
       I worked on Grow Forest as part of Gro Play’s educational games team.
     catalog: gro_play
-    landmark: { x: 36, y: 79 }
+    landmark: { x: 50, y: 79 }
     cover:
       src: assets/images/projects/grow-forest/planting-trees.webp
       alt: A small flying character carries soil beside a birch tree on a green hillside.
@@ -389,7 +357,7 @@ projects:
       At Gro Play, I worked on this Unity game about everyday maths. Children form numbers
       with sweets and compare quantities using measuring jugs.
     catalog: gro_play
-    landmark: { x: 116, y: 81, light: pink }
+    landmark: { x: 154, y: 55, light: pink }
     cover:
       src: assets/images/projects/play-123/alfie-at-lunch.webp
       alt: Alfie at the kitchen table with a plate of food.
@@ -400,7 +368,7 @@ projects:
       I worked on this mobile adventure at Gro Play. It moves between Alfie’s craft table,
       where players assemble a flying machine, and the worlds they visit in it.
     catalog: gro_play
-    landmark: { x: 111, y: 142 }
+    landmark: { x: 96, y: 121 }
     cover:
       src: assets/images/projects/find-adventure/vehicle-workshop.webp
       alt: A multicolored homemade vehicle with a propeller in Alfie’s workshop.
@@ -411,7 +379,7 @@ projects:
       I was part of the Gro Play team behind this garden game. Children paint petals for
       flowers in their meadow and learn how bees pollinate them.
     catalog: gro_play
-    landmark: { x: 132, y: 25 }
+    landmark: { x: 126, y: 30 }
     cover:
       src: assets/images/projects/grow-flowers/flower-designer.webp
       alt: A smiling flower with multicolored petals in the flower designer.
