@@ -306,7 +306,6 @@ main { overflow-x: clip; }
 }
 #jobs details p {
   padding: 0 12px 14px;
-  max-width: 80ch;
   color: var(--muted);
 }
 .about,
