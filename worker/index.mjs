@@ -67,9 +67,12 @@ export default {
       let answer = result?.response;
       if (typeof answer === 'string') {
         try {
-          answer = JSON.parse(answer);
+          const fenced = answer.trim().match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
+          answer = JSON.parse(fenced ? fenced[1] : answer);
         } catch {
-          return json(502, {}, headers);
+          const dialogue = answer.trim();
+          if (/^[{`\[]/.test(dialogue)) return json(502, {}, headers);
+          answer = { reply: dialogue };
         }
       }
       const reply = typeof answer?.reply === 'string' && answer.reply.trim();
