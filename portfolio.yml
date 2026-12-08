@@ -14,8 +14,8 @@ site:
 hero:
   first_name: Zsombor
   last_name: Nagy
-  role: Software Developer
-  introduction: I build native iOS apps, Unity games, and interactive experiences.
+  role: iOS & Unity Developer
+  introduction: I build native iPhone and iPad apps and develop games in Unity.
   work_link: Explore my work
   facts:
     - { label: Building software since, value: 2005 }
