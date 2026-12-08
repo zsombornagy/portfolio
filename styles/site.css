@@ -344,12 +344,26 @@ footer.block > div + div {
 footer p {
   margin-bottom: 14px;
 }
+.ink-margin {
+  padding-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ink-margin::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--muted);
+}
+.ink-margin:has(.ink-control[hidden]) {
+  display: none;
+}
 .ink-control:not([hidden]) {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 32px;
-  margin-top: 16px;
+  min-height: 44px;
+  font-size: 13px;
   font-weight: bold;
   cursor: pointer;
 }

@@ -202,13 +202,15 @@
             <a class="secondary" href="<%= h link.fetch('url') %>" target="_blank" rel="noopener"><%= h link.fetch('label') %></a>
 <% end -%>
           </div>
-          <label class="ink-control" hidden>
-            <%= h site.fetch('tint_label') %>
-            <input id="ink-color" type="color" value="<%= h theme.fetch('accent') %>" />
-          </label>
         </div>
       </footer>
     </main>
+    <div class="wrap ink-margin">
+      <label class="ink-control" hidden>
+        <input id="ink-color" type="color" value="<%= h theme.fetch('accent') %>" />
+        <%= h site.fetch('tint_label') %>
+      </label>
+    </div>
     <button class="secondary reset-cards" type="button" hidden><%= h work.fetch('reset_label') %></button>
     <dialog id="project-dialog" aria-labelledby="dialog-title">
       <div class="project-controls">
