@@ -11,7 +11,7 @@
   grid-template-columns: minmax(0, 1fr) 3rem;
   grid-template-areas: 'monitor credit' 'talk .';
   justify-items: center;
-  gap: 16px 12px;
+  gap: 16px 24px;
 }
 
 .island-panel > #talk-to-pirate {
