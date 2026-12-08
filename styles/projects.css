@@ -242,9 +242,7 @@ dialog.dragging #detail {
   aspect-ratio: 16 / 9;
   display: grid;
   place-items: center;
-  background:
-    radial-gradient(ellipse at 20% 90%, #9b5eff, transparent 60%),
-    linear-gradient(120deg, #2f205e, #5146bd 55%, #c99bf3);
+  background: var(--ink);
 }
 .slide,
 .art img {
@@ -320,4 +318,30 @@ dialog.dragging #detail {
   .project-heading {
     grid-column: 1 / -1;
   }
+}
+
+.project-entry summary::-webkit-details-marker {
+  display: none;
+}
+.next-screenshot {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 3;
+  min-height: 44px;
+  padding: 6px 12px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+}
+.next-screenshot[hidden] {
+  display: none;
+}
+.card:hover .print,
+.card:focus-visible .print {
+  filter: none;
+}
+.card:hover .print::after,
+.card:focus-visible .print::after {
+  display: none;
 }

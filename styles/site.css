@@ -276,10 +276,10 @@ main { overflow-x: clip; }
   position: absolute;
   pointer-events: none;
 }
-details {
+#jobs details {
   border-bottom: 1px solid var(--ink);
 }
-summary {
+#jobs summary {
   display: grid;
   grid-template-columns: minmax(120px, 18%) minmax(155px, 31%) 1fr auto;
   align-items: baseline;
@@ -288,28 +288,28 @@ summary {
   cursor: pointer;
   list-style: none;
 }
-summary::-webkit-details-marker {
+#jobs summary::-webkit-details-marker {
   display: none;
 }
-summary time,
-summary strong {
+#jobs summary time,
+#jobs summary strong {
   font-weight: 700;
 }
-summary strong {
+#jobs summary strong {
   font-size: 19px;
 }
-summary small {
+#jobs summary small {
   font-size: 16px;
 }
-summary::after {
+#jobs summary::after {
   content: '+';
   color: #a50d51;
   font: 700 23px/1 var(--type);
 }
-details[open] summary::after {
+#jobs details[open] summary::after {
   content: '−';
 }
-details p {
+#jobs details p {
   padding: 0 12px 14px;
   max-width: 80ch;
   color: var(--muted);
@@ -488,16 +488,16 @@ dialog.closing::backdrop {
   .facts span {
     font-size: 13px;
   }
-  summary {
+  #jobs summary {
     grid-template-columns: 1fr auto;
     gap: 2px 8px;
   }
-  summary time,
-  summary strong,
-  summary small {
+  #jobs summary time,
+  #jobs summary strong,
+  #jobs summary small {
     grid-column: 1;
   }
-  summary::after {
+  #jobs summary::after {
     grid-column: 2;
     grid-row: 1 / 4;
     align-self: center;

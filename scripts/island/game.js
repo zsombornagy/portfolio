@@ -1,4 +1,4 @@
-function startIsland(projects, dialog, island, pirateChat, gallery) {
+function startIsland(projects, dialog, island, pirateChat) {
   const map = document.querySelector('#map');
   const canvas = map.querySelector('canvas');
   const returnButton = map.querySelector('.return-to-island');
@@ -168,7 +168,7 @@ function startIsland(projects, dialog, island, pirateChat, gallery) {
     } else if (!route.length && destination >= 0) {
       const arrived = destination;
       destination = -1;
-      preview = createIslandProjectPreview(projects[arrived], screen.ctx, view, gallery, canvas);
+      preview = createIslandProjectPreview(projects[arrived], screen.ctx, view, canvas);
       returnButton.hidden = false;
     }
   }
@@ -263,7 +263,7 @@ function startIsland(projects, dialog, island, pirateChat, gallery) {
     if (!reduced.matches) {
       clock += dt;
     }
-    if (preview && !preview(inDialog ? 0 : elapsedMs, reduced.matches)) leaveProject();
+    if (preview && !preview()) leaveProject();
     if (!preview) draw(player, pirates, clock, ship, aboard());
     pointer.draw(clock, inDialog || !!preview);
     screen.present(scanlines);

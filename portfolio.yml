@@ -268,7 +268,7 @@ theme:
   muted_text: "#504046"
 
 gallery:
-  interval_ms: 5000
+  next_label: Next screenshot
   fade_ms: 700
 
 pirate_chat:

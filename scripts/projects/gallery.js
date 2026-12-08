@@ -1,8 +1,7 @@
-// The grid prints each photo through an ink filter. The dialog uses the original colors.
-function createProjectGallery(project, { printed = false } = {}) {
+function createProjectGallery(project, gallery) {
   const element = document.createElement('div');
   element.className = 'art';
-  if (!printed && project.background) element.style.background = project.background;
+  if (project.background) element.style.background = project.background;
 
   const motif = document.createElement('span');
   motif.className = 'motif';
@@ -27,9 +26,18 @@ function createProjectGallery(project, { printed = false } = {}) {
     motif.hidden = true;
   }
 
+  const next = document.createElement('button');
+  next.className = 'next-screenshot';
+  next.type = 'button';
+  next.textContent = gallery.next_label;
+  next.hidden = true;
+  next.addEventListener('click', advance);
+  element.append(next);
+
   function showCover() {
     // Preserve YAML order even when a later photo finishes loading first.
     if (!current && photos[0]?.image.naturalWidth) show(photos[0]);
+    next.hidden = !current || photos.filter(photo => photo.image.naturalWidth).length < 2;
   }
 
   for (const { src, alt } of project.images) {
@@ -50,14 +58,7 @@ function createProjectGallery(project, { printed = false } = {}) {
       showCover();
     }, { once: true });
 
-    if (printed) {
-      const print = document.createElement('div');
-      print.className = 'print';
-      print.append(image);
-      slide.append(print);
-    } else {
-      slide.append(image);
-    }
+    slide.append(image);
     element.append(slide);
     image.src = src;
   }
@@ -69,5 +70,5 @@ function createProjectGallery(project, { printed = false } = {}) {
     if (index >= 0 && ready.length > 1) show(ready[(index + 1) % ready.length]);
   }
 
-  return { element, advance };
+  return element;
 }

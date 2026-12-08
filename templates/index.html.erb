@@ -121,11 +121,45 @@
         </div>
       </div>
       <div id="project-board">
-<% [['work', 'projects', work], ['ai-experiments', 'experiment-projects', ai_experiments]].each do |section_id, grid_id, section| -%>
+<% [['work', 'projects', work, projects], ['ai-experiments', 'experiment-projects', ai_experiments, experiments]].each do |section_id, grid_id, section, entries| -%>
 <% next unless section -%>
         <section id="<%= section_id %>" class="wrap block">
           <h2 class="ruled"><span><%= h section.fetch('heading') %>.</span></h2>
-          <div id="<%= grid_id %>" class="project-grid"></div>
+          <div id="<%= grid_id %>" class="project-grid">
+<% entries.each do |project| -%>
+            <details class="project-entry">
+              <summary class="card" aria-label="<%= h work.fetch('card_label').gsub('{name}') { project.fetch('name') } %>">
+                <div class="card-piece card-photo">
+                  <div class="art">
+<% if (cover = project.fetch('images').first) -%>
+                    <div class="print"><img src="<%= h cover.fetch('src') %>" alt="<%= h cover.fetch('alt') %>" loading="lazy" draggable="false" /></div>
+<% elsif project.fetch('show_motif', true) -%>
+                    <span class="motif" aria-hidden="true"><%= h project['motif'] %></span>
+<% end -%>
+                  </div>
+                </div>
+                <div class="card-piece card-caption">
+                  <div class="cardbody">
+                    <div class="kicker"><%= h project.fetch('label') %></div>
+                    <h3><%= h project.fetch('name') %></h3>
+                    <p><%= h project.fetch('short') %></p>
+                  </div>
+                </div>
+              </summary>
+              <div class="detailbody">
+                <p class="project-role"><%= h project.fetch('role') %></p>
+                <p class="project-description"><%= h project.fetch('body') %></p>
+                <p class="tags"><%= h project.fetch('tags').join(', ') %></p>
+                <div class="project-links">
+                  <a class="primary" href="<%= h project.fetch('url') %>" target="_blank" rel="noopener"><%= h project.fetch('link_label', work.fetch('website_label')) %></a>
+<% if project['source_url'] -%>
+                  <a class="secondary" href="<%= h project.fetch('source_url') %>" target="_blank" rel="noopener"><%= h project.fetch('source_label') %></a>
+<% end -%>
+                </div>
+              </div>
+            </details>
+<% end -%>
+          </div>
         </section>
 <% end -%>
       </div>
@@ -169,18 +203,6 @@
         </div>
       </footer>
     </main>
-    <template id="project-card">
-      <button type="button" class="card" tabindex="0">
-        <div class="card-piece card-photo"></div>
-        <div class="card-piece card-caption">
-          <div class="cardbody">
-            <div class="kicker"></div>
-            <h3></h3>
-            <p></p>
-          </div>
-        </div>
-      </button>
-    </template>
     <dialog id="project-dialog" aria-labelledby="dialog-title">
       <div class="project-controls">
         <button type="button" class="close" aria-label="<%= h work.fetch('close_label') %>" autofocus><%= h work.fetch('close_symbol') %></button>
@@ -190,15 +212,7 @@
           <h2 id="dialog-title"></h2>
           <div class="kicker"></div>
         </div>
-        <div class="detailbody">
-          <p class="project-role"></p>
-          <p class="project-description"></p>
-          <p class="tags"></p>
-          <div class="project-links">
-            <a class="primary" target="_blank" rel="noopener"></a>
-            <a class="secondary" target="_blank" rel="noopener" hidden></a>
-          </div>
-        </div>
+
       </div>
     </dialog>
     <dialog id="pirate-chat" closedby="none" aria-labelledby="pirate-name">

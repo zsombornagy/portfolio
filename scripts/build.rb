@@ -51,8 +51,11 @@ ai_experiments = content['ai_experiments']
 experiments = ai_experiments ? resolve_projects(ai_experiments.fetch('projects'), catalogs, 'AI experiments') : []
 
 # A literal '<' inside an HTML script element could terminate the data block.
+browser_fields = %w[name label images landmark motif show_motif background]
 runtime_data = JSON.pretty_generate(
-  projects: projects, experiments: experiments, work: work, island: island, gallery: gallery,
+  projects: projects.map { |project| project.slice(*browser_fields) },
+  experiments: experiments.map { |project| project.slice(*browser_fields) },
+  island: island, gallery: gallery,
   chat: chat.slice('greetings', 'player', 'waiting', 'unavailable', 'busy', 'daily_limit', 'verifying', 'verification_failed', 'preview', 'character_ms'),
   project_dialog: content.fetch('project_dialog')
 ).gsub('<') { '\u003c' }
