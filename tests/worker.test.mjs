@@ -32,7 +32,7 @@ function createEnv(overrides = {}) {
       idFromName: name => name,
       get: () => ({ fetch: url => budget.fetch(new Request(url)) }),
     },
-    AI: { run: async (model, input) => (calls.push({ model, input }), { response: JSON.stringify({ reply: ' Arr. ', suggestions: ['Who?', 'Where?', 'Why?'] }) }) },
+    AI: { run: async (model, input) => (calls.push({ model, input }), { response: ' Arr. ' }) },
     ...overrides,
   };
 }
@@ -67,28 +67,12 @@ test('replies with the model response and passes the conversation along', async 
   const history = [{ question: 'Who are you?', reply: 'A pirate.' }];
   const response = await ask(env, { body: { message: '  Hello  ', history } });
   assert.equal(response.status, 200);
-  assert.deepEqual(await response.json(), { reply: 'Arr.', suggestions: ['Who?', 'Where?', 'Why?'] });
+  assert.deepEqual(await response.json(), { reply: 'Arr.' });
   const [{ model, input }] = env.calls;
   assert.equal(model, config.model);
-  assert.equal(input.response_format.type, 'json_schema');
   assert.equal(input.max_tokens, config.max_tokens);
   assert.deepEqual(input.messages.map(message => message.role), ['system', 'user', 'assistant', 'user']);
   assert.equal(input.messages.at(-1).content, 'Hello');
-});
-
-test('keeps usable dialogue when the model varies its formatting', async () => {
-  const reply = 'The grog ate me mug.';
-  const suggestions = ['Which grog?', 'Where?', 'Again?'];
-  for (const [output, expected] of [
-    [reply, []],
-    [{ reply, suggestions: ["Ask me about Zsombor Nagy's career", 'Which grog?'] }, ['Which grog?']],
-    ['```json\n' + JSON.stringify({ reply, suggestions }) + '\n```', suggestions],
-  ]) {
-    const env = createEnv({ AI: { run: async () => ({ response: output }) } });
-    const response = await ask(env);
-    assert.equal(response.status, 200);
-    assert.deepEqual(await response.json(), { reply, suggestions: expected });
-  }
 });
 
 test('serves other paths from the static assets', async () => {

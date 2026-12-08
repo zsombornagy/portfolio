@@ -3,18 +3,6 @@ import { conversationMessages, validConversation, validReply } from './pirate-co
 import { checkVisitor } from './pirate-session.mjs';
 export { PirateBudget } from './pirate-budget.mjs';
 
-const responseFormat = {
-  type: 'json_schema',
-  json_schema: {
-    type: 'object',
-    properties: {
-      reply: { type: 'string' },
-      suggestions: { type: 'array', items: { type: 'string' }, minItems: 3, maxItems: 3 },
-    },
-    required: ['reply', 'suggestions'],
-  },
-};
-
 const bodyLimit = 32 * 1024;
 
 function json(status, data, headers = {}) {
@@ -75,24 +63,10 @@ export default {
       }
       if (!reservation.ok) return json(503, {}, headers);
       const messages = conversationMessages(body, config);
-      const result = await env.AI.run(config.model, { messages, max_tokens: config.max_tokens, response_format: responseFormat });
-      let answer = result?.response;
-      if (typeof answer === 'string') {
-        try {
-          const fenced = answer.trim().match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
-          answer = JSON.parse(fenced ? fenced[1] : answer);
-        } catch {
-          const dialogue = answer.trim();
-          if (/^[{`\[]/.test(dialogue)) return json(502, {}, headers);
-          answer = { reply: dialogue };
-        }
-      }
-      const reply = typeof answer?.reply === 'string' && answer.reply.trim();
-      const labels = Array.isArray(answer?.suggestions) ? answer.suggestions : [];
-      const suggestions = [...new Set(labels.filter(label => typeof label === 'string')
-        .map(label => label.trim()).filter(label => label && label.length <= 100 && !/\bask me about\b/i.test(label)))].slice(0, 3);
+      const result = await env.AI.run(config.model, { messages, max_tokens: config.max_tokens });
+      const reply = result?.response?.trim();
       if (!validReply(reply)) return json(502, {}, headers);
-      return json(200, { reply, suggestions }, headers);
+      return json(200, { reply }, headers);
     } catch {
       return json(503, {}, headers);
     }

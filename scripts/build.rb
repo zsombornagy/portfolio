@@ -51,7 +51,7 @@ experiments = ai_experiments ? resolve_projects(ai_experiments.fetch('projects')
 runtime_data = JSON.pretty_generate(
   projects: projects.select { |project| project['landmark'] }.map { |project| project.slice('name', 'landmark', 'cover') },
   island: island,
-  chat: chat.slice('starters', 'greetings', 'player', 'waiting', 'unavailable', 'busy', 'daily_limit', 'verifying', 'verification_failed', 'preview', 'character_ms'),
+  chat: chat.slice('greetings', 'player', 'waiting', 'unavailable', 'busy', 'daily_limit', 'verifying', 'verification_failed', 'preview', 'character_ms'),
   project_dialog: content.fetch('project_dialog')
 ).gsub('<') { '\u003c' }
 

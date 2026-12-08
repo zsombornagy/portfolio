@@ -23,29 +23,7 @@ function setupPirateChat(copy, pirates) {
   const log = dialog.querySelector('[role="log"]');
   const form = dialog.querySelector('form');
   const input = form.querySelector('input');
-  const send = form.querySelector('[type="submit"]');
-  const choices = form.querySelector('.chat-suggestions');
-  function pickChoices(suggestions = [], excluded = []) {
-    const picked = suggestions.filter(label => !excluded.includes(label)).slice(0, 3);
-    const pool = copy.starters.filter(label => !picked.includes(label) && !excluded.includes(label));
-    while (pool.length && picked.length < 3) {
-      const index = Math.floor(Math.random() * pool.length);
-      picked.push(pool.splice(index, 1)[0]);
-    }
-    return picked;
-  }
-
-  function showChoices(labels) {
-    choices.replaceChildren();
-    for (const label of labels) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'secondary';
-      button.textContent = label;
-      button.addEventListener('click', () => submitMessage(label));
-      choices.append(button);
-    }
-  }
+  const send = form.querySelector('button');
   const status = form.querySelector('[role="status"]');
   let history = [];
   let greeting;
@@ -67,11 +45,10 @@ function setupPirateChat(copy, pirates) {
     return row;
   }
 
-  function revealReply(reply, onComplete) {
+  function revealReply(reply) {
     const delay = Number(copy.character_ms ?? 20);
     if (reducedMotion.matches || !Number.isFinite(delay) || delay <= 0) {
       line(name.textContent, reply);
-      onComplete();
       return;
     }
     // Announce the complete line once while revealing its visible copy.
@@ -100,10 +77,7 @@ function setupPirateChat(copy, pirates) {
         if (atBottom) log.scrollTop = log.scrollHeight;
       }
       if (count < characters.length) frame = requestAnimationFrame(draw);
-      else {
-        finishReveal = null;
-        onComplete();
-      }
+      else finishReveal = null;
     }
     finishReveal = () => {
       cancelAnimationFrame(frame);
@@ -149,8 +123,6 @@ function setupPirateChat(copy, pirates) {
     status.textContent = input.disabled ? copy.preview : '';
     greeting = copy.greetings[Math.floor(Math.random() * copy.greetings.length)];
     line(pirate, greeting);
-    choices.hidden = false;
-    showChoices(input.disabled ? [] : pickChoices());
     dialog.showModal();
     fitViewport();
     viewport?.addEventListener('resize', scheduleFit);
@@ -172,16 +144,13 @@ function setupPirateChat(copy, pirates) {
     layoutFrame = 0;
     stopConversation();
   });
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    submitMessage(input.value.trim());
-  });
-  async function submitMessage(message) {
+    const message = input.value.trim();
     if (!message || pending || input.disabled) return;
     finishReveal?.();
     const controller = new AbortController();
     pending = controller;
-    choices.hidden = true;
     const isCurrent = () => pending === controller && dialog.open;
     const row = line(copy.player, message);
     input.value = '';
@@ -202,20 +171,12 @@ function setupPirateChat(copy, pirates) {
       const { reply } = result;
       if (typeof reply !== 'string' || !reply.trim()) throw new Error();
       if (!isCurrent()) return;
-      const previous = Array.from(choices.children, button => button.textContent);
-      const next = pickChoices(result.suggestions, [...previous, message]);
-      revealReply(reply, () => {
-        const atBottom = atLogBottom();
-        showChoices(next);
-        choices.hidden = false;
-        if (atBottom) log.scrollTop = log.scrollHeight;
-      });
+      revealReply(reply);
       history.push({ question: message, reply });
       history = history.slice(-4);
       status.textContent = '';
     } catch (error) {
       if (!isCurrent()) return;
-      choices.hidden = false;
       row.remove();
       input.value = message;
       const notices = { '429': copy.busy, daily_limit: copy.daily_limit,
@@ -228,6 +189,6 @@ function setupPirateChat(copy, pirates) {
         send.disabled = false;
       }
     }
-  }
+  });
   return { open, dialog };
 }

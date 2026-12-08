@@ -57,19 +57,6 @@
 #pirate-chat label {
   font-weight: bold;
 }
-.chat-suggestions:not(:empty):not([hidden]) {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
-}
-.chat-suggestions button.secondary {
-  text-align: left;
-  margin: 0;
-  padding: 6px 10px;
-  font-size: 0.9rem;
-  overflow-wrap: anywhere;
-}
 .reply {
   display: flex;
   gap: 8px;

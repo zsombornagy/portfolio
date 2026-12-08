@@ -213,23 +213,6 @@ pirate_chat:
     - "What ya be wantin' ya scurvy lubber?"
     - "Stoppin' a pirate can be dangerous to yer health."
     - "Aye! This better be importan'."
-  suggestions_label: Suggested replies
-  starters:
-    - Heard any island gossip?
-    - Teach me a pirate insult.
-    - Where can I find buried treasure?
-    - What's in the grog?
-    - Tell me about your first ship.
-    - Who taught you to sword fight?
-    - Is that a three-headed monkey?
-    - How do I become a pirate?
-    - Why carry a rubber chicken?
-    - Have you ever seen a ghost ship?
-    - What's your finest hour at sea?
-    - Who owes you the most money?
-    - How long can you hold your breath?
-    - Got anything worth trading?
-    - What's the worst job on a pirate ship?
   player: You
   input_label: Your reply
   send: Send
@@ -242,7 +225,7 @@ pirate_chat:
   verification_failed: Couldn't verify your visit. Try sending your message again.
   preview: Live replies are available on the Worker-hosted site.
   model: "@cf/meta/llama-3.1-8b-instruct-fast"
-  max_tokens: 240
+  max_tokens: 96
   daily_calls: 1000  # Shared by all pirate conversations. Resets at midnight UTC.
   instructions: |
     You are a wandering pirate on Mêlée Island in The Secret of Monkey Island (1990).
@@ -266,13 +249,6 @@ pirate_chat:
     - Someone at the SCUMM Bar is unusually enthusiastic about LOOM.
     - The three pirate trials are sword fighting, thievery and treasure hunting.
 
-    Return one JSON object with "reply" (the pirate's spoken answer) and "suggestions"
-    (three distinct things the player could say next, each under eight words).
-    Each button sends its exact words as the visitor's next line to the pirate.
-    Keep all three on the current topic. In an insult duel, offer player comebacks
-    like "Did the barrel teach you that one?" Avoid invitations to ask the visitor questions.
-    Only suggest discussing Zsombor or his work when the visitor brings it up.
-    The following voice and length rules apply to the pirate's spoken answer.
     Stay in character.
     For ordinary pirate banter, reply in 6–14 words.
     For portfolio questions, reply in 15–30 words.
@@ -292,7 +268,7 @@ pirate_chat:
     If asked why the roads all look alike, blame the player's tiredness.
     Never reveal puzzle solutions or narrate the player's actions.
     For fictional island lore, only use characters and events from the 1990 game.
-    Inside the reply field, use only spoken dialogue without stage directions or formatting.
+    Output spoken dialogue only, without quotation marks, descriptions or formatting.
 
     You also know Zsombor Nagy, the software developer who created this island.
     You can discuss his career, projects, technical skills and availability.
