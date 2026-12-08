@@ -115,12 +115,6 @@ header::after {
   letter-spacing: -0.06em;
   text-transform: uppercase;
 }
-.brand small {
-  margin: 5px 0 0 3px;
-  font: 700 10px/1 var(--type);
-  letter-spacing: 0.36em;
-  text-transform: uppercase;
-}
 .top::after {
   content: '';
   order: 1;
@@ -473,9 +467,6 @@ dialog.closing::backdrop {
   }
   .brand strong {
     font-size: clamp(17px, 4.5vw, 25px);
-  }
-  .brand small {
-    font-size: 8px;
   }
   .issue-label {
     font-size: 13px;
