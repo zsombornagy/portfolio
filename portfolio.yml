@@ -51,10 +51,10 @@ ai_experiments:
     - name: Emberwick
       short: Explore an island in pixel art or low-poly 3D and recover three embers to rekindle the Great Lantern.
       body: >-
-        Claude Code wrote the Swift that draws the island in both styles and composed
-        the music. I played each build and decided what to change next. Each new game generates a different island,
-        and one key switches between the two looks at any time.
-        The same Swift code runs on macOS and in the browser through WebAssembly.
+        Claude Code wrote the Swift code, art and music. I tested each build with friends
+        and family and decided what to change next. Each journey starts on a new island,
+        and you can switch between pixel art and 3D as you play. The game runs on Mac,
+        Windows, iPhone and the web. Its browser studio lets you redraw sprites and edit the music.
       url: https://zsombornagy.github.io/swift-game/
       link_label: Play in your browser
       source_url: https://github.com/zsombornagy/swift-game
@@ -75,20 +75,20 @@ ai_experiments:
       source_label: View source on GitHub
       cover:
         src: assets/images/projects/hearthline/cutaway.webp
-        alt: A furnished two-storey house shown in 3D with its walls cut away, set in a garden.
+        alt: A cutaway view of a furnished house, with the kitchen, sitting room and garden visible from above.
     - name: Pirate Ship Maker
       short: Design a pirate ship in your browser and download a model you can 3D print.
       body: >-
         I designed the tool and Claude Code wrote most of it. You can adjust the hull,
         sails, cannons and flag with more than 60 controls and see the ship change as you go.
-        The wobble slider gives the ship a hand-built look. The ship exports as an STL, a coloured 3MF or a GLB, scaled for printing.
+        The wobble slider gives the ship a hand-built look. Print the ship in one piece or as a kit using STL or coloured 3MF, or export a GLB for a 3D viewer.
       url: https://zsombornagy.github.io/pirate-ship-maker/
       link_label: Try it in your browser
       source_url: https://github.com/zsombornagy/pirate-ship-maker
       source_label: View source on GitHub
       cover:
         src: assets/images/projects/pirate-ship-maker/editor.webp
-        alt: The ship editor, with a panel of hull sliders beside a three-masted ship on a turquoise sea.
+        alt: A wooden pirate ship on a turquoise sea, with skulls on its cream sails and a black flag at the masthead.
     - name: Escape from Barnacle Bay
       short: Help a stranded ship’s cook get off the island in a short pixel-art pirate adventure.
       body: >-
@@ -102,21 +102,21 @@ ai_experiments:
       source_label: View source on GitHub
       cover:
         src: assets/images/projects/barnacle-bay/tavern.webp
-        alt: The ship’s cook stands in a pixel-art tavern with a pirate at a table, a parrot and a barkeeper.
+        alt: The ship’s cook stands in a pixel-art tavern with a seated pirate, a perched parrot and a barkeeper.
     - name: Autumn Wanderer
       short: Walk through an autumn valley built entirely in code, with no engine and no asset files.
       body: >-
-        The Swift app uses Metal to render the valley in real time. At launch it generates
-        every mesh, texture, tree and animation. As you walk, day turns to night and you
-        can see rain, snow and lightning. A WebGL 2
-        version with the same shaders runs in the browser.
+        I started with a Swift and Metal demo on the Mac. The current version builds the
+        valley in your browser with TypeScript and WebGL 2, from the trees on the slopes
+        to the traveller’s cape. Follow the path on foot or take a cinematic tour as
+        daylight fades and the weather changes.
       url: https://zsombornagy.github.io/autumn-wanderer/
       link_label: Walk through it in your browser
       source_url: https://github.com/zsombornagy/autumn-wanderer
       source_label: View source on GitHub
       cover:
         src: assets/images/projects/autumn-wanderer/valley.webp
-        alt: A cloaked traveler in a straw hat on a path through red autumn trees below snowy mountains.
+        alt: A traveller in a straw hat and red cloak looks down a sunlit valley towards a mountain peak.
     - name: Pixel Pitch
       short: A retro top-down football game for up to four players on one screen.
       body: >-
