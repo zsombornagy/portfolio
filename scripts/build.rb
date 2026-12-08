@@ -5,7 +5,6 @@ require 'json'
 require 'tempfile'
 require 'yaml'
 require_relative 'build/distribution'
-require_relative 'build/worker_config'
 
 def h(value)
   raise KeyError, 'Missing text in portfolio.yml' if value.nil?
@@ -59,7 +58,8 @@ template = File.read(File.join(root, 'templates/index.html.erb'), encoding: 'UTF
 page = ERB.new(template, trim_mode: '-').result(binding)
 output = root
 if ARGV == ['--dist']
-  config = pirate_worker_config(content)
+  config = chat.slice('model', 'instructions', 'greetings', 'max_tokens', 'daily_calls')
+  config['pirates'] = island.fetch('pirates').map { |pirate| pirate.fetch('name') }
   output = prepare_distribution(root, config)
 end
 # A failed rebuild leaves the previously published page intact.
