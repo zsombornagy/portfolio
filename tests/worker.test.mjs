@@ -70,6 +70,7 @@ test('replies with the model response and passes the conversation along', async 
   assert.deepEqual(await response.json(), { reply: 'Arr.', suggestions: ['Who?', 'Where?', 'Why?'] });
   const [{ model, input }] = env.calls;
   assert.equal(model, config.model);
+  assert.equal(input.response_format.type, 'json_schema');
   assert.equal(input.max_tokens, config.max_tokens);
   assert.deepEqual(input.messages.map(message => message.role), ['system', 'user', 'assistant', 'user']);
   assert.equal(input.messages.at(-1).content, 'Hello');
@@ -79,7 +80,7 @@ test('keeps usable dialogue when the model varies its formatting', async () => {
   const reply = 'The grog ate me mug.';
   const suggestions = ['Which grog?', 'Where?', 'Again?'];
   for (const [output, expected] of [
-    [reply, config.starters.slice(0, 3)],
+    [reply, []],
     ['```json\n' + JSON.stringify({ reply, suggestions }) + '\n```', suggestions],
   ]) {
     const env = createEnv({ AI: { run: async () => ({ response: output }) } });

@@ -227,12 +227,12 @@
       <button type="button" class="close" autofocus aria-label="<%= h chat.fetch('close') %>"><%= h work.fetch('close_symbol') %></button>
       <div class="conversation" role="log" aria-labelledby="pirate-name"></div>
       <form>
-        <div class="chat-suggestions" role="group" aria-label="<%= h chat.fetch('suggestions_label') %>"></div>
         <label for="pirate-message"><%= h chat.fetch('input_label') %></label>
         <div class="reply">
           <input id="pirate-message" type="text" maxlength="400" required autocomplete="off" />
           <button class="primary" type="submit"><%= h chat.fetch('send') %></button>
         </div>
+        <div class="chat-suggestions" role="group" aria-label="<%= h chat.fetch('suggestions_label') %>"></div>
         <div class="visitor-check"></div>
         <p role="status"></p>
       </form>
