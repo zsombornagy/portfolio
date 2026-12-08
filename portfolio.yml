@@ -16,7 +16,7 @@ hero:
   first_name: Zsombor
   last_name: Nagy
   role: iOS & Unity Developer
-  introduction: AI-fluent crafter of apps and games
+  introduction: Lately I’ve been making games with AI.
   work_link: Explore my work
   facts:
     - { label: Building software since, value: 2005 }
@@ -51,9 +51,8 @@ ai_experiments:
     - name: Emberwick
       short: Explore an island in pixel art or low-poly 3D and recover three embers to rekindle the Great Lantern.
       body: >-
-        I directed Emberwick one playtest at a time. Claude Code wrote the Swift code,
-        drew the pixel art and low-poly 3D in code, and composed the music. I played each
-        build and decided what to change next. Each new game generates a different island,
+        Claude Code wrote the Swift that draws the island in both styles and composed
+        the music. I played each build and decided what to change next. Each new game generates a different island,
         and one key switches between the two looks at any time.
         The same Swift code runs on macOS and in the browser through WebAssembly.
       url: https://zsombornagy.github.io/swift-game/
@@ -80,10 +79,9 @@ ai_experiments:
     - name: Pirate Ship Maker
       short: Design a pirate ship in your browser and download a model you can 3D print.
       body: >-
-        I set the direction and Claude Code did most of the implementation. Every part of
-        the ship is generated from parameters, from the hull and sails to the cannons and
-        flag. More than 60 controls rebuild it instantly, and a wobble slider makes it look
-        hand-built. The ship exports as an STL, a coloured 3MF or a GLB, scaled for printing.
+        I designed the tool and Claude Code wrote most of it. You can adjust the hull,
+        sails, cannons and flag with more than 60 controls and see the ship change as you go.
+        The wobble slider gives the ship a hand-built look. The ship exports as an STL, a coloured 3MF or a GLB, scaled for printing.
       url: https://zsombornagy.github.io/pirate-ship-maker/
       link_label: Try it in your browser
       source_url: https://github.com/zsombornagy/pirate-ship-maker
@@ -96,7 +94,7 @@ ai_experiments:
       body: >-
         Fennimore Pike wakes from a nap in a flour barrel to find his crew has sailed off
         with his secret chowder recipe. The game started as an AI-generated single HTML file.
-        With Claude Code I split it into modules, gave it a visual pass, music and a
+        I used Claude Code to split it into modules, rework the art and add music and a
         generated voice-over. All the art is drawn in code and the music is synthesised live.
       url: https://zsombornagy.github.io/escape-from-barnacle-bay/
       link_label: Play in your browser
@@ -108,9 +106,9 @@ ai_experiments:
     - name: Autumn Wanderer
       short: Walk through an autumn valley built entirely in code, with no engine and no asset files.
       body: >-
-        A real-time tech demo with the look of a big-budget game. Swift drives Metal directly,
-        and every mesh, texture, tree and animation is generated at launch. The day and night
-        cycle and the weather change the valley, from rain and snow to lightning. A WebGL 2
+        The Swift app uses Metal to render the valley in real time. At launch it generates
+        every mesh, texture, tree and animation. As you walk, day turns to night and you
+        can see rain, snow and lightning. A WebGL 2
         version with the same shaders runs in the browser.
       url: https://zsombornagy.github.io/autumn-wanderer/
       link_label: Walk through it in your browser
@@ -122,8 +120,8 @@ ai_experiments:
     - name: Pixel Pitch
       short: A retro top-down football game for up to four players on one screen.
       body: >-
-        An eleven-a-side arcade football game with aftertouch, CPU teammates and a full
-        match flow. Up to four people can play with any mix of keyboard and gamepads.
+        An eleven-a-side arcade football game with CPU teammates and aftertouch, so you can bend
+        the ball after you kick it. Up to four people can play with any mix of keyboard and gamepads.
         Every sprite is drawn in code, and the chiptune music and sound effects are
         synthesised in the browser.
       url: https://zsombornagy.github.io/retro-football/
@@ -156,8 +154,8 @@ experience:
       role: Senior iOS Developer
       description: >-
         I maintain Art Logo Maker’s iOS codebase and introduced Swift and SwiftUI alongside
-        Objective-C and UIKit. As the app evolves, part of my job is making sure people can
-        keep working on designs they created in earlier versions.
+        Objective-C and UIKit. When I ship an update, I make sure people can still edit designs
+        they saved in earlier versions.
     - company: Gro Play
       dates: 2014–2024
       role: Unity Developer
@@ -180,8 +178,7 @@ experience:
 about:
   heading: About me
   introduction: >-
-    I’m a Hungarian software developer based in Poland. I pay attention to the small details
-    that make software feel good to use.
+    I’m a Hungarian software developer based in Poland.
   background: >-
     Since 2012 I’ve worked independently and with small international teams. Before that, I
     did distributed computing research at the NIIF Institute in Budapest.
@@ -193,7 +190,7 @@ about:
 
 contact:
   heading: Get in touch
-  availability: Open to remote contracts and long-term engagements.
+  availability: I’m available for remote contracts, including long-term work.
   email: work@zsombor42.dev
   links:
     - label: LinkedIn
