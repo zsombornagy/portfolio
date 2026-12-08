@@ -204,7 +204,7 @@ contact:
 theme:
   paper: "#f8e7cb"
   ink: "#251e23"
-  accent: "#ffab20"  # Orange from the island lights.
+  accent: "#f58227"  # Torch orange.
   muted_text: "#504046"
 
 pirate_chat:
