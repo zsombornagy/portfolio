@@ -281,8 +281,7 @@ dialog.dragging #detail {
   position: relative;
   min-width: 0;
   overflow: hidden;
-  background: #d3c4a8;
-  background-image: linear-gradient(175deg, #e5dbc6, transparent 75%);
+  background: #504b47;
   user-select: none;
 }
 .photo-track, .photo-group {
@@ -298,7 +297,7 @@ dialog.dragging #detail {
 .photo-group {
   position: relative;
   padding: 35px 0 31px;
-  background: var(--grain) 0 0 / 210px, linear-gradient(175deg, #e5dbc6, #c8b796);
+  background: var(--grain) 0 0 / 210px, linear-gradient(180deg, #595450, #484440);
   background-blend-mode: multiply;
 }
 /* The cord and its fixing travel with the prints attached to this span. */
@@ -331,8 +330,8 @@ dialog.dragging #detail {
   box-sizing: border-box;
   width: clamp(200px, 63vw, 350px);
   margin: 0 16px;
-  padding: 8px 8px 20px;
-  background: var(--grain) 0 0 / 280px, #fffaf0;
+  padding: 4px 4px 11px;
+  background: #baafa0;
   box-shadow: 0 1px 1px #34281750, 2px 5px 6px -2px #34281766;
   transform-origin: 50% 0;
   transform: rotate(-2deg);
@@ -367,8 +366,8 @@ dialog.dragging #detail {
   box-shadow: 1px 1px var(--ink);
   min-width: 32px;
   min-height: 28px;
-  background: var(--paper);
-  color: var(--ink);
+  background: #45413d;
+  color: #eee7dc;
   cursor: pointer;
 }
 @media (prefers-reduced-motion: reduce) {
