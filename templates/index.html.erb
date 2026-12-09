@@ -134,7 +134,7 @@
           <h2 class="ruled"><span><%= h section.fetch('heading') %></span></h2>
           <div id="<%= grid_id %>" class="project-grid">
 <% entries.each do |project| -%>
-            <details class="project-entry">
+            <details class="project-entry" data-slides="<%= h project.fetch('slides', []).to_json %>">
               <summary class="card" aria-label="<%= h work.fetch('card_label').gsub('{name}') { project.fetch('name') } %>">
                 <div class="card-piece card-photo">
                   <div class="art">

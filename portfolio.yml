@@ -48,6 +48,9 @@ ai_experiments:
       cover:
         src: assets/images/projects/portfolio/cover.webp
         alt: The portfolio’s printed cover with a pixel-art island inside an illustrated CRT monitor.
+      slides:
+        - src: assets/images/projects/portfolio/selected-work.webp
+          alt: Selected work presented as paper cards with pink and black halftone screenshots.
     - name: Emberwick
       short: Search the island for three embers to rekindle the Great Lantern.
       body: >-
@@ -62,6 +65,11 @@ ai_experiments:
       cover:
         src: assets/images/projects/emberwick/title.webp
         alt: The Emberwick title screen, with the village in pixel art on the left and low-poly 3D on the right.
+      slides:
+        - src: assets/images/projects/emberwick/rimefell.webp
+          alt: The traveler fights hooded monsters and bats in a snowy Rimefell shrine, in low-poly 3D.
+        - src: assets/images/projects/emberwick/boss.webp
+          alt: The Hollow King gathers a ring of purple projectiles beside the village lantern, in pixel art.
     - name: Hearthline
       short: Draw rooms, furnish up to four storeys, shape the garden, then walk through the house.
       body: >-
@@ -76,6 +84,11 @@ ai_experiments:
       cover:
         src: assets/images/projects/hearthline/cutaway.webp
         alt: A cutaway view of a furnished house, with the kitchen, sitting room and garden visible from above.
+      slides:
+        - src: assets/images/projects/hearthline/exterior.webp
+          alt: The finished house from outside, with a grey gabled roof, a path and trees.
+        - src: assets/images/projects/hearthline/walk-through.webp
+          alt: A first-person view of an upstairs room with a wardrobe, a desk and a staircase railing.
     - name: Pirate Ship Maker
       short: Design a pirate ship in your browser and download a model you can 3D print.
       body: >-
@@ -89,6 +102,11 @@ ai_experiments:
       cover:
         src: assets/images/projects/pirate-ship-maker/editor.webp
         alt: A wooden pirate ship on a turquoise sea, with skulls on its cream sails and a black flag at the masthead.
+      slides:
+        - src: assets/images/projects/pirate-ship-maker/galleon.webp
+          alt: A galleon with red castles and white sails painted with skulls and crossbones.
+        - src: assets/images/projects/pirate-ship-maker/ghost-ship.webp
+          alt: A dark ghost ship with ragged pale-green sails and a serpent figurehead.
     - name: Escape from Barnacle Bay
       short: Help a stranded ship’s cook get off the island in a short pixel-art pirate adventure.
       body: >-
@@ -103,6 +121,11 @@ ai_experiments:
       cover:
         src: assets/images/projects/barnacle-bay/tavern.webp
         alt: The ship’s cook stands in a pixel-art tavern with a seated pirate, a perched parrot and a barkeeper.
+      slides:
+        - src: assets/images/projects/barnacle-bay/dock.webp
+          alt: A moonlit dock with the Rusty Anchor tavern, Quibble’s shop and the dockmaster’s hut.
+        - src: assets/images/projects/barnacle-bay/jungle.webp
+          alt: An old hermit beside a Keep Out sign in front of a thatched hut in the jungle at night.
     - name: Autumn Wanderer
       short: Walk through an autumn valley built entirely in code, with no engine and no asset files.
       body: >-
@@ -117,6 +140,11 @@ ai_experiments:
       cover:
         src: assets/images/projects/autumn-wanderer/valley.webp
         alt: A traveller in a straw hat and red cloak looks down a sunlit valley towards a mountain peak.
+      slides:
+        - src: assets/images/projects/autumn-wanderer/pagoda.webp
+          alt: A five-storey pagoda on a hill among red and orange trees.
+        - src: assets/images/projects/autumn-wanderer/thunderstorm.webp
+          alt: Lightning strikes over a lake and a red torii gate in a rainstorm.
     - name: Pixel Pitch
       short: A retro top-down football game for up to four players on one screen.
       body: >-
@@ -131,6 +159,11 @@ ai_experiments:
       cover:
         src: assets/images/projects/pixel-pitch/title.webp
         alt: The Pixel Pitch title screen on a dark green pitch, with Play, How to play and sound options.
+      slides:
+        - src: assets/images/projects/pixel-pitch/match.webp
+          alt: Tiny pixel footballers near the centre circle of a striped green pitch.
+        - src: assets/images/projects/pixel-pitch/goal.webp
+          alt: A large GOAL! banner over the pitch with confetti after Dynamo Volta score.
     - name: Last Call
       short: A rain-soaked alley at night, a ringing payphone, and a short real-time rendering demo.
       body: >-
@@ -145,6 +178,11 @@ ai_experiments:
       cover:
         src: assets/images/projects/last-call/alley.webp
         alt: A wet alley at night lit by warm windows and a red neon sign.
+      slides:
+        - src: assets/images/projects/last-call/figure.webp
+          alt: A figure with an umbrella stands in a foggy blue-lit alley in the rain.
+        - src: assets/images/projects/last-call/neon.webp
+          alt: A red neon sign reading 여관 glows above a dark, rainy street.
 
 experience:
   heading: Experience
@@ -323,6 +361,11 @@ projects:
     cover:
       src: assets/images/projects/art-logo-maker/template-library.webp
       alt: A tablet and phone displaying a grid of logo templates.
+    slides:
+      - src: assets/images/projects/art-logo-maker/logo-categories.webp
+        alt: Three overlapping phones showing logo categories and designs.
+      - src: assets/images/projects/art-logo-maker/design-examples.webp
+        alt: Bright Glyphs stationery, poster templates and the mobile graphic editor.
 
   - name: JerryMaya Detective Agency
     short: Explore Valleby as a pair of young detectives in a 2D puzzle-platformer for kids.
@@ -338,6 +381,11 @@ projects:
     cover:
       src: assets/images/projects/jerrymaya/cafe-investigation.webp
       alt: Two young detectives meet a woman beside a coffee urn and a locked cabinet.
+    slides:
+      - src: assets/images/projects/jerrymaya/portrait-gallery.webp
+        alt: The detectives explore a staircase beneath a wall of portraits.
+      - src: assets/images/projects/jerrymaya/suspect-board.webp
+        alt: A case board with suspect portraits, crossed-out leads and a mystery silhouette.
 
   - name: Cook-Out
     short: Porting a VR cooking game from Meta Quest to PICO headsets.
@@ -348,6 +396,11 @@ projects:
     cover:
       src: assets/images/projects/cook-out/kitchen-counter.webp
       alt: A first-person view across a busy VR kitchen with sandwich ingredients and waiting customers.
+    slides:
+      - src: assets/images/projects/cook-out/sandwich-order.webp
+        alt: A cook reaches across the counter with a sandwich order in progress.
+      - src: assets/images/projects/cook-out/dinner-service.webp
+        alt: A line of colorful fantasy diners waiting at the kitchen window.
 
   - name: Grow Planet
     short: Explore a village, build with blocks, and program a garden robot.
@@ -359,6 +412,11 @@ projects:
     cover:
       src: assets/images/projects/grow-planet/village-harbor.webp
       alt: A wooden jetty and boat on blue water beside a colorful village.
+    slides:
+      - src: assets/images/projects/grow-planet/block-dog.webp
+        alt: A three-dimensional dog built from blocks in the blue grid editor.
+      - src: assets/images/projects/grow-planet/garden-program.webp
+        alt: A grid of garden plots above a visual programming sequence.
 
   - name: Orro World
     short: A meditation app with 3D sound gardens, built in Unity.
@@ -370,6 +428,11 @@ projects:
     cover:
       src: assets/images/projects/orro-world/meditation-worlds.webp
       alt: Three Orro screens with sound gardens, floating spheres and a guided meditation player.
+    slides:
+      - src: assets/images/projects/orro-world/cloud-tree.webp
+        alt: Pearlescent clouds growing from a branching sculpture above blue water.
+      - src: assets/images/projects/orro-world/dream-gardens.webp
+        alt: Orro’s meditative gardens and pink dreamscape shown on paired phone screens.
 
   - name: Grow Forest
     short: Plant trees and follow the wood from the forest to the workshop.
@@ -381,6 +444,11 @@ projects:
     cover:
       src: assets/images/projects/grow-forest/planting-trees.webp
       alt: A small flying character carries soil beside a birch tree on a green hillside.
+    slides:
+      - src: assets/images/projects/grow-forest/wood-workshop.webp
+        alt: Clear tubes loop above a bowl in the wood workshop.
+      - src: assets/images/projects/grow-forest/forest-home.webp
+        alt: A rabbit in a wood-floored house with a bed, chairs and a chest.
 
   - name: Play 123, Alfie Atkins
     short: Practice counting and measuring in Alfie’s kitchen.
@@ -393,6 +461,11 @@ projects:
     cover:
       src: assets/images/projects/play-123/alfie-at-lunch.webp
       alt: Alfie at the kitchen table with a plate of food.
+    slides:
+      - src: assets/images/projects/play-123/candy-two.webp
+        alt: Wrapped sweets arranged in the shape of the number two.
+      - src: assets/images/projects/play-123/measuring-jugs.webp
+        alt: Three graduated measuring jugs with different quantities of liquid.
 
   - name: Find Adventure! Alfie Atkins
     short: Build a vehicle with Alfie and fly it to other worlds.
@@ -404,6 +477,11 @@ projects:
     cover:
       src: assets/images/projects/find-adventure/vehicle-workshop.webp
       alt: A multicolored homemade vehicle with a propeller in Alfie’s workshop.
+    slides:
+      - src: assets/images/projects/find-adventure/alfies-helicopter.webp
+        alt: Alfie pilots a yellow homemade helicopter above an illustrated craft table.
+      - src: assets/images/projects/find-adventure/space-castle.webp
+        alt: Alfie’s craft approaches a castle on a red planet in a starry sky.
 
   - name: Grow Flowers & Bees
     short: Design colorful flowers and watch bees visit them.
@@ -416,3 +494,8 @@ projects:
     cover:
       src: assets/images/projects/grow-flowers/flower-designer.webp
       alt: A smiling flower with multicolored petals in the flower designer.
+    slides:
+      - src: assets/images/projects/grow-flowers/meadow.webp
+        alt: A rabbit and a bee among flowers in a green meadow.
+      - src: assets/images/projects/grow-flowers/garden-title.webp
+        alt: Bees hover around the flower-covered Grow Flowers title.
