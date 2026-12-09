@@ -297,61 +297,54 @@ dialog.dragging #detail {
 .photo-group {
   position: relative;
   align-items: flex-start;
-  padding: 35px 0 31px;
-  background: var(--grain) 0 0 / 210px, linear-gradient(180deg, #595450, #484440);
-  background-blend-mode: multiply;
+  padding: 43px 0 29px;
+  background: radial-gradient(ellipse at 68% 100%, #81644d 0%, transparent 58%),
+    radial-gradient(ellipse at 27% 12%, #302620, transparent 62%), #493a31;
 }
-/* The cord and its fixing travel with the prints attached to this span. */
-.photo-group::before {
-  content: '';
-  position: absolute;
-  top: 16px;
-  left: 0;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #e1c49b, #806947 55%, #50402f 80%);
-  box-shadow: 1px 2px 2px #4f392e66;
-}
+/* Keep the weave and the prints on the same moving span. */
 .photo-group::after {
   content: '';
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 5px;
-  height: 22px;
-  border-bottom: 3px solid #806746;
-  border-radius: 0 0 50% 50%;
-  box-shadow: 0 2px 1px -1px #54412670;
+  inset: 34px 0 auto;
+  height: 4px;
+  background: linear-gradient(0deg, #70554299, transparent 65%),
+    repeating-linear-gradient(32deg, #ae9782 0 1px, #dfcdb5 2px, #c4af97 4px);
+  border-radius: 45%;
+  box-shadow: 0 4px 3px #20150e85;
   pointer-events: none;
 }
 .hanging-print {
   position: relative;
   z-index: 1;
   box-sizing: border-box;
-  width: clamp(200px, 63vw, 350px);
-  margin: 0 16px;
-  padding: 7px 7px 14px;
-  background: linear-gradient(155deg, #c8bdad, #b5aa9a);
-  border-bottom: 1px solid #948777;
-  box-shadow: 0 1px 2px #19151266, 1px 4px 5px -2px #211b1770;
+  width: clamp(200px, 70vw, 338px);
+  margin: 0 4px;
+  padding: 8px 8px 12px;
+  background: var(--grain) center / 230px, #d9c9b4;
+  background-blend-mode: multiply;
+  border-radius: 2px;
+  box-shadow: inset 0 1px 1px #fff3dd88, 0 1px 1px #483729,
+    2px 6px 6px #23181070;
   transform-origin: 50% 0;
-  transform: rotate(-1deg);
+  transform: rotate(-2.2deg);
 }
-.hanging-print:nth-child(even) { transform: rotate(0.75deg); }
+.hanging-print:nth-child(even) { transform: rotate(2.4deg); }
 .hanging-print::before {
   content: '';
   position: absolute;
-  top: -17px;
-  left: 50%;
-  width: 8px;
-  height: 24px;
-  border-radius: 1px;
-  transform: rotate(-5deg);
-  background: linear-gradient(0deg, transparent 47%, #776c59 48% 54%, transparent 55%),
-    linear-gradient(90deg, #95704a, #e3c697 35%, #c29b6b 75%, #93714b);
-  box-shadow: 1px 2px 2px #513c2760;
+  top: -30px;
+  left: calc(50% - 6px);
+  width: 12px;
+  height: 46px;
+  border-radius: 2px 2px 1px 1px;
+  transform: rotate(-3deg);
+  background: linear-gradient(0deg, transparent 40%, #6c5848 41%, #bcae9c 45%, transparent 47%),
+    repeating-linear-gradient(87deg, transparent 0 3px, #86573338 4px, transparent 5px),
+    linear-gradient(90deg, #9d6943, #e1b182 22%, #c59264 90%, #956746);
+  box-shadow: inset 1px 0 1px #f4cba3, -2px 2px 0 -1px #946b49,
+    2px 3px 3px #39251977;
 }
+.hanging-print:nth-child(even)::before { transform: rotate(4deg); }
 .hanging-print img {
   display: block;
   width: 100%;
