@@ -292,15 +292,6 @@ dialog.dragging #detail {
   background-image: linear-gradient(175deg, #e5dbc6, transparent 75%);
   user-select: none;
 }
-.photo-line::before {
-  content: '';
-  position: absolute;
-  top: 16px;
-  inset-inline: 0;
-  height: 3px;
-  background: repeating-linear-gradient(115deg, #756040 0 2px, #ac936e 2px 4px);
-  box-shadow: 0 2px 2px #49372140;
-}
 .photo-track, .photo-group {
   display: flex;
   width: max-content;
@@ -312,29 +303,60 @@ dialog.dragging #detail {
   to { transform: translateX(-50%); }
 }
 .photo-group {
-  padding: 21px 0 22px;
+  position: relative;
+  padding: 35px 0 31px;
+  background: var(--grain) 0 0 / 210px, linear-gradient(175deg, #e5dbc6, #c8b796);
+  background-blend-mode: multiply;
+}
+/* The cord and its fixing travel with the prints attached to this span. */
+.photo-group::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e1c49b, #806947 55%, #50402f 80%);
+  box-shadow: 1px 2px 2px #4f392e66;
+}
+.photo-group::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 5px;
+  height: 22px;
+  border-bottom: 3px solid #806746;
+  border-radius: 0 0 50% 50%;
+  box-shadow: 0 2px 1px -1px #54412670;
+  pointer-events: none;
 }
 .hanging-print {
   position: relative;
+  z-index: 1;
   box-sizing: border-box;
   width: clamp(200px, 63vw, 350px);
-  margin: 0 12px;
+  margin: 0 16px;
   padding: 8px 8px 20px;
-  background: #fffaf0;
-  box-shadow: 1px 3px 5px #34281750;
+  background: var(--grain) 0 0 / 280px, #fffaf0;
+  box-shadow: 0 1px 1px #34281750, 2px 5px 6px -2px #34281766;
   transform-origin: 50% 0;
   transform: rotate(-2deg);
 }
-.hanging-print:nth-child(even) { transform: rotate(2deg); }
+.hanging-print:nth-child(even) { transform: rotate(1.5deg); }
 .hanging-print::before {
   content: '';
   position: absolute;
-  top: -11px;
+  top: -17px;
   left: 50%;
-  width: 7px;
-  height: 17px;
-  background: linear-gradient(90deg, #906742, #d0a878 55%, #af8056);
-  box-shadow: 1px 1px 2px #513c2780;
+  width: 8px;
+  height: 24px;
+  border-radius: 1px;
+  transform: rotate(-5deg);
+  background: linear-gradient(0deg, transparent 47%, #776c59 48% 54%, transparent 55%),
+    linear-gradient(90deg, #95704a, #e3c697 35%, #c29b6b 75%, #93714b);
+  box-shadow: 1px 2px 2px #513c2760;
 }
 .hanging-print img {
   display: block;
@@ -345,8 +367,11 @@ dialog.dragging #detail {
 }
 .photo-pause {
   position: absolute;
-  bottom: 4px;
-  right: 6px;
+  bottom: 6px;
+  right: 8px;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  box-shadow: 1px 1px var(--ink);
   min-width: 32px;
   min-height: 28px;
   background: var(--paper);
