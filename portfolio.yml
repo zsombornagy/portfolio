@@ -408,8 +408,9 @@ projects:
   - name: Grow Flowers & Bees
     short: Design colorful flowers and watch bees visit them.
     body: >-
-      I was part of the Gro Play team behind this garden game. Children paint petals for
-      flowers in their meadow and learn how bees pollinate them.
+      My first Unity project was this game about biodiversity, which I worked on at Gro Play.
+      Children draw on one petal and the pattern repeats around the flower like a kaleidoscope.
+      They help bees collect nectar and pollinate their flowers, spreading their designs across the meadow and unlocking new colors and brushes.
     catalog: gro_play
     landmark: { x: 126, y: 30 }
     cover:
