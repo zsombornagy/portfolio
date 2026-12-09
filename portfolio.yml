@@ -385,8 +385,9 @@ projects:
   - name: Play 123, Alfie Atkins
     short: Practice counting and measuring in Alfie’s kitchen.
     body: >-
-      At Gro Play, I worked on this Unity game about everyday maths. Children form numbers
-      with sweets and compare quantities using measuring jugs.
+      At Gro Play, I worked on this Unity game about everyday maths for children ages 4–9.
+      In Alfie’s kitchen, children explore numbers and simple maths symbols through play.
+      They form numbers with sweets and use measuring jugs to compare quantities.
     catalog: gro_play
     landmark: { x: 154, y: 55, light: pink }
     cover:
