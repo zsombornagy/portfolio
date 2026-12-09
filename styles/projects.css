@@ -283,3 +283,79 @@ dialog.dragging #detail {
 .reset-cards[hidden] {
   display: none;
 }
+
+.photo-line {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: #d3c4a8;
+  background-image: linear-gradient(175deg, #e5dbc6, transparent 75%);
+  user-select: none;
+}
+.photo-line::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  inset-inline: 0;
+  height: 3px;
+  background: repeating-linear-gradient(115deg, #756040 0 2px, #ac936e 2px 4px);
+  box-shadow: 0 2px 2px #49372140;
+}
+.photo-track, .photo-group {
+  display: flex;
+  width: max-content;
+}
+.photo-track.scrolling {
+  animation: scroll-prints 36s linear infinite;
+}
+@keyframes scroll-prints {
+  to { transform: translateX(-50%); }
+}
+.photo-group {
+  padding: 21px 0 22px;
+}
+.hanging-print {
+  position: relative;
+  box-sizing: border-box;
+  width: clamp(200px, 63vw, 350px);
+  margin: 0 12px;
+  padding: 8px 8px 20px;
+  background: #fffaf0;
+  box-shadow: 1px 3px 5px #34281750;
+  transform-origin: 50% 0;
+  transform: rotate(-2deg);
+}
+.hanging-print:nth-child(even) { transform: rotate(2deg); }
+.hanging-print::before {
+  content: '';
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 7px;
+  height: 17px;
+  background: linear-gradient(90deg, #906742, #d0a878 55%, #af8056);
+  box-shadow: 1px 1px 2px #513c2780;
+}
+.hanging-print img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: var(--ink);
+}
+.photo-pause {
+  position: absolute;
+  bottom: 4px;
+  right: 6px;
+  min-width: 32px;
+  min-height: 28px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-line .photo-track { animation: none; width: 100%; }
+  .photo-group { width: 100%; flex-wrap: wrap; justify-content: center; gap: 20px 0; }
+  .hanging-print { width: min(240px, 80%); }
+  .photo-pause, .photo-group[aria-hidden] { display: none; }
+}

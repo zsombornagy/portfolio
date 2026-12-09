@@ -1,15 +1,49 @@
+function createPhotoLine(slides) {
+  const line = document.createElement('div');
+  line.className = 'photo-line';
+  const track = document.createElement('div');
+  track.className = 'photo-track';
+  const group = document.createElement('div');
+  group.className = 'photo-group';
+  for (const slide of slides) {
+    const print = document.createElement('div');
+    print.className = 'hanging-print';
+    const image = new Image();
+    image.src = slide.src;
+    image.alt = slide.alt;
+    image.draggable = false;
+    print.append(image);
+    group.append(print);
+  }
+  track.append(group);
+  line.append(track);
+  if (slides.length > 1) {
+    const copy = group.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    track.append(copy);
+    track.classList.add('scrolling');
+    track.style.animationDuration = slides.length * 12 + 's';
+    const pause = document.createElement('button');
+    pause.type = 'button';
+    pause.className = 'photo-pause';
+    function setPaused(paused) {
+      track.style.animationPlayState = paused ? 'paused' : 'running';
+      pause.textContent = paused ? '▶' : 'Ⅱ';
+      pause.setAttribute('aria-label', paused ? 'Resume photo scrolling' : 'Pause photo scrolling');
+    }
+    setPaused(false);
+    pause.addEventListener('click', () => setPaused(track.style.animationPlayState !== 'paused'));
+    line.append(pause);
+  }
+  return line;
+}
+
 function setupProjectGrids(dialogSettings) {
   const board = document.querySelector('#project-board');
   const dialog = document.querySelector('#project-dialog');
   const detail = dialog.querySelector('#detail');
   const showDialog = setupProjectDialog(dialog, detail, dialogSettings);
   const heading = detail.querySelector('.project-heading');
-
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let slideTimer;
-  dialog.addEventListener('close', () => {
-    if (!dialog.open) clearInterval(slideTimer);
-  });
 
   board.querySelectorAll('.project-entry').forEach(entry => {
     const summary = entry.querySelector('summary');
@@ -23,24 +57,11 @@ function setupProjectGrids(dialogSettings) {
     card.addEventListener('click', event => {
       event.preventDefault();
       heading.querySelector('h2').textContent = card.querySelector('h3').textContent;
-      const cover = document.createElement('div');
-      cover.className = 'art';
-      const image = card.querySelector('img').cloneNode();
-      cover.append(image);
-      detail.replaceChildren(heading, cover,
+      const cover = card.querySelector('img');
+      const slides = [{ src: cover.getAttribute('src'), alt: cover.alt }, ...JSON.parse(entry.dataset.slides)];
+      detail.replaceChildren(heading, createPhotoLine(slides),
         entry.querySelector('.detailbody').cloneNode(true));
       showDialog();
-      clearInterval(slideTimer);
-      const slides = [{ src: image.getAttribute('src'), alt: image.alt }, ...JSON.parse(entry.dataset.slides)];
-      let index = 0;
-      if (slides.length > 1) {
-        slideTimer = setInterval(() => {
-          if (!dialog.open || document.hidden || reducedMotion.matches) return;
-          index = (index + 1) % slides.length;
-          image.alt = slides[index].alt;
-          image.src = slides[index].src;
-        }, 4000);
-      }
     });
   });
   setupCardDragging(board);
