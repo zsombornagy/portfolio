@@ -111,9 +111,10 @@ ai_experiments:
       short: Help a stranded ship’s cook get off the island in a short pixel-art pirate adventure.
       body: >-
         Fennimore Pike wakes from a nap in a flour barrel to find his crew has sailed off
-        with his secret chowder recipe. The game started as an AI-generated single HTML file.
-        I used Claude Code to split it into modules, rework the art and add music and a
-        generated voice-over. All the art is drawn in code and the music is synthesised live.
+        with his secret chowder recipe. I worked with Claude Code on this point-and-click
+        adventure. It runs in plain JavaScript, draws its pixel art on a canvas, and
+        synthesises music and sound effects as you play. I used ElevenLabs to give each
+        character a distinct voice, generating the dialogue clips ahead of time.
       url: https://zsombornagy.github.io/escape-from-barnacle-bay/
       link_label: Play in your browser
       source_url: https://github.com/zsombornagy/escape-from-barnacle-bay
