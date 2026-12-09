@@ -408,7 +408,7 @@ projects:
   - name: Grow Flowers & Bees
     short: Design colorful flowers and watch bees visit them.
     body: >-
-      My first Unity project was this game about biodiversity, which I worked on at Gro Play.
+      In 2014, I worked on my first Unity project at Gro Play, a game about biodiversity.
       Children draw on one petal and the pattern repeats around the flower like a kaleidoscope.
       They help bees collect nectar and pollinate their flowers, spreading their designs across the meadow and unlocking new colors and brushes.
     catalog: gro_play
