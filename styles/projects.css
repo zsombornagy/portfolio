@@ -298,8 +298,9 @@ dialog.dragging #detail {
   position: relative;
   align-items: flex-start;
   padding: 43px 0 29px;
-  background: radial-gradient(ellipse at 68% 100%, #81644d 0%, transparent 58%),
-    radial-gradient(ellipse at 27% 12%, #302620, transparent 62%), #493a31;
+  /* Fade both pools of light to the base colour before the strip repeats. */
+  background: radial-gradient(ellipse 32% 85% at 68% 100%, #81644d, transparent),
+    radial-gradient(ellipse 27% 75% at 27% 12%, #302620, transparent), #493a31;
 }
 /* Keep the weave and the prints on the same moving span. */
 .photo-group::after {
