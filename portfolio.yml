@@ -375,6 +375,7 @@ projects:
     short: Plant trees and follow the wood from the forest to the workshop.
     body: >-
       I worked on Grow Forest as part of Gro Play’s educational games team.
+      Players help Banja and her friends build a community in the forest. They learn about sustainable forestry by planting and harvesting trees, then using the wood to build houses and renovate old buildings.
     catalog: gro_play
     landmark: { x: 50, y: 79 }
     cover:
