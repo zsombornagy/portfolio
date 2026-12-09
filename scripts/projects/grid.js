@@ -46,6 +46,16 @@ function setupProjectGrids(dialogSettings) {
   const showDialog = setupProjectDialog(dialog, detail, dialogSettings);
   const heading = detail.querySelector('.project-heading');
 
+  const prepareCards = new WeakMap();
+  let latestOpen = 0;
+  const nearby = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      nearby.unobserve(target);
+      prepareCards.get(target)();
+    }
+  }, { rootMargin: '200px' });
+
   board.querySelectorAll('.project-entry').forEach(entry => {
     const summary = entry.querySelector('summary');
     const card = document.createElement('button');
@@ -55,13 +65,33 @@ function setupProjectGrids(dialogSettings) {
     card.append(...summary.children);
     entry.replaceWith(card);
     card.setAttribute('aria-haspopup', 'dialog');
-    card.addEventListener('click', event => {
+    let prepared;
+    function prepare() {
+      if (!prepared) {
+        const cover = card.querySelector('img');
+        const slides = [{ src: cover.getAttribute('src'), alt: cover.alt }, ...JSON.parse(entry.dataset.slides)];
+        const line = createPhotoLine(slides, entry.hasAttribute('data-unframed'));
+        const images = Array.from(line.querySelectorAll('img'));
+        prepared = Promise.all(images.map(image => {
+          if (image.decode) return image.decode().catch(() => {});
+          if (image.complete) return;
+          return new Promise(resolve => { image.onload = image.onerror = resolve; });
+        })).then(() => line);
+      }
+      return prepared;
+    }
+    prepareCards.set(card, prepare);
+    if (nearby) nearby.observe(card);
+    card.addEventListener('focus', prepare);
+    card.addEventListener('pointerenter', prepare);
+    card.addEventListener('click', async event => {
       event.preventDefault();
+      const request = ++latestOpen;
+      const line = await prepare();
+      if (request !== latestOpen || document.querySelector('dialog[open]')) return;
+      prepared = null;
       heading.querySelector('h2').textContent = card.querySelector('h3').textContent;
-      const cover = card.querySelector('img');
-      const slides = [{ src: cover.getAttribute('src'), alt: cover.alt }, ...JSON.parse(entry.dataset.slides)];
-      detail.replaceChildren(createPhotoLine(slides, entry.hasAttribute('data-unframed')), heading,
-        entry.querySelector('.detailbody').cloneNode(true));
+      detail.replaceChildren(line, heading, entry.querySelector('.detailbody').cloneNode(true));
       showDialog();
     });
   });
