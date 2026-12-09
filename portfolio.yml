@@ -151,6 +151,7 @@ ai_experiments:
     - name: Pixel Pitch
       short: Top-down arcade football for up to four players, with two commentators calling the match.
       body: >-
+        I used Claude to build Pixel Pitch.
         Play on the same side or split into rival teams. You can curl a shot after it leaves
         your boot and hear the commentators call out the scorer if it goes in.
         The pair use the browser’s text-to-speech to follow the play and trade jokes
