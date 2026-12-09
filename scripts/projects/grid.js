@@ -59,7 +59,7 @@ function setupProjectGrids(dialogSettings) {
       heading.querySelector('h2').textContent = card.querySelector('h3').textContent;
       const cover = card.querySelector('img');
       const slides = [{ src: cover.getAttribute('src'), alt: cover.alt }, ...JSON.parse(entry.dataset.slides)];
-      detail.replaceChildren(heading, createPhotoLine(slides),
+      detail.replaceChildren(createPhotoLine(slides), heading,
         entry.querySelector('.detailbody').cloneNode(true));
       showDialog();
     });

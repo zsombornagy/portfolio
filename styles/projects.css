@@ -199,7 +199,7 @@ dialog.dragging #detail {
   padding: 20px 24px 26px;
 }
 .project-heading {
-  padding: 16px 70px 14px 24px;
+  padding: 16px 24px 0;
 }
 .project-heading h2 {
   margin: 0;
@@ -260,14 +260,7 @@ dialog.dragging #detail {
   #project-dialog {
     width: min(760px, 94vw);
   }
-  #detail {
-    display: grid;
-    grid-template-columns: 2fr 3fr;
-    align-items: start;
-  }
-  .project-heading {
-    grid-column: 1 / -1;
-  }
+
 }
 
 .project-entry summary::-webkit-details-marker {
