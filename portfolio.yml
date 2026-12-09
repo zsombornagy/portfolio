@@ -340,9 +340,9 @@ projects:
       alt: Two young detectives meet a woman beside a coffee urn and a locked cabinet.
 
   - name: Cook-Out
-    short: Bringing a VR cooking game to Pico.
+    short: Porting a VR cooking game from Meta Quest to PICO headsets.
     body: >-
-      I helped port Cook-Out to Pico through Gro Play’s collaboration with Resolution Games.
+      At Gro Play, I worked with Resolution Games to help port Cook-Out, a VR cooking game, from Meta Quest to PICO headsets.
     url: https://www.resolutiongames.com/cookout
     landmark: { x: 216, y: 127, light: lanterns }
     cover:
