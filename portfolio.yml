@@ -36,7 +36,7 @@ ai_experiments:
   heading: AI Experiments
   projects:
     - name: zsombor42.dev
-      short: A computer magazine you can play with, built with OpenAI Codex.
+      short: My portfolio, built with OpenAI Codex and inspired by vintage print design.
       body: >-
         I wanted my portfolio to feel like an old computer magazine. I brought the print
         references and worked with Codex to turn them into a site you can pull apart.
