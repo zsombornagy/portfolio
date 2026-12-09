@@ -331,12 +331,30 @@ dialog.dragging #detail {
   width: clamp(200px, 63vw, 350px);
   margin: 0 16px;
   padding: 4px 4px 11px;
-  background: #baafa0;
-  box-shadow: 0 1px 1px #34281750, 2px 5px 6px -2px #34281766;
+  background: linear-gradient(155deg, #c8bdad, #b5aa9a);
+  border-bottom: 1px solid #948777;
+  box-shadow: 0 1px 2px #19151266;
   transform-origin: 50% 0;
-  transform: rotate(-2deg);
+  transform: perspective(750px) rotateZ(-2deg) rotateY(-5deg) rotateX(5deg);
 }
-.hanging-print:nth-child(even) { transform: rotate(1.5deg); }
+.hanging-print:nth-child(even) {
+  transform: perspective(750px) rotateZ(1.5deg) rotateY(4deg) rotateX(3deg);
+}
+/* The peg holds the top edge close while the free corner casts a wider shadow. */
+.hanging-print::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 7%;
+  right: 2%;
+  bottom: 1px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: 1px 6px 6px #211b1780;
+  transform: rotate(1.5deg);
+  pointer-events: none;
+}
+.hanging-print:nth-child(even)::after { transform: rotate(-1.5deg); }
 .hanging-print::before {
   content: '';
   position: absolute;
