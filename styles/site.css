@@ -286,7 +286,7 @@ main { overflow-x: clip; }
   pointer-events: none;
 }
 #experience {
-  padding-bottom: 0;
+  padding-bottom: clamp(10px, 1.4vw, 18px);
 }
 #jobs {
   margin: 0;
