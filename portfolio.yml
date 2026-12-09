@@ -171,8 +171,8 @@ ai_experiments:
     - name: Last Call
       short: A rain-soaked alley at night, a ringing payphone, and a short real-time rendering demo.
       body: >-
-        I set the direction, and Claude Code wrote the code, shaders and audio synthesis,
-        and assembled the scene from CC0 scanned assets. Windows trace fake rooms behind
+        I wanted to see how close I could get to the look and feel of a AAA game using Claude Code and Godot.
+        For this demo, Claude wrote the shaders and sound synthesis code and assembled the alley from CC0 scanned assets. Windows trace fake rooms behind
         the glass, rain darkens every surface and fills the puddles, and the neon sign is
         built from tubes with real area lights. Mac and Windows builds are available.
       url: https://github.com/zsombornagy/last-call-godot/releases/latest
