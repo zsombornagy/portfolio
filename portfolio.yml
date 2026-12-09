@@ -130,7 +130,9 @@ ai_experiments:
     - name: Autumn Wanderer
       short: Walk through an autumn valley built entirely in code, with no engine and no asset files.
       body: >-
-        I started with a Swift and Metal demo on the Mac. The current version builds the
+        I used Claude to build Autumn Wanderer, starting with a Swift and Metal demo on the Mac.
+        I worked with Claude through many iterations to get to the version you can explore today.
+        It builds the
         valley in your browser with TypeScript and WebGL 2, from the trees on the slopes
         to the traveller’s cape. Follow the path on foot or take a cinematic tour as
         daylight fades and the weather changes.
