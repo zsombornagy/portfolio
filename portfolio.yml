@@ -316,7 +316,7 @@ projects:
     short: Create logos, flyers, and social posts from customizable templates on iPhone and iPad.
     body: >-
       I built the iOS app from scratch and remain its main developer. I develop the editing tools,
-      look after how designs are saved and synced across devices, and ship updates to the App Store.
+      maintain the code that saves designs and syncs them across devices, and ship updates to the App Store.
       I work with our backend developer, and other programmers have contributed to the iOS app over the years.
     url: https://logofly.app/
     landmark: { x: 62, y: 108 }
