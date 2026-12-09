@@ -296,6 +296,7 @@ dialog.dragging #detail {
 }
 .photo-group {
   position: relative;
+  align-items: flex-start;
   padding: 35px 0 31px;
   background: var(--grain) 0 0 / 210px, linear-gradient(180deg, #595450, #484440);
   background-blend-mode: multiply;
@@ -330,31 +331,14 @@ dialog.dragging #detail {
   box-sizing: border-box;
   width: clamp(200px, 63vw, 350px);
   margin: 0 16px;
-  padding: 4px 4px 11px;
+  padding: 7px 7px 14px;
   background: linear-gradient(155deg, #c8bdad, #b5aa9a);
   border-bottom: 1px solid #948777;
-  box-shadow: 0 1px 2px #19151266;
+  box-shadow: 0 1px 2px #19151266, 1px 4px 5px -2px #211b1770;
   transform-origin: 50% 0;
-  transform: perspective(750px) rotateZ(-2deg) rotateY(-5deg) rotateX(5deg);
+  transform: rotate(-1deg);
 }
-.hanging-print:nth-child(even) {
-  transform: perspective(750px) rotateZ(1.5deg) rotateY(4deg) rotateX(3deg);
-}
-/* The peg holds the top edge close while the free corner casts a wider shadow. */
-.hanging-print::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  left: 7%;
-  right: 2%;
-  bottom: 1px;
-  height: 12px;
-  border-radius: 50%;
-  box-shadow: 1px 6px 6px #211b1780;
-  transform: rotate(1.5deg);
-  pointer-events: none;
-}
-.hanging-print:nth-child(even)::after { transform: rotate(-1.5deg); }
+.hanging-print:nth-child(even) { transform: rotate(0.75deg); }
 .hanging-print::before {
   content: '';
   position: absolute;
@@ -371,9 +355,7 @@ dialog.dragging #detail {
 .hanging-print img {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
-  background: var(--ink);
+  height: auto;
 }
 .photo-pause {
   position: absolute;
