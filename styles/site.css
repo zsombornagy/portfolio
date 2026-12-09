@@ -224,7 +224,7 @@ h1 em {
 }
 
 .block {
-  padding-block: clamp(36px, 5vw, 72px);
+  padding-block: clamp(18px, 2vw, 30px) clamp(36px, 5vw, 72px);
 }
 .block + .block,
 #project-board + .block {
@@ -234,6 +234,9 @@ h2 {
   font-size: clamp(35px, 3.6vw, 57px);
   line-height: 1.08;
   margin-block: 6px 14px;
+}
+.block h2 {
+  margin-block-start: 0;
 }
 .block h2 span {
   position: relative;
