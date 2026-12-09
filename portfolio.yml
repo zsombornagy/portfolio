@@ -147,12 +147,12 @@ ai_experiments:
         - src: assets/images/projects/autumn-wanderer/thunderstorm.webp
           alt: Lightning strikes over a lake and a red torii gate in a rainstorm.
     - name: Pixel Pitch
-      short: A retro top-down football game for up to four players on one screen.
+      short: Top-down arcade football for up to four players, with two commentators calling the match.
       body: >-
-        An eleven-a-side arcade football game with CPU teammates and aftertouch, so you can bend
-        the ball after you kick it. Up to four people can play with any mix of keyboard and gamepads.
-        Every sprite is drawn in code, and the chiptune music and sound effects are
-        synthesised in the browser.
+        Play on the same side or split into rival teams. You can curl a shot after it leaves
+        your boot and hear the commentators call out the scorer if it goes in.
+        The pair use the browser’s text-to-speech to follow the play and trade jokes
+        when the match goes quiet.
       url: https://zsombornagy.github.io/retro-football/
       link_label: Play in your browser
       source_url: https://github.com/zsombornagy/retro-football
