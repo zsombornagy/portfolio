@@ -36,6 +36,7 @@ ai_experiments:
   heading: AI Experiments
   projects:
     - name: zsombor42.dev
+      framed_photos: false
       short: My portfolio, built with OpenAI Codex and inspired by vintage print design.
       body: >-
         I wanted my portfolio to feel like an old computer magazine. I brought the print

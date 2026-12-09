@@ -1,13 +1,14 @@
-function createPhotoLine(slides) {
+function createPhotoLine(slides, unframed) {
   const line = document.createElement('div');
   line.className = 'photo-line';
+  if (unframed) line.classList.add('unframed');
   const track = document.createElement('div');
   track.className = 'photo-track';
   const group = document.createElement('div');
   group.className = 'photo-group';
   for (const slide of slides) {
     const print = document.createElement('div');
-    print.className = 'hanging-print';
+    print.className = unframed ? 'plain-screenshot' : 'hanging-print';
     const image = new Image();
     image.src = slide.src;
     image.alt = slide.alt;
@@ -59,7 +60,7 @@ function setupProjectGrids(dialogSettings) {
       heading.querySelector('h2').textContent = card.querySelector('h3').textContent;
       const cover = card.querySelector('img');
       const slides = [{ src: cover.getAttribute('src'), alt: cover.alt }, ...JSON.parse(entry.dataset.slides)];
-      detail.replaceChildren(createPhotoLine(slides), heading,
+      detail.replaceChildren(createPhotoLine(slides, entry.hasAttribute('data-unframed')), heading,
         entry.querySelector('.detailbody').cloneNode(true));
       showDialog();
     });
