@@ -350,20 +350,11 @@ dialog.dragging #detail {
   width: 100%;
   height: auto;
 }
-.unframed .photo-group {
+.unframed .hanging-print {
   padding: 0;
-  background: var(--paper);
-  gap: 2px;
-  padding-inline-end: 2px;
-}
-.unframed .photo-group::after { content: none; }
-.plain-screenshot {
-  width: min(84vw, 460px);
-}
-.plain-screenshot img {
-  display: block;
-  width: 100%;
-  height: auto;
+  background: none;
+  border-radius: 0;
+  box-shadow: 2px 6px 6px #23181070;
 }
 .photo-pause {
   position: absolute;

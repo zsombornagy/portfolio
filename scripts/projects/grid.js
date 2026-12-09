@@ -8,7 +8,7 @@ function createPhotoLine(slides, unframed) {
   group.className = 'photo-group';
   for (const slide of slides) {
     const print = document.createElement('div');
-    print.className = unframed ? 'plain-screenshot' : 'hanging-print';
+    print.className = 'hanging-print';
     const image = new Image();
     image.src = slide.src;
     image.alt = slide.alt;
