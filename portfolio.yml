@@ -352,7 +352,8 @@ projects:
   - name: Grow Planet
     short: Explore a village, build with blocks, and program a garden robot.
     body: >-
-      At Gro Play, I worked on Grow Planet, an educational game designed for schools.
+      At Gro Play, I worked on Grow Planet, a classroom adventure game for children ages 6–12.
+      Its stories and puzzles connect science, technology, and the arts to real-world sustainability questions.
     catalog: gro_play
     landmark: { x: 183, y: 45 }
     cover:
