@@ -54,7 +54,7 @@ ai_experiments:
     - name: Emberwick
       short: Search the island for three embers to rekindle the Great Lantern.
       body: >-
-        Claude Code wrote the game in Swift and generated its art and music. I tested each build with friends
+        I used Claude Code to write the game in Swift and generate its art and music. I tested each build with friends
         and family and decided what to change next. Each journey starts on a new island,
         and you can switch between pixel art and low-poly 3D as you play. The game runs on Mac,
         Windows, iPhone and the web. Its browser studio lets you redraw sprites and edit the music.
