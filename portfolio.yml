@@ -67,8 +67,8 @@ ai_experiments:
       body: >-
         Hearthline is a house builder and interior designer that runs in the browser. Walls
         snap together and rooms are detected as you draw. You can add doors, windows, stairs
-        and roofs, choose from more than 50 pieces of furniture, and change the time of day.
-        Every model and texture is generated in code.
+        and roofs, choose from about 240 furnishing items, and change the time of day.
+        Hearthline generates its furniture models in code and uses a mix of scanned textures from Poly Haven and textures generated in code.
       url: https://zsombornagy.github.io/hearthline/
       link_label: Try it in your browser
       source_url: https://github.com/zsombornagy/hearthline
