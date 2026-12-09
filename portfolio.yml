@@ -397,8 +397,8 @@ projects:
   - name: Find Adventure! Alfie Atkins
     short: Build a vehicle with Alfie and fly it to other worlds.
     body: >-
-      I worked on this mobile adventure at Gro Play. It moves between Alfie’s craft table,
-      where players assemble a flying machine, and the worlds they visit in it.
+      I worked on this mobile adventure at Gro Play. At Alfie’s craft table, children build their own helicopters and boats.
+      They can explore new worlds, fly among stars and planets, and hunt for treasure with familiar characters from Gunilla Bergström’s books.
     catalog: gro_play
     landmark: { x: 96, y: 121 }
     cover:
