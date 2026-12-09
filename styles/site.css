@@ -288,28 +288,26 @@ main { overflow-x: clip; }
   list-style: none;
 }
 #jobs li {
-  border-bottom: 1px solid var(--ink);
-}
-.job-heading {
   display: grid;
-  grid-template-columns: minmax(120px, 18%) minmax(155px, 31%) 1fr;
-  align-items: baseline;
-  gap: 12px;
-  padding: 9px 8px 6px;
+  grid-template-columns: minmax(205px, 30%) 1fr;
+  gap: 28px;
+  padding: 18px 0;
 }
-.job-heading time,
-.job-heading strong {
-  font-weight: 700;
+#jobs li + li {
+  border-top: 1px solid var(--muted);
 }
-.job-heading strong {
-  font-size: 19px;
+.job-heading h3 {
+  font: 400 19px/1.2 var(--display);
 }
-.job-heading small {
-  font-size: 16px;
-}
-#jobs p {
-  padding: 0 12px 14px;
+.job-heading span {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
   color: var(--muted);
+}
+.job-detail p {
+  margin-top: 4px;
+  max-width: 68ch;
 }
 .about,
 footer.block {
@@ -510,10 +508,18 @@ dialog.closing::backdrop {
   .facts span {
     font-size: 13px;
   }
-  .job-heading {
+  #jobs li {
     grid-template-columns: 1fr;
-    gap: 2px;
+    gap: 8px;
   }
+  .job-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 12px;
+  }
+  .job-heading span { margin-top: 0; }
   .about,
   footer.block {
     grid-template-columns: minmax(0, 1fr);

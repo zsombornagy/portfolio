@@ -169,8 +169,14 @@
         <ul id="jobs">
 <% experience.fetch('jobs').each do |job| -%>
           <li>
-            <div class="job-heading"><time><%= h job.fetch('dates') %></time><strong><%= h job.fetch('company') %></strong><small><%= h job.fetch('role') %></small></div>
-            <p><%= h job.fetch('description') %></p>
+            <div class="job-heading">
+              <h3><%= h job.fetch('company') %></h3>
+              <span><%= h job.fetch('dates') %></span>
+            </div>
+            <div class="job-detail">
+              <strong><%= h job.fetch('role') %></strong>
+              <p><%= h job.fetch('description') %></p>
+            </div>
           </li>
 <% end -%>
         </ul>
