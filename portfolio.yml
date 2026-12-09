@@ -161,13 +161,13 @@ ai_experiments:
       source_url: https://github.com/zsombornagy/retro-football
       source_label: View source on GitHub
       cover:
-        src: assets/images/projects/pixel-pitch/title.webp
-        alt: The Pixel Pitch title screen on a dark green pitch, with Play, How to play and sound options.
+        src: assets/images/projects/pixel-pitch/match.webp
+        alt: Tiny pixel footballers near the centre circle of a striped green pitch.
       slides:
-        - src: assets/images/projects/pixel-pitch/match.webp
-          alt: Tiny pixel footballers near the centre circle of a striped green pitch.
         - src: assets/images/projects/pixel-pitch/goal.webp
           alt: A large GOAL! banner over the pitch with confetti after Dynamo Volta score.
+        - src: assets/images/projects/pixel-pitch/title.webp
+          alt: The Pixel Pitch title screen on a dark green pitch, with Play, How to play and sound options.
     - name: Last Call
       short: A rain-soaked alley at night, a ringing payphone, and a short real-time rendering demo.
       body: >-
