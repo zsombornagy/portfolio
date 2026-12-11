@@ -102,12 +102,12 @@ ai_experiments:
       source_label: View source on GitHub
       cover:
         src: assets/images/projects/pirate-ship-maker/galleon.webp
-        alt: A galleon with red castles and white sails painted with skulls and crossbones.
+        alt: The ship editor shows a red galleon with skulls and crossbones on its sails beside the design controls.
       slides:
         - src: assets/images/projects/pirate-ship-maker/editor.webp
           alt: A wooden pirate ship on a turquoise sea, with skulls on its cream sails and a black flag at the masthead.
         - src: assets/images/projects/pirate-ship-maker/ghost-ship.webp
-          alt: A dark ghost ship with ragged pale-green sails and a serpent figurehead.
+          alt: The ship editor shows a dark ghost ship with ragged pale-green sails beside the design controls.
     - name: Escape from Barnacle Bay
       short: Help a stranded ship’s cook get off the island in a short pixel-art pirate adventure.
       body: >-
