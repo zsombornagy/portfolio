@@ -182,10 +182,10 @@ ai_experiments:
       source_label: View source on GitHub
       cover:
         src: assets/images/projects/last-call/alley.webp
-        alt: A wet alley at night lit by warm windows and a red neon sign.
+        alt: A red neon sign and streetlights reflect in the puddles of a narrow alley at night.
       slides:
         - src: assets/images/projects/last-call/figure.webp
-          alt: A figure with an umbrella stands in a foggy blue-lit alley in the rain.
+          alt: A lone figure stands in a dark alley with rain puddles and steam rising on the right.
         - src: assets/images/projects/last-call/neon.webp
           alt: A red neon sign reading 여관 glows above a dark, rainy street.
 
