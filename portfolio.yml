@@ -124,6 +124,8 @@ ai_experiments:
         src: assets/images/projects/barnacle-bay/tavern.webp
         alt: The ship’s cook stands in a pixel-art tavern with a seated pirate, a perched parrot and a barkeeper.
       slides:
+        - src: assets/images/projects/barnacle-bay/beach.webp
+          alt: Fennimore stands beside a crab and a beached rowboat as the sun sets over the bay.
         - src: assets/images/projects/barnacle-bay/dock.webp
           alt: A moonlit dock with the Rusty Anchor tavern, Quibble’s shop and the dockmaster’s hut.
         - src: assets/images/projects/barnacle-bay/jungle.webp
