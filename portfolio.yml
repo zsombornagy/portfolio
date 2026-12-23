@@ -131,14 +131,21 @@ ai_experiments:
         - src: assets/images/projects/barnacle-bay/jungle.webp
           alt: An old hermit beside a Keep Out sign in front of a thatched hut in the jungle at night.
     - name: Escape from Barnacle Bay (C64)
-      short: A Commodore 64 take on Escape from Barnacle Bay.
+      short: Help a stranded cook find a boat in this Commodore 64 cartridge adventure.
       body: >-
-        I revisited Fennimore Pike’s pirate adventure as a Commodore 64 experiment.
+        I used Codex to port Fennimore Pike’s adventure to the Commodore 64 in C and 6502 assembly.
+        The cartridge draws the island scenery in multicolor bitmap mode, then switches to crisp text for verbs and dialogue.
+        You can play in the browser or download the cartridge for a Commodore 64.
       url: https://zsombornagy.github.io/escape-from-barnacle-bay-c64/
-      link_label: Visit the C64 project
+      link_label: Play the C64 edition
       cover:
         src: assets/images/projects/barnacle-bay-c64/title.webp
-        alt: A blue title card reading “Commodore 64” and “Escape from Barnacle Bay” in pixel lettering.
+        alt: Fennimore stands on a beach at sunset above the Escape from Barnacle Bay title and joystick prompt.
+      slides:
+        - src: assets/images/projects/barnacle-bay-c64/dock.webp
+          alt: Fennimore on the moonlit dock, with the verb menu and inventory below.
+        - src: assets/images/projects/barnacle-bay-c64/tavern.webp
+          alt: A boast battle in the tavern, with four dialogue choices beneath the scene.
     - name: Autumn Wanderer
       short: Walk through an autumn valley built entirely in code, with no engine and no asset files.
       body: >-
