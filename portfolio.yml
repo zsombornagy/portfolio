@@ -145,7 +145,7 @@ ai_experiments:
       source_label: View source on GitHub
       cover:
         src: assets/images/projects/autumn-wanderer/valley.webp
-        alt: A traveller in a straw hat and red cloak looks down a sunlit valley towards a mountain peak.
+        alt: A cloaked traveller in a straw hat follows a sunlit valley path towards a distant torii gate.
       slides:
         - src: assets/images/projects/autumn-wanderer/pagoda.webp
           alt: A five-storey pagoda on a hill among red and orange trees.
