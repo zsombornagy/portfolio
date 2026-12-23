@@ -146,6 +146,24 @@ ai_experiments:
           alt: Fennimore on the moonlit dock, with the verb menu and inventory below.
         - src: assets/images/projects/barnacle-bay-c64/tavern.webp
           alt: A boast battle in the tavern, with four dialogue choices beneath the scene.
+    - name: Afterglow
+      short: Play six vintage synth voices and write a song row by row in a browser tracker.
+      body: >-
+        I built Afterglow with Claude Code. Claude wrote the synths, drum sounds and demo songs.
+        I listened to each version and gave feedback while Claude checked the sound with measurements.
+        Turn up the Vintage knob and the notes in a chord slowly drift out of tune with each other.
+      url: https://zsombornagy.github.io/analog-synth/
+      link_label: Play Afterglow
+      source_url: https://github.com/zsombornagy/analog-synth
+      source_label: View source on GitHub
+      cover:
+        src: assets/images/projects/afterglow/power.webp
+        alt: Afterglow’s magazine-style cover with a synthesizer, headphones and a red Power on button.
+      slides:
+        - src: assets/images/projects/afterglow/tracker.webp
+          alt: A song arranged in the tracker, with notes running down the instrument columns.
+        - src: assets/images/projects/afterglow/synth.webp
+          alt: The Cinema synth panel with oscillator knobs, a filter and envelope curves.
     - name: Autumn Wanderer
       short: Walk through an autumn valley built entirely in code, with no engine and no asset files.
       body: >-
