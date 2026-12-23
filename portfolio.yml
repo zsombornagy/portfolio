@@ -130,6 +130,15 @@ ai_experiments:
           alt: A moonlit dock with the Rusty Anchor tavern, Quibble’s shop and the dockmaster’s hut.
         - src: assets/images/projects/barnacle-bay/jungle.webp
           alt: An old hermit beside a Keep Out sign in front of a thatched hut in the jungle at night.
+    - name: Escape from Barnacle Bay (C64)
+      short: A Commodore 64 take on Escape from Barnacle Bay.
+      body: >-
+        I revisited Fennimore Pike’s pirate adventure as a Commodore 64 experiment.
+      url: https://zsombornagy.github.io/escape-from-barnacle-bay-c64/
+      link_label: Visit the C64 project
+      cover:
+        src: assets/images/projects/barnacle-bay-c64/title.webp
+        alt: A blue title card reading “Commodore 64” and “Escape from Barnacle Bay” in pixel lettering.
     - name: Autumn Wanderer
       short: Walk through an autumn valley built entirely in code, with no engine and no asset files.
       body: >-
