@@ -133,9 +133,8 @@ ai_experiments:
       short: Help a stranded cook find a boat in this Commodore 64 cartridge adventure.
       body: >-
         Fennimore needs a boat. The dockmaster needs him to fill out a form. This port was built with
-        OpenAI Codex in C and 6502 assembly. The cartridge switches graphics modes partway down the
-        screen to show the island in colour and keep the dialogue legible. Play in the browser or
-        download the cartridge for a Commodore 64.
+        OpenAI Codex in C and 6502 assembly. Play in the browser or download the cartridge for a
+        Commodore 64.
       url: https://zsombornagy.github.io/escape-from-barnacle-bay-c64/
       link_label: Play the C64 edition
       cover:
