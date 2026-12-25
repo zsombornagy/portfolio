@@ -208,10 +208,11 @@ ai_experiments:
     - name: Pixel Pitch
       short: Play arcade football with up to four people on one screen and two commentators calling the match.
       body: >-
-        In this eleven-a-side game built with Claude Code, you can curl a shot after it leaves
-        your boot. Two commentators follow the play using browser speech synthesis and trade
-        jokes during quiet spells. Automated tests replay tricky situations, like a chipped pass
-        that should sail just over a defender’s head.
+        In this arcade football game built with Claude Code, you can curl a shot after it leaves
+        your boot. The commentators call the action and trade jokes during quiet spells.
+        The same code that runs the match in your browser can simulate four minutes of football
+        in about 130 milliseconds. Results from 24 matches per difficulty level helped tune
+        how well teams defend and how often the referee blows the whistle.
       url: https://zsombornagy.github.io/retro-football/
       link_label: Play in your browser
       source_url: https://github.com/zsombornagy/retro-football
