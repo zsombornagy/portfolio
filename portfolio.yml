@@ -37,13 +37,11 @@ ai_experiments:
   projects:
     - name: zsombor42.dev
       framed_photos: false
-      short: My portfolio, built with OpenAI Codex and inspired by vintage print design.
+      short: An interactive portfolio inspired by vintage computer magazines.
       body: >-
-        I wanted my portfolio to feel like an old computer magazine. I brought the print
-        references and worked with Codex to turn them into a site you can pull apart.
-        Testing on my iPhone shaped how the paper cards drag and tear. The CRT on the cover
-        holds a little pirate island, where the locals trade insults and gossip using
-        Cloudflare Workers AI.
+        OpenAI Codex helped turn the pages of a vintage computer magazine into this interactive
+        portfolio. You can drag the paper cards, tear them apart, or visit the pirate island inside
+        the cover’s CRT monitor. Its locals trade insults and gossip using Cloudflare Workers AI.
       url: https://github.com/zsombornagy/portfolio
       link_label: View source on GitHub
       cover:
@@ -55,10 +53,10 @@ ai_experiments:
     - name: Emberwick
       short: Search the island for three embers to rekindle the Great Lantern.
       body: >-
-        I used Claude Code to write the game in Swift and generate its art and music. I tested each build with friends
-        and family and decided what to change next. Each journey starts on a new island,
-        and you can switch between pixel art and low-poly 3D as you play. The game runs on Mac,
-        Windows, iPhone and the web. Its browser studio lets you redraw sprites and edit the music.
+        Each journey in this Swift adventure starts on a new island. Switch between pixel art and
+        low-poly 3D as you explore, or open the browser studio to redraw sprites and edit the music.
+        The game was built with Claude Code, including its art and music, and runs on Mac, Windows,
+        iPhone and the web.
       url: https://zsombornagy.github.io/swift-game/
       link_label: Play in your browser
       source_url: https://github.com/zsombornagy/swift-game
@@ -74,10 +72,11 @@ ai_experiments:
     - name: Hearthline
       short: Draw rooms, furnish up to four storeys, shape the garden, then walk through the house.
       body: >-
-        Hearthline is a house builder and interior designer that runs in the browser. Walls
-        snap together and rooms are detected as you draw. You can add doors, windows, stairs
-        and roofs, choose from about 240 furnishing items, and change the time of day.
-        Hearthline generates its furniture models in code and uses a mix of scanned textures from Poly Haven and textures generated in code.
+        Hearthline is a browser-based house builder made with Claude. Walls snap together as you draw,
+        and the game detects when they enclose a room. Add stairs, pick from about 240 furnishing
+        items, then step inside and change the time of day to see how the light falls. The furniture
+        models are generated in code, with a mix of procedural and scanned textures throughout the
+        house.
       url: https://zsombornagy.github.io/hearthline/
       link_label: Try it in your browser
       source_url: https://github.com/zsombornagy/hearthline
@@ -93,9 +92,10 @@ ai_experiments:
     - name: Pirate Ship Maker
       short: Design a pirate ship in your browser and download a model you can 3D print.
       body: >-
-        I designed the tool and Claude Code wrote most of it. You can adjust the hull,
-        sails, cannons and flag with more than 60 controls and see the ship change as you go.
-        The wobble slider gives the ship a hand-built look. Print the ship in one piece or as a kit using STL or coloured 3MF, or export a GLB for a 3D viewer.
+        This browser tool was built with Claude Code. More than 60 controls let you shape the hull,
+        rig the sails and paint the flag. Turn up the wobble to give the ship crooked masts and
+        sagging rails. Export an STL or coloured 3MF to print it whole or as a kit, or a GLB to open
+        in a 3D viewer.
       url: https://zsombornagy.github.io/pirate-ship-maker/
       link_label: Try it in your browser
       source_url: https://github.com/zsombornagy/pirate-ship-maker
@@ -111,11 +111,10 @@ ai_experiments:
     - name: Escape from Barnacle Bay
       short: Help a stranded ship’s cook get off the island in a short pixel-art pirate adventure.
       body: >-
-        Fennimore Pike wakes from a nap in a flour barrel to find his crew has sailed off
-        with his secret chowder recipe. I worked with Claude Code on this point-and-click
-        adventure. It runs in plain JavaScript, draws its pixel art on a canvas, and
-        synthesises music and sound effects as you play. I used ElevenLabs to give each
-        character a distinct voice, generating the dialogue clips ahead of time.
+        Fennimore Pike wakes up in a flour barrel to find his crew has sailed off with his secret
+        chowder recipe. This point-and-click adventure was built in plain JavaScript with Claude Code.
+        The browser draws the pixel art and synthesises the music and sound effects as you play. Each
+        character has a distinct voice generated with ElevenLabs.
       url: https://zsombornagy.github.io/escape-from-barnacle-bay/
       link_label: Play in your browser
       source_url: https://github.com/zsombornagy/escape-from-barnacle-bay
@@ -133,9 +132,10 @@ ai_experiments:
     - name: Escape from Barnacle Bay (C64)
       short: Help a stranded cook find a boat in this Commodore 64 cartridge adventure.
       body: >-
-        I used Codex to port Fennimore Pike’s adventure to the Commodore 64 in C and 6502 assembly.
-        The cartridge draws the island scenery in multicolor bitmap mode, then switches to crisp text for verbs and dialogue.
-        You can play in the browser or download the cartridge for a Commodore 64.
+        Fennimore needs a boat. The dockmaster needs him to fill out a form. This port was built with
+        OpenAI Codex in C and 6502 assembly. The cartridge switches graphics modes partway down the
+        screen to show the island in colour and keep the dialogue legible. Play in the browser or
+        download the cartridge for a Commodore 64.
       url: https://zsombornagy.github.io/escape-from-barnacle-bay-c64/
       link_label: Play the C64 edition
       cover:
@@ -149,9 +149,10 @@ ai_experiments:
     - name: Afterglow
       short: Play six vintage synth voices and write a song row by row in a browser tracker.
       body: >-
-        I built Afterglow with Claude Code. Claude wrote the synths, drum sounds and demo songs.
-        I listened to each version and gave feedback while Claude checked the sound with measurements.
-        Turn up the Vintage knob and the notes in a chord slowly drift out of tune with each other.
+        Afterglow is a browser instrument and music tracker built with Claude Code. Play a chord and
+        turn the Vintage knob to hear each note drift slightly out of tune. Add a drum pattern,
+        arrange the song in the tracker, then export it as a WAV or share a link that opens it in the
+        instrument.
       url: https://zsombornagy.github.io/analog-synth/
       link_label: Play Afterglow
       source_url: https://github.com/zsombornagy/analog-synth
@@ -167,12 +168,10 @@ ai_experiments:
     - name: Autumn Wanderer
       short: Walk through an autumn valley built entirely in code, with no engine and no asset files.
       body: >-
-        I used Claude to build Autumn Wanderer, starting with a Swift and Metal demo on the Mac.
-        I worked with Claude through many iterations to get to the version you can explore today.
-        It builds the
-        valley in your browser with TypeScript and WebGL 2, from the trees on the slopes
-        to the traveller’s cape. Follow the path on foot or take a cinematic tour as
-        daylight fades and the weather changes.
+        Autumn Wanderer began as a Swift and Metal demo on the Mac. Over many iterations with Claude
+        Code, it grew into a TypeScript and WebGL 2 landscape that runs in the browser. Everything
+        from the trees on the slopes to the traveller’s cape is drawn in code. Explore on foot or take
+        a cinematic tour as daylight fades and the weather changes.
       url: https://zsombornagy.github.io/autumn-wanderer/
       link_label: Walk through it in your browser
       source_url: https://github.com/zsombornagy/autumn-wanderer
@@ -188,11 +187,10 @@ ai_experiments:
     - name: Pixel Pitch
       short: Top-down arcade football for up to four players, with two commentators calling the match.
       body: >-
-        I used Claude to build Pixel Pitch.
-        Play on the same side or split into rival teams. You can curl a shot after it leaves
-        your boot and hear the commentators call out the scorer if it goes in.
-        The pair use the browser’s text-to-speech to follow the play and trade jokes
-        when the match goes quiet.
+        Pixel Pitch is an eleven-a-side arcade football game built with Claude Code for local
+        multiplayer. Share a keyboard or plug in gamepads and pick sides. You can curl a shot after it
+        leaves your boot and hear the commentators call out the scorer. They use the browser’s
+        text-to-speech to follow the play and trade jokes during quiet spells.
       url: https://zsombornagy.github.io/retro-football/
       link_label: Play in your browser
       source_url: https://github.com/zsombornagy/retro-football
@@ -208,10 +206,10 @@ ai_experiments:
     - name: Last Call
       short: A rain-soaked alley at night, a ringing payphone, and a short real-time rendering demo.
       body: >-
-        I wanted to see how close I could get to the look and feel of a AAA game using Claude Code and Godot.
-        For this demo, Claude wrote the shaders and sound synthesis code and assembled the alley from CC0 scanned assets. Windows trace fake rooms behind
-        the glass, rain darkens every surface and fills the puddles, and the neon sign is
-        built from tubes with real area lights. Mac and Windows builds are available.
+        Last Call explores how close a single Godot scene can get to the look and feel of a AAA game.
+        Built with Claude Code, the demo combines scanned assets, custom shaders and synthesised
+        audio. Rain pools beneath a neon sign, and lit windows give the impression of rooms beyond the
+        glass. Available for Mac and Windows.
       url: https://github.com/zsombornagy/last-call-godot/releases/latest
       link_label: Download for Mac and Windows
       source_url: https://github.com/zsombornagy/last-call-godot
