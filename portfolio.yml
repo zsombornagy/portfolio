@@ -72,8 +72,8 @@ ai_experiments:
     - name: Hearthline
       short: Draw rooms, furnish up to four storeys, shape the garden, then walk through the house.
       body: >-
-        Hearthline is a browser-based house builder made with Claude. Walls snap together as you draw,
-        and the game detects when they enclose a room. Add stairs, pick from about 240 furnishing
+        Hearthline is a browser-based house builder made with Claude.
+        Add stairs, pick from about 240 furnishing
         items, then step inside and change the time of day to see how the light falls. The furniture
         models are generated in code, with a mix of procedural and scanned textures throughout the
         house.
