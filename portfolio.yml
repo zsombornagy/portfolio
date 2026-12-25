@@ -42,22 +42,26 @@ ai_experiments:
     heading: Working with AI
     paragraphs:
       - >-
-        I’ve been writing software since 2005. With AI coding tools, I can take on larger projects
-        on my own and explore unfamiliar territory beyond my day-to-day work in iOS and Unity.
+        I’ve been writing software since 2005. AI coding tools have changed the scale of what I
+        can build independently and how quickly I can explore unfamiliar fields, from audio
+        synthesis and computational geometry to programming a Commodore 64.
       - >-
-        One of the first questions I ask is how the coding agent will check its work. Can it play
-        through every puzzle, measure the balance of a mix or check that a 3D model will print?
+        One of the first questions I ask is how an AI agent will check its own work. Can it play
+        through a game, measure a sound, inspect a rendered image or verify that a model can be
+        3D printed? I also use independent agents to review implementations and challenge assumptions.
       - >-
-        I still need to decide what feels right. In Pixel Pitch, for example, simulated matches
-        helped tune the scores. Playing with my kids showed me which passes felt unfair.
+        Some things still need a human eye or ear. A benchmark can tell me how fast a scene
+        renders, but whether it feels atmospheric is another question. Simulated football matches
+        can help balance the scores, but playing with my kids tells me whether the game is fun.
   projects:
     - name: Autumn Wanderer
-      short: Explore an autumn valley where everything from the trees to the traveller’s cape is drawn in code.
+      short: Explore an autumn valley generated entirely in code.
       body: >-
-        Autumn Wanderer began as a Swift and Metal demo on the Mac. Over many iterations with Claude
-        Code, it grew into a 3D world that runs in the browser using TypeScript and WebGL 2. Code
-        generates the landscape without a game engine or external art assets. Walk the paths or take
-        a cinematic tour as daylight fades and the weather changes.
+        Originally a Swift and Metal experiment on the Mac, Autumn Wanderer evolved over many
+        iterations with Claude Code into a browser-based 3D world built directly on WebGL 2.
+        Everything from the architecture and vegetation to the characters and their clothing is
+        generated in code. The challenge was creating a convincing landscape without a game engine
+        or external art assets.
       url: https://zsombornagy.github.io/autumn-wanderer/
       link_label: Walk through it in your browser
       source_url: https://github.com/zsombornagy/autumn-wanderer
@@ -71,13 +75,12 @@ ai_experiments:
         - src: assets/images/projects/autumn-wanderer/thunderstorm.webp
           alt: Lightning strikes over a lake and a red torii gate in a rainstorm.
     - name: Afterglow
-      short: Play a vintage synth, build a drum kit and write a song in a browser tracker.
+      short: A vintage synthesizer, drum machine and music tracker in your browser.
       body: >-
-        Afterglow models six analogue synths from the 1970s and 80s. I built it with Claude Code
-        and regularly brought in other AI agents to review the documentation, check the history
-        of each instrument and compare the software with the original hardware designs.
-        To balance the demo tracks, I paired automated measurements of instrument levels with
-        listening tests.
+        Built with Claude Code, Afterglow models six analogue synthesizers from the 1970s and 80s. I
+        regularly used independent AI agents to review the documentation, verify historical details
+        and assess how closely the software followed the original instruments. Automated audio
+        measurements and listening tests helped refine the sounds and balance the demo tracks.
       url: https://zsombornagy.github.io/analog-synth/
       link_label: Play Afterglow
       source_url: https://github.com/zsombornagy/analog-synth
@@ -91,12 +94,12 @@ ai_experiments:
         - src: assets/images/projects/afterglow/synth.webp
           alt: The Cinema synth panel with oscillator knobs, a filter and envelope curves.
     - name: Escape from Barnacle Bay
-      short: Talk, trade and boast your way off a pirate island in a point-and-click adventure.
+      short: Help a stranded ship’s cook find a way home in a point-and-click pirate adventure.
       body: >-
-        Fennimore Pike wakes beside a dinghy on a foggy beach. His ship is gone. Built with Claude
-        Code, the game combines pixel art, real-time music synthesis and character voices generated
-        with ElevenLabs. An automated player explores the possible puzzle states in the browser,
-        checking for dead ends and missing dialogue.
+        Fennimore Pike wakes on a foggy beach beside a dinghy. It’s chained up, it leaks and the
+        oars are missing. Built with Claude Code, this adventure combines original pixel art,
+        real-time music synthesis and character voices generated with ElevenLabs. An automated
+        player explores the game’s puzzle states, checking for dead ends and missing dialogue.
       url: https://zsombornagy.github.io/escape-from-barnacle-bay/
       link_label: Play in your browser
       source_url: https://github.com/zsombornagy/escape-from-barnacle-bay
@@ -114,11 +117,10 @@ ai_experiments:
     - name: Escape from Barnacle Bay (C64)
       short: The same pirate adventure, rebuilt as a cartridge for the Commodore 64.
       body: >-
-        I used OpenAI Codex to port the adventure to the Commodore 64 in C and 6502 assembly.
-        Codex played through the game in the VICE emulator using simulated joystick input,
-        checked dialogue and inventory in memory, and compared frames pixel by pixel to track
-        down a flicker. A separate solver verified that players could still win from every
-        one of the 2,491,840 reachable decision states.
+        The port was built with OpenAI Codex in C and 6502 assembly. Codex controlled the VICE
+        emulator to play through the game, inspect memory and compare rendered frames pixel by
+        pixel. A separate automated solver explored nearly 2.5 million game states to verify that
+        players could always find a way to win.
       url: https://zsombornagy.github.io/escape-from-barnacle-bay-c64/
       link_label: Play the C64 edition
       cover:
@@ -130,12 +132,12 @@ ai_experiments:
         - src: assets/images/projects/barnacle-bay-c64/tavern.webp
           alt: A boast battle in the tavern, with four dialogue choices beneath the scene.
     - name: Hearthline
-      short: Draw a floor plan, furnish up to four storeys and walk through the house in 3D.
+      short: Design a house, furnish the rooms and walk through it in first person.
       body: >-
-        Hearthline is a browser-based house designer built with Claude. The floor plan and the
-        first-person view share one model of the house. Add a staircase and it cuts an opening in
-        the floor above, complete with railings. Walk upstairs and change the time of day to see
-        where the sunlight falls.
+        Hearthline is a browser-based architectural design tool built with Claude, TypeScript and
+        Three.js. Start with a floor plan, add upper floors and balconies, then sculpt the terrain
+        around the house. Furnish the rooms with models generated in code and change the time of day
+        to see where the sunlight falls.
       url: https://zsombornagy.github.io/hearthline/
       link_label: Try it in your browser
       source_url: https://github.com/zsombornagy/hearthline
@@ -151,10 +153,10 @@ ai_experiments:
     - name: Pirate Ship Maker
       short: Design a pirate ship in your browser and 3D print it in one piece or as a kit.
       body: >-
-        Built with Claude Code, Pirate Ship Maker generates each part from adjustable parameters,
-        from the curve of the hull to the wear on the sails. As you change the print size, the
-        thinnest parts automatically thicken to keep them printable. Geometry tests check for gaps
-        in the hull, floating parts and the fit of each mast in its socket.
+        A parametric ship designer built with Claude Code. Adjustable parameters control everything
+        from the curve of the hull to the wear on the sails. The geometry adapts to the intended
+        print size, and automated tests check for gaps, disconnected parts and the fit of each mast
+        in its socket.
       url: https://zsombornagy.github.io/pirate-ship-maker/
       link_label: Try it in your browser
       source_url: https://github.com/zsombornagy/pirate-ship-maker
@@ -170,10 +172,10 @@ ai_experiments:
     - name: Emberwick
       short: Switch between pixel art and low-poly 3D as you search for three lost embers.
       body: >-
-        Each journey starts on a new island. You can switch views mid-game and keep exploring from
-        the same spot. The same Swift code runs on Mac, Windows, iPhone and the web. Claude Code
-        helped build the game and generate its art and music. A browser studio lets you redraw
-        sprites and edit the soundtrack.
+        This procedurally generated adventure was built with Claude Code. The same Swift codebase
+        runs on Mac, Windows and iPhone, and compiles to WebAssembly for the browser. The game draws
+        its sprites from text and code and synthesises its music as you play. A browser studio lets
+        you edit both the sprites and the soundtrack.
       url: https://zsombornagy.github.io/swift-game/
       link_label: Play in your browser
       source_url: https://github.com/zsombornagy/swift-game
@@ -206,13 +208,12 @@ ai_experiments:
         - src: assets/images/projects/last-call/neon.webp
           alt: A red neon sign reading 여관 glows above a dark, rainy street.
     - name: Pixel Pitch
-      short: Play arcade football with up to four people on one screen and two commentators calling the match.
+      short: Top-down arcade football for up to four players, with two commentators calling the match.
       body: >-
-        In this arcade football game built with Claude Code, you can curl a shot after it leaves
-        your boot. The commentators call the action and trade jokes during quiet spells.
-        The same code that runs the match in your browser can simulate four minutes of football
-        in about 130 milliseconds. Results from 24 matches per difficulty level helped tune
-        how well teams defend and how often the referee blows the whistle.
+        Built with Claude Code, Pixel Pitch uses a deterministic football simulation that can run a
+        four-minute match in about 130 milliseconds. Automated matches helped balance scoring,
+        defending and fouls across difficulty levels. Two commentators follow the action using
+        speech synthesis and trade jokes during quiet spells.
       url: https://zsombornagy.github.io/retro-football/
       link_label: Play in your browser
       source_url: https://github.com/zsombornagy/retro-football
@@ -227,12 +228,12 @@ ai_experiments:
           alt: The Pixel Pitch title screen on a dark green pitch, with Play, How to play and sound options.
     - name: zsombor42.dev
       framed_photos: false
-      short: An interactive portfolio you can pull apart like the pages of a computer magazine.
+      short: An interactive portfolio inspired by vintage computer magazines.
       body: >-
-        Built with OpenAI Codex, this site turns project cards into pieces of paper you can drag and
-        tear. The challenge on phones was telling a deliberate pull from a swipe to scroll the page.
-        Inside the cover’s CRT monitor, a crew of pirates uses Cloudflare Workers AI to trade
-        insults and gossip.
+        Built with OpenAI Codex, this portfolio combines simulated printed graphics, draggable paper
+        cards and an interactive pixel-art island inside a CRT monitor. Visitors can talk to the
+        island’s inhabitants, whose personalities, insults and gossip are brought to life using
+        Cloudflare Workers AI.
       url: https://github.com/zsombornagy/portfolio
       link_label: View source on GitHub
       cover:
