@@ -187,13 +187,12 @@ ai_experiments:
         - src: assets/images/projects/emberwick/boss.webp
           alt: The Hollow King gathers a ring of purple projectiles beside the village lantern, in pixel art.
     - name: Last Call
-      short: Answer a ringing payphone and escape a maze where something moves only in the dark.
+      short: A short first-person horror game set in a rain-soaked alley at night.
       body: >-
-        I built this short horror game in Godot with Claude Code. Claude built tools to render
-        and time the same shots repeatedly. They helped trace a slowdown to a steam vent.
-        Simpler lighting cut frame time from 39 to 26 ms in that view on a shared virtual Mac.
-        The fixed camera missed a flicker I saw while walking through a tunnel. My screenshots
-        helped Claude trace it to two overlapping surfaces.
+        How close can AI-assisted development get to AAA visual quality? Built with Claude Code
+        and Godot, Last Call combines scanned assets, custom shaders and dynamic lighting.
+        Claude also developed its own tools to inspect rendered scenes, benchmark individual
+        effects and play through the entire game automatically.
       url: https://github.com/zsombornagy/last-call-godot/releases/latest
       link_label: Download for Mac and Windows
       source_url: https://github.com/zsombornagy/last-call-godot
