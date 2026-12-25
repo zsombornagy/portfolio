@@ -157,8 +157,8 @@ ai_experiments:
       source_url: https://github.com/zsombornagy/analog-synth
       source_label: View source on GitHub
       cover:
-        src: assets/images/projects/afterglow/power.webp
-        alt: Afterglow’s magazine-style cover with a synthesizer, headphones and a red Power on button.
+        src: assets/images/projects/afterglow/social.webp
+        alt: Afterglow’s blue cover with a synthesizer, headphones, an oscilloscope and a cassette.
       slides:
         - src: assets/images/projects/afterglow/tracker.webp
           alt: A song arranged in the tracker, with notes running down the instrument columns.
