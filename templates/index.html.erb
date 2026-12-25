@@ -163,6 +163,14 @@
               </div>
             </details>
 <% end -%>
+<% if (sidebar = section['sidebar']) -%>
+            <aside class="project-sidebar">
+              <h3><%= h sidebar.fetch('heading') %></h3>
+<% sidebar.fetch('paragraphs').each do |paragraph| -%>
+              <p><%= h paragraph %></p>
+<% end -%>
+            </aside>
+<% end -%>
           </div>
         </section>
 <% end -%>

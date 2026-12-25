@@ -12,6 +12,25 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 23px 20px;
 }
+.project-sidebar {
+  grid-column: span 2;
+  align-self: center;
+  padding: 18px 0 18px 20px;
+  border-left: 4px solid var(--accent);
+}
+.project-sidebar h3 {
+  font: italic 400 24px/1.1 var(--display);
+}
+.project-sidebar p {
+  margin-top: 10px;
+  max-width: 68ch;
+}
+@media (max-width: 900px) {
+  .project-sidebar {
+    grid-column: 1 / -1;
+    padding-block: 4px;
+  }
+}
 .card {
   position: relative;
   isolation: isolate;
