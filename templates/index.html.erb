@@ -132,6 +132,9 @@
 <% next unless section -%>
         <section id="<%= section_id %>" class="wrap block">
           <h2 class="ruled"><span><%= h section.fetch('heading') %></span></h2>
+<% if section['introduction'] -%>
+          <p class="project-introduction"><%= h section.fetch('introduction') %></p>
+<% end -%>
           <div id="<%= grid_id %>" class="project-grid">
 <% entries.each do |project| -%>
             <details class="project-entry"<% unless project.fetch('framed_photos', true) %> data-unframed<% end %> data-slides="<%= h project.fetch('slides', []).to_json %>">

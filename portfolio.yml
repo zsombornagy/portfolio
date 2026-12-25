@@ -34,6 +34,7 @@ work:
 
 ai_experiments:
   heading: AI Experiments
+  introduction: Most of these projects took shape over several weeks, through a series of playable builds and working prototypes.
   projects:
     - name: zsombor42.dev
       framed_photos: false

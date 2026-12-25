@@ -3,6 +3,10 @@
   /* Cards can cover other sections. */
   z-index: 3;
 }
+.project-introduction {
+  max-width: 68ch;
+  margin-bottom: 20px;
+}
 .project-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
