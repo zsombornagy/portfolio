@@ -111,8 +111,8 @@ ai_experiments:
     - name: Escape from Barnacle Bay
       short: Help a stranded ship’s cook get off the island in a short pixel-art pirate adventure.
       body: >-
-        Fennimore Pike wakes up in a flour barrel to find his crew has sailed off with his secret
-        chowder recipe. This point-and-click adventure was built in plain JavaScript with Claude Code.
+        Fennimore Pike wakes beside a dinghy on a foggy beach. His ship is gone.
+        To get off the island, he’ll have to strike deals with the locals and outboast a pirate captain. This point-and-click adventure was built in plain JavaScript with Claude Code.
         The browser draws the pixel art and synthesises the music and sound effects as you play. Each
         character has a distinct voice generated with ElevenLabs.
       url: https://zsombornagy.github.io/escape-from-barnacle-bay/
