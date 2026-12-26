@@ -248,7 +248,7 @@ function setupProjectDialog(dialog, detail, settings) {
     updateScrolling();
     animate(
       [
-        { transform: 'translateY(10px) scale(.99)', opacity: 0.85 },
+        { transform: 'translateY(24px) scale(.99)', opacity: 0.85 },
         { transform: 'none', opacity: 1 },
       ],
       settings.open_ms,

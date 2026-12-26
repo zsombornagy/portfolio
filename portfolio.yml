@@ -368,7 +368,7 @@ pirate_chat:
     in-character deflection and bring the conversation back to island life.
 
 project_dialog:
-  open_ms: 160
+  open_ms: 240
   close_ms: 150
   spring_back_ms: 420
   # Drag half the card away, or flick it with enough speed at release.
