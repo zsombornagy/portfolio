@@ -122,8 +122,16 @@ function setupProjectDialog(dialog, detail, settings) {
     );
   }
 
-  function sidewaysThreshold() {
-    return Math.min(dialog.offsetWidth * settings.sideways_fraction, settings.sideways_max_px);
+  // Measure only the last part of the gesture so a pause cancels a flick.
+  function sampleMotion(samples, point, time) {
+    while (samples.length && time - samples[0].time > 100) samples.shift();
+    samples.push({ x: point.clientX, y: point.clientY, time });
+  }
+
+  function shouldDismiss(distance, size, recentDistance, elapsed) {
+    return Math.abs(distance) >= size * settings.dismiss_fraction ||
+      (Math.abs(distance) >= settings.flick_min_px && elapsed <= 120 &&
+       Math.sign(distance) * recentDistance >= settings.flick_speed_px_ms * Math.max(16, elapsed));
   }
 
   // Observe a deliberate sideways swipe on a long card without taking over Safari's scrolling.
@@ -132,7 +140,11 @@ function setupProjectDialog(dialog, detail, settings) {
     if (closing || event.touches.length !== 1 || dialog.classList.contains('fits') ||
         !detail.contains(event.target) || event.target.closest('a, button')) return;
     const touch = event.touches[0];
-    swipe = { x: touch.clientX, y: touch.clientY, scroll: dialog.scrollTop };
+    swipe = { x: touch.clientX, y: touch.clientY, samples: [], scroll: dialog.scrollTop };
+    sampleMotion(swipe.samples, touch, event.timeStamp);
+  }, { passive: true });
+  dialog.addEventListener('touchmove', event => {
+    if (swipe) sampleMotion(swipe.samples, event.touches[0], event.timeStamp);
   }, { passive: true });
   dialog.addEventListener('touchend', event => {
     if (!swipe) return;
@@ -141,7 +153,9 @@ function setupProjectDialog(dialog, detail, settings) {
     const touch = event.changedTouches[0];
     const dx = touch.clientX - start.x;
     const dy = touch.clientY - start.y;
-    if (Math.abs(dx) >= sidewaysThreshold() && Math.abs(dx) > 2 * Math.abs(dy) &&
+    const sample = start.samples[0];
+    if (Math.abs(dx) > 2 * Math.abs(dy) &&
+        shouldDismiss(dx, dialog.offsetWidth, touch.clientX - sample.x, event.timeStamp - sample.time) &&
         Math.abs(dialog.scrollTop - start.scroll) < 2) dismiss(Math.sign(dx) * innerWidth, dy);
   }, { passive: true });
   dialog.addEventListener('touchcancel', () => { swipe = null; });
@@ -163,6 +177,7 @@ function setupProjectDialog(dialog, detail, settings) {
       id: event.pointerId,
       startX: event.clientX,
       startY: event.clientY,
+      samples: [{ x: event.clientX, y: event.clientY, time: event.timeStamp }],
       active: false,
     };
   });
@@ -182,6 +197,7 @@ function setupProjectDialog(dialog, detail, settings) {
       drag.active = true;
       dialog.classList.add('dragging');
     }
+    sampleMotion(drag.samples, event, event.timeStamp);
     dialog.style.transform = offset(drag.originX + dx, drag.originY + dy);
   });
 
@@ -193,13 +209,18 @@ function setupProjectDialog(dialog, detail, settings) {
     dialog.classList.remove('dragging');
     const dx = event.clientX - gesture.startX;
     const dy = event.clientY - gesture.startY;
-    const sideways = Math.abs(dx) >= sidewaysThreshold();
-    const down =
-      dy >= Math.min(dialog.offsetHeight * settings.downward_fraction, settings.downward_max_px);
-    if (event.type === 'pointerup' && (sideways || down)) {
-      if (sideways && (!down || Math.abs(dx) > dy)) dismiss(Math.sign(dx) * innerWidth, dy);
-      else dismiss(dx, innerHeight);
-      return;
+    if (event.type === 'pointerup') {
+      const sample = gesture.samples[0];
+      const elapsed = event.timeStamp - sample.time;
+      if (Math.abs(dx) > Math.abs(dy)) {
+        if (shouldDismiss(dx, dialog.offsetWidth, event.clientX - sample.x, elapsed)) {
+          dismiss(Math.sign(dx) * innerWidth, dy);
+          return;
+        }
+      } else if (dy > 0 && shouldDismiss(dy, dialog.offsetHeight, event.clientY - sample.y, elapsed)) {
+        dismiss(dx, innerHeight);
+        return;
+      }
     }
     const from = dialog.style.transform;
     dialog.style.removeProperty('transform');
@@ -227,7 +248,7 @@ function setupProjectDialog(dialog, detail, settings) {
     updateScrolling();
     animate(
       [
-        { transform: 'translateY(28px) scale(.96)', opacity: 0 },
+        { transform: 'translateY(10px) scale(.99)', opacity: 0.85 },
         { transform: 'none', opacity: 1 },
       ],
       settings.open_ms,

@@ -368,14 +368,13 @@ pirate_chat:
     in-character deflection and bring the conversation back to island life.
 
 project_dialog:
-  open_ms: 300
-  close_ms: 190
+  open_ms: 160
+  close_ms: 150
   spring_back_ms: 420
-  # Swipe distance to dismiss, as a fraction of the card’s size with a pixel cap.
-  sideways_fraction: 0.26
-  sideways_max_px: 125
-  downward_fraction: 0.22
-  downward_max_px: 130
+  # Drag half the card away, or flick it with enough speed at release.
+  dismiss_fraction: 0.5
+  flick_min_px: 96
+  flick_speed_px_ms: 1.1
 
 island:
   description: Pixel-art pirate island at night
