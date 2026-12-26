@@ -6,11 +6,12 @@ function createPhotoLine(slides, unframed) {
   track.className = 'photo-track';
   const group = document.createElement('div');
   group.className = 'photo-group';
-  for (const slide of slides) {
+  for (const [index, slide] of slides.entries()) {
     const print = document.createElement('div');
     print.className = 'hanging-print';
-    const image = new Image();
-    image.src = slide.src;
+    const image = slide.image || new Image();
+    image.fetchPriority = index < 2 ? 'high' : 'low';
+    if (!slide.image) image.src = slide.src;
     image.alt = slide.alt;
     image.draggable = false;
     print.append(image);
@@ -47,14 +48,13 @@ function setupProjectGrids(dialogSettings) {
   const heading = detail.querySelector('.project-heading');
 
   const prepareCards = new WeakMap();
-  let latestOpen = 0;
   const nearby = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
       if (!isIntersecting) continue;
       nearby.unobserve(target);
       prepareCards.get(target)();
     }
-  }, { rootMargin: '200px' });
+  }, { rootMargin: '500px' });
 
   board.querySelectorAll('.project-entry').forEach(entry => {
     const summary = entry.querySelector('summary');
@@ -65,31 +65,26 @@ function setupProjectGrids(dialogSettings) {
     card.append(...summary.children);
     entry.replaceWith(card);
     card.setAttribute('aria-haspopup', 'dialog');
-    let prepared;
+    const cover = card.querySelector('img');
+    const slides = [{ src: cover.getAttribute('src'), alt: cover.alt }, ...JSON.parse(entry.dataset.slides)];
+    // Warm only the visible pair. Never hold the dialog open request on image decoding.
     function prepare() {
-      if (!prepared) {
-        const cover = card.querySelector('img');
-        const slides = [{ src: cover.getAttribute('src'), alt: cover.alt }, ...JSON.parse(entry.dataset.slides)];
-        const line = createPhotoLine(slides, entry.hasAttribute('data-unframed'));
-        const images = Array.from(line.querySelectorAll('img'));
-        prepared = Promise.all(images.map(image => {
-          if (image.decode) return image.decode().catch(() => {});
-          if (image.complete) return;
-          return new Promise(resolve => { image.onload = image.onerror = resolve; });
-        })).then(() => line);
+      for (const slide of slides.slice(0, 2)) {
+        if (slide.image) continue;
+        const image = slide.image = new Image();
+        image.src = slide.src;
+        if (image.decode) image.decode().catch(() => {});
       }
-      return prepared;
     }
     prepareCards.set(card, prepare);
     if (nearby) nearby.observe(card);
     card.addEventListener('focus', prepare);
     card.addEventListener('pointerenter', prepare);
-    card.addEventListener('click', async event => {
+    card.addEventListener('click', event => {
       event.preventDefault();
-      const request = ++latestOpen;
-      const line = await prepare();
-      if (request !== latestOpen || document.querySelector('dialog[open]')) return;
-      prepared = null;
+      if (document.querySelector('dialog[open]')) return;
+      prepare();
+      const line = createPhotoLine(slides, entry.hasAttribute('data-unframed'));
       heading.querySelector('h2').textContent = card.querySelector('h3').textContent;
       detail.replaceChildren(line, heading, entry.querySelector('.detailbody').cloneNode(true));
       showDialog();

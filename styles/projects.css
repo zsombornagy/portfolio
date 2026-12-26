@@ -198,6 +198,7 @@
   touch-action: pinch-zoom;
 }
 #project-dialog::backdrop {
+  backdrop-filter: none;
   touch-action: pinch-zoom;
 }
 .project-controls {
