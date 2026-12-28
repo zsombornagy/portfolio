@@ -123,6 +123,8 @@ ai_experiments:
         players could always find a way to win.
       url: https://zsombornagy.github.io/escape-from-barnacle-bay-c64/
       link_label: Play the C64 edition
+      source_url: https://github.com/zsombornagy/escape-from-barnacle-bay-c64
+      source_label: View source on GitHub
       cover:
         src: assets/images/projects/barnacle-bay-c64/title.webp
         alt: Fennimore stands on a beach at sunset above the Escape from Barnacle Bay title and joystick prompt.
