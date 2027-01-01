@@ -54,6 +54,28 @@ ai_experiments:
         renders, but whether it feels atmospheric is another question. Simulated football matches
         can help balance the scores, but playing with my kids tells me whether the game is fun.
   projects:
+    - name: Honk City
+      short: Deliver pizza, race up a mountain and outrun the police in a browser game built for steering wheels.
+      body: >-
+        I designed Honk City and built it with Claude Code, TypeScript and Three.js. The island,
+        cars and people are generated in code, right down to the sound of each car’s engine.
+        To set up a wheel, you turn it, press the pedals and shift gears so the game can learn
+        your controls. An automated test driver completes jobs in the game and even goes through
+        setup with a simulated wheel and separate gear stick.
+      url: https://zsombornagy.github.io/honk-city/
+      link_label: Play in your browser
+      source_url: https://github.com/zsombornagy/honk-city
+      source_label: View source on GitHub
+      cover:
+        src: assets/images/projects/honk-city/cover.webp
+        alt: The Honk City title over a colourful 3D city seen from above.
+      slides:
+        - src: assets/images/projects/honk-city/inside.webp
+          alt: The view from the driver’s seat, with a steering wheel, gauges, a mirror and red dice.
+        - src: assets/images/projects/honk-city/police.webp
+          alt: A police car with flashing lights chases a red sports car.
+        - src: assets/images/projects/honk-city/mountain.webp
+          alt: A yellow car on a hairpin road high above a valley, with a city on the horizon.
     - name: Autumn Wanderer
       short: Explore an autumn valley generated entirely in code.
       body: >-
