@@ -70,8 +70,8 @@ ai_experiments:
         src: assets/images/projects/honk-city/cover.webp
         alt: The Honk City title over a colourful 3D city seen from above.
       slides:
-        - src: assets/images/projects/honk-city/inside.webp
-          alt: The view from the driver’s seat, with a steering wheel, gauges, a mirror and red dice.
+        - src: assets/images/projects/honk-city/pickup-day.webp
+          alt: A city street seen from the pickup’s driver’s seat, with red dice hanging from the rear-view mirror.
         - src: assets/images/projects/honk-city/police.webp
           alt: A police car with flashing lights chases a red sports car.
         - src: assets/images/projects/honk-city/mountain.webp
